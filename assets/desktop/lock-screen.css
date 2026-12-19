@@ -27,6 +27,18 @@
 
 .desktop-lock::backdrop { background: transparent; }
 
+/* Match the shaded wallpaper at the edges without tinting the artwork twice. */
+@media screen and (pointer: coarse), screen and (max-width: 680px) {
+  html.desktop-root:has(> .desktop > .desktop-lock[open]) {
+    --lock-edge: #e0dfe7;
+    background-color: var(--lock-edge);
+  }
+  html.desktop-root[data-theme=dark]:has(> .desktop > .desktop-lock[open]) {
+    --lock-edge: #18151d;
+  }
+  .desktop:has(> .desktop-lock[open]) { background-color: var(--lock-edge); }
+}
+
 .desktop:has(> .desktop-lock[open]:not([data-unlocking])) > .wallpaper canvas,
 .desktop:has(> .desktop-lock[open]:not([data-unlocking])) > .wallpaper::before {
   filter: blur(1.5px);
@@ -239,16 +251,21 @@
 
 .desktop-lock[data-waiting] .desktop-lock-layout { opacity: 0; }
 
-.desktop-lock-clock { --lock-delay: 470ms; }
-.desktop-lock-hint { --lock-delay: 740ms; }
+.desktop-lock:is([data-loading], [data-pending]) :is(.lock-art, .desktop-lock-profile, .desktop-lock-clock) {
+  opacity: 0;
+}
+.desktop-lock-clock { --lock-delay: 210ms; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .desktop-lock[data-entering] :is(.lock-art, .desktop-lock-profile, .desktop-lock-clock, .desktop-lock-hint) {
-    animation: desktop-lock-enter 950ms var(--lock-ease) var(--lock-delay, 0ms) backwards;
+  .desktop-lock[data-entering] .desktop-lock-hint {
+    animation: desktop-lock-enter 240ms ease-out backwards;
   }
   .desktop-lock-hint::before { transition: transform 230ms ease-out; }
   .desktop-lock[data-entering] .desktop-lock-hint::before {
-    animation: desktop-lock-fill 800ms var(--lock-ease) var(--lock-delay) backwards;
+    animation: desktop-lock-fill 1080ms cubic-bezier(.35, .08, .3, 1) backwards;
+  }
+  .desktop-lock[data-entering]:not([data-loading], [data-pending]) :is(.lock-art, .desktop-lock-profile, .desktop-lock-clock) {
+    animation: desktop-lock-enter 700ms var(--lock-ease) var(--lock-delay, 0ms) backwards;
   }
 }
 

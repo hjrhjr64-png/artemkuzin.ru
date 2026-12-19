@@ -28,7 +28,8 @@
     tick = setTimeout(updateClock, 60_000 - (now.getTime() % 60_000));
   }
 
-  let pendingOpen = false;
+  let markIconsReady;
+  const iconsReady = new Promise(resolve => { markIconsReady = resolve; });
   let loadingTimeout;
   lock.setAttribute('data-loading', '');
   hint.textContent = 'Загружаю…';
@@ -42,8 +43,9 @@
     hint.style.removeProperty('--lock-progress');
     openDesktop.removeAttribute('aria-busy');
     openDesktop.setAttribute('aria-label', readyLabel);
-    if (pendingOpen) unlock();
-    else hint.textContent = readyText;
+    if (lock.hasAttribute('data-pending')) return unlock();
+    hint.textContent = readyText;
+    startPortraitDelay();
   }
 
   // The intro only waits for the catalogue. Decode the actual responsive
@@ -62,17 +64,18 @@
     let done = 0;
     function advance() {
       if (!lock.hasAttribute('data-loading')) return;
-      if (++done === images.length) finishLoading();
-      else hint.style.setProperty('--lock-progress', (100 * done / images.length) + '%');
+      done++;
+      hint.style.setProperty('--lock-progress', (100 * done / images.length) + '%');
+      if (done === images.length) markIconsReady();
     }
-    if (!images.length) return finishLoading();
+    if (!images.length) return markIconsReady();
     for (const image of images) image.decode().then(advance, advance);
   }, { once: true, signal: clockEvents.signal });
 
   async function unlock() {
     if (lock.hasAttribute('data-unlocking')) return;
     if (lock.hasAttribute('data-loading')) {
-      pendingOpen = true;
+      lock.setAttribute('data-pending', '');
       hint.textContent = 'Открываю…';
       openDesktop.setAttribute('aria-label', 'Рабочий стол откроется после загрузки');
       return;
@@ -98,10 +101,11 @@
 
   function revealLock() {
     lock.removeAttribute('data-waiting');
-    // A stalled request must not lock the visitor out.
-    if (lock.hasAttribute('data-loading')) loadingTimeout = setTimeout(finishLoading, 2200);
     if (playIntro && !reducedMotion.matches) lock.setAttribute('data-entering', '');
-    startPortraitDelay();
+    // Let the button fill once after the logo, even on a warm cache.
+    const buttonShown = new Promise(resolve => setTimeout(resolve, 1200));
+    Promise.all([iconsReady, buttonShown]).then(finishLoading);
+    loadingTimeout = setTimeout(finishLoading, 2200);
   }
 
   let swipe;

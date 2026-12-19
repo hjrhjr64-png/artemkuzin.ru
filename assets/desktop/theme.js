@@ -7,11 +7,17 @@
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
   let control;
+  function syncTint() {
+    if (!tint) return;
+    const style = getComputedStyle(root);
+    const color = (style.getPropertyValue('--lock-edge') || style.getPropertyValue('--wallpaper-base')).trim();
+    if (color && tint.content !== color) tint.content = color;
+  }
   function apply() {
     const dark = choice === 'dark' || (choice !== 'light' && system.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
     if (!control) return;
-    if (tint) tint.content = getComputedStyle(root).getPropertyValue('--wallpaper-base').trim();
+    syncTint();
     control.setAttribute('aria-pressed', String(dark));
     control.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
   }
@@ -83,6 +89,14 @@
 
     slot.append(control);
     apply();
+    const lock = document.querySelector('.desktop-lock[open]');
+    if (lock) {
+      window.addEventListener('resize', syncTint);
+      lock.addEventListener('close', () => {
+        window.removeEventListener('resize', syncTint);
+        syncTint();
+      }, { once: true });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
   else mount();
