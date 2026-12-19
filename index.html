@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/assets/ui/tokens.css">
   <link rel="stylesheet" href="/assets/ui/components.css">
   <link rel="stylesheet" href="/_remote/fonts.googleapis.com/343401950dbe46d6fc.css">
-  <link rel="stylesheet" href="/assets/desktop/desktop.css">
+  <link rel="stylesheet" href="/assets/desktop/desktop.css?v=2">
   <link rel="stylesheet" href="/assets/desktop/startup.css">
   <link rel="stylesheet" href="/assets/desktop/lock-screen.css">
   <link rel="stylesheet" href="/assets/desktop/updates.css">
@@ -21,13 +21,19 @@
   <link rel="stylesheet" href="/assets/desktop/profile.css">
   <link rel="stylesheet" href="/assets/desktop/channel-widget.css">
   <link rel="stylesheet" href="/assets/desktop/mail.css">
-  <link rel="stylesheet" href="/assets/desktop/pet-game.css">
-  <link rel="stylesheet" href="/assets/desktop/paper-toss.css">
-  <link rel="stylesheet" href="/assets/desktop/design-practice.css">
-  <link rel="stylesheet" href="/assets/desktop/design-vector.css">
-  <link rel="stylesheet" href="/assets/desktop/design-color.css">
-  <link rel="stylesheet" href="/assets/desktop/design-layout.css">
-  <link rel="stylesheet" href="/assets/desktop/design-code.css">
+  <template id="styles-pets">
+    <link rel="stylesheet" href="/assets/desktop/pet-game.css">
+  </template>
+  <template id="styles-paper">
+    <link rel="stylesheet" href="/assets/desktop/paper-toss.css">
+  </template>
+  <template id="styles-practice">
+    <link rel="stylesheet" href="/assets/desktop/design-practice.css">
+    <link rel="stylesheet" href="/assets/desktop/design-vector.css">
+    <link rel="stylesheet" href="/assets/desktop/design-color.css">
+    <link rel="stylesheet" href="/assets/desktop/design-layout.css">
+    <link rel="stylesheet" href="/assets/desktop/design-code.css">
+  </template>
   <link rel="stylesheet" href="/assets/desktop/bin-vortex.css">
   <link rel="stylesheet" href="/assets/desktop/mobile-shell.css">
   <link rel="stylesheet" href="/assets/desktop/finder-layout.css">
@@ -35,13 +41,9 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/_remote/fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/_remote/fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2">
   <!-- Start the desktop catalogue in parallel with the module graph (library.js). -->
-  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/cases">
-  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/cases-desktop/posters">
-  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/archive/classic/">
-  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/about">
-  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/cats">
+  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/assets/desktop/catalog.json" data-desktop-catalog>
   <link rel="modulepreload" href="/assets/desktop/startup-glass.js" media="(prefers-reduced-motion: no-preference)">
-  <script type="module" src="/assets/desktop/desktop.js"></script>
+  <script type="module" src="/assets/desktop/desktop.js?v=2"></script>
   <script type="module" src="/assets/desktop/glyph-wallpaper.js"></script>
 </head>
 <body class="desktop">

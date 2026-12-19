@@ -1,5 +1,5 @@
 import {element} from './library.js';
-import {mountGame} from './pet-game.js';
+import {mountPetGame} from './game-loader.js';
 import {applyTypography} from '../ui/typography.js';
 
 export function albumPhotos(item) {
@@ -96,6 +96,6 @@ export function showAlbums(files,entries,library,onStory) {
   files.replaceChildren(albums);
   const host=element('div','team-play');
   files.after(host);
-  const destroy=mountGame(host);
+  const destroy=mountPetGame(host);
   return ()=>{destroy();host.remove();};
 }

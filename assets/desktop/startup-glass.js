@@ -153,7 +153,8 @@ export async function play(canvas, logo, background, signal) {
   await logo.decode();
   if (signal.aborted) return;
 
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+  // Keep the CSS fallback when the browser flags a slow graphics path.
+  const gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: true, alpha: false, antialias: false });
   if (!gl) return;
   let frame;
   signal.addEventListener('abort', () => {

@@ -199,7 +199,8 @@ function createRenderer(gl) {
 
 function mount(wallpaper, workspace) {
   const canvas = wallpaper.querySelector('canvas');
-  const gl = canvas.getContext('webgl2', {alpha:true, antialias:false, depth:false, stencil:false});
+  // Keep the CSS fallback when the browser flags a slow graphics path.
+  const gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: true, alpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const waveData = new Float32Array(waveCount * 8), trailData = new Float32Array(trailCount * 4);

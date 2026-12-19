@@ -9,9 +9,9 @@ import {iconPositions,revealIcons} from './shell-motion.js';
 import {groups,caseCategories,children,inGroup,isProjectListed,element,loadLibrary} from './library.js';
 import {browse,closeBrowser,configureBrowserMenus} from './browser.js';
 import {showPreview} from './image-preview.js';
-import {mountGame} from './pet-game.js';
+import {mountPetGame,gameStyles} from './game-loader.js';
 import {spinBin,scatterBin} from './bin-vortex.js';
-import {showAlbums,albumPhotos} from './team.js';
+import {showAlbums,albumPhotos} from './team.js?v=2';
 import {renderDocument} from './reader.js';
 import {casePagePath} from './case-document.js';
 import {connectCaseOutline} from './case-outline.js';
@@ -997,7 +997,7 @@ function openGameWindow(item,origin){
   stage.setAttribute('aria-busy','true');
   const paper=item.id==='paper-toss';
   const game=paper ? import('./paper-toss.js') : import('./design-practice.js');
-  game.then(module=>{
+  Promise.all([game,gameStyles(paper ? 'paper' : 'practice')]).then(([module])=>{
     if(!exercises.has(panel))return;
     exercises.set(panel,paper ? module.mountPaper(stage) : module.mountPractice(stage,item.id));
     if(paper && panel===document.activeElement)stage.querySelector('.pt-field')?.focus({preventScroll:true});
@@ -1024,7 +1024,7 @@ async function openFile(id, series, push=true,origin,preview=false){
     if(push && location.hash!==uri(id))history.pushState(null,'',uri(id));
     if(item.id!=='pet-game')return openGameWindow(item,origin);
     present(gameWindow,origin);
-    destroyArcade ??= mountGame(gameWindow.querySelector('.pet-arcade'),{arcade:true});
+    destroyArcade ??= mountPetGame(gameWindow.querySelector('.pet-arcade'),{arcade:true});
     return;
   }
   if(id==='channel'){openChannel(origin);return;}

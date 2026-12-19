@@ -716,7 +716,14 @@ html[data-theme=dark] .wallpaper {
 .game-window { width:min(860px,94vw); height:min(620px,calc(100dvh - 156px)); }
 .game-window .window-bar { min-height:46px; }
 .game-window h2 { display:flex; gap:7px; align-items:center; }
+/* Reserve the album playground while its module and styles are loading. */
+.desktop .team-play {
+  position:relative; flex:0 0 86px; width:100%; align-self:stretch; overflow:visible;
+  background:none; border:none; margin:0; padding:0; isolation:isolate; z-index:1;
+}
 .pet-arcade,.practice-stage { position:relative; flex:1; min-height:0; overflow:hidden; }
+/* All measurements are relative to the window, including in its maximised state. */
+.desktop .game-window .practice-stage {container:practice / size;overflow:auto;overscroll-behavior:contain}
 .game-thumb { background:var(--desk-surface) url('icons/glass-game.svg') center / contain no-repeat; }
 .restore[data-restore^="practice-"] .game-thumb { background-image:var(--thumb-app); }
 .desktop .toolbar-action {

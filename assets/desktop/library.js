@@ -60,10 +60,22 @@ function category(tags, id) {
   if (/Приложение|Инструменты/i.test(tags)) return 'interface';
   return 'web';
 }
+// Pages combines just the fragments read below. Keep full documents in source() for the reader.
+let catalog;
+async function catalogSource(path) {
+  const hint = document.querySelector('link[data-desktop-catalog]');
+  if (!hint) return source(path);
+  catalog ??= fetch(hint.href).then(response => response.ok ? response.json() : null).catch(() => null);
+  const html = (await catalog)?.[path];
+  if (!html || typeof html !== 'string') return source(path);
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  return template.content;
+}
 export async function loadProjects() {
   const [cases, posters] = await Promise.all([
-    source('/cases'),
-    source('/cases-desktop/posters').catch(() => null)
+    catalogSource('/cases'),
+    catalogSource('/cases-desktop/posters').catch(() => null)
   ]);
   const items = new Map();
   for (const card of cases.querySelectorAll('.case__card-list-wrapper a.case__item-linkblock')) {
@@ -96,7 +108,7 @@ export async function loadProjects() {
   return items;
 }
 export async function loadLibrary() {
-  const [items,home,about,cats] = await Promise.all([loadProjects(), ...['/archive/classic/','/about','/cats'].map(source)]);
+  const [items,home,about,cats] = await Promise.all([loadProjects(), ...['/archive/classic/','/about','/cats'].map(catalogSource)]);
   const add = item => items.set(item.id, item);
   add({id:'hartens-tv', title:'Новый экран ТВ', group:'goodies', kind:'article', project:true,
     href:'/cases-desktop/hartens-tv', image:'/assets/hartens-tv/cover-480.webp',icon:'/assets/desktop/icons/glass-hartens.webp',

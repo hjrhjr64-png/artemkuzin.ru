@@ -1,6 +1,4 @@
 @import url('./design-eye.css');
-/* All measurements are relative to the window, including in its maximised state. */
-.desktop .game-window .practice-stage {container:practice / size;overflow:auto;overscroll-behavior:contain}
 :is(.dp-game,.dp-sheet) {
   --dp-base:#f7f8fc; --dp-ink:#222234; --dp-soft:#5d5e75; --dp-line:#dbddeb;
   --dp-accent:#6541c3; --dp-pale:#ebe7fc; --dp-dot:#bcbfd65e; --dp-shade:#2c2d45;
