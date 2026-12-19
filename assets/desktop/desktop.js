@@ -1175,6 +1175,11 @@ function closeWindow(panel,{restoreArchiveAddress=true}={}){
     history.replaceState(null,'',location.pathname+location.search+(current && !reader.hidden?uri(current.id):''));
     return;
   }
+  // A scrolled grid is cheaper to close with its existing scroll layer.
+  if(compact.matches && panel.dataset.finderRoot==='cases'){
+    const files=panel.querySelector('.files');
+    files.toggleAttribute('data-close-at-top',files.scrollTop===0);
+  }
   dismiss(panel,false,()=>{
     if(exercises.has(panel)){
       exercises.get(panel).destroy();

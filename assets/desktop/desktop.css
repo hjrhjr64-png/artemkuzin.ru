@@ -30,6 +30,12 @@ html.desktop-root[data-theme=dark] {
   /* Keep the mobile file grid on its layer between opening and closing. */
   @media (max-width:680px) and (prefers-reduced-motion:no-preference) {
     .desktop .finder:not([hidden]) { will-change:transform,opacity; }
+    /* Suspend touch scrolling while the unscrolled project grid shrinks. */
+    @media (pointer:coarse) {
+      .finder[data-finder-root=cases].in-flight[inert]:not([data-minimized]) .files[data-close-at-top] {
+        overflow:hidden;
+      }
+    }
   }
   /* Compact windows cover the whole icon grid. No separate SVG masks are needed. */
   .desktop[data-studio-glass]:has(> .front:not(.in-flight)) > .workspace[inert] {
