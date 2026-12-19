@@ -1881,6 +1881,22 @@ function appendOtherCases(body) {
   section.append(title,strip);
   body.append(section);
 }
+// Warm just the first rows of Finder, never full-size artwork or media.
+function firstFolderPreviews(){
+  if(!library.size || !document.querySelector('.desktop-lock[data-loading]') || navigator.connection?.saveData)return [];
+  const items=[...library.values()];
+  const covers=caseProjects.slice(0,8).map(item=>item.icon || item.thumbnail || item.image);
+  const games=items.filter(item=>inGroup(item,'design-games')).slice(0,6);
+  const extras=items.filter(item=>item.group==='goodies');
+  return [
+    ...covers.filter(src=>src?.endsWith('.webp')),
+    ...[...games,...extras].map(item=>item.icon).filter(Boolean),
+    ...children.profile.map(key=>'/assets/desktop/icons/glass-'+shortcutArt.get(key)+'.webp'),
+    '/assets/desktop/media/avatars/first-frame.webp',
+    '/assets/desktop/icons/folders/notes.png'
+  ];
+}
+
 window.addEventListener('hashchange',()=>{if(library.size)followAddress();});
 loadLibrary().then(items=>{
   library=items;
@@ -1888,4 +1904,4 @@ loadLibrary().then(items=>{
   arrangeDesktop();refreshBins();followAddress();
 })
   .catch(()=>{document.querySelector('.load-error').hidden=false;})
-  .finally(()=>document.dispatchEvent(new Event('desktop-ready')));
+  .finally(()=>document.dispatchEvent(new CustomEvent('desktop-ready',{detail:{previews:firstFolderPreviews()}})));

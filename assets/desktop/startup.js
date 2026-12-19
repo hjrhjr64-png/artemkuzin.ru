@@ -11,6 +11,9 @@
   const date = lock.querySelector('.desktop-lock-date');
   const time = lock.querySelector('.desktop-lock-time');
   const openDesktop = lock.querySelector('.desktop-lock-open');
+  const hint = lock.querySelector('.desktop-lock-hint');
+  const readyText = hint.textContent;
+  const readyLabel = openDesktop.getAttribute('aria-label');
   const dateFormat = new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
   const timeFormat = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const clockEvents = new AbortController();
@@ -25,8 +28,55 @@
     tick = setTimeout(updateClock, 60_000 - (now.getTime() % 60_000));
   }
 
+  let pendingOpen = false;
+  let loadingTimeout;
+  lock.setAttribute('data-loading', '');
+  hint.textContent = 'Загружаю…';
+  openDesktop.setAttribute('aria-busy', 'true');
+  openDesktop.setAttribute('aria-label', 'Открыть рабочий стол после загрузки');
+
+  function finishLoading() {
+    if (!lock.hasAttribute('data-loading')) return;
+    clearTimeout(loadingTimeout);
+    lock.removeAttribute('data-loading');
+    hint.style.removeProperty('--lock-progress');
+    openDesktop.removeAttribute('aria-busy');
+    openDesktop.setAttribute('aria-label', readyLabel);
+    if (pendingOpen) unlock();
+    else hint.textContent = readyText;
+  }
+
+  // The intro only waits for the catalogue. Decode the actual responsive
+  // shortcuts and first folder previews in parallel, even without the intro.
+  document.addEventListener('desktop-ready', event => {
+    if (!lock.hasAttribute('data-loading')) return;
+    const previews = Array.from(new Set(event.detail?.previews), src => {
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.src = src;
+      return image;
+    });
+    // Keep decoded previews alive across unlock and the first folder visits.
+    if (previews.length) setTimeout(() => { previews.length = 0; }, 60_000);
+    const images = [...document.querySelectorAll('.objects img, .dock img'), ...previews];
+    let done = 0;
+    function advance() {
+      if (!lock.hasAttribute('data-loading')) return;
+      if (++done === images.length) finishLoading();
+      else hint.style.setProperty('--lock-progress', (100 * done / images.length) + '%');
+    }
+    if (!images.length) return finishLoading();
+    for (const image of images) image.decode().then(advance, advance);
+  }, { once: true, signal: clockEvents.signal });
+
   async function unlock() {
     if (lock.hasAttribute('data-unlocking')) return;
+    if (lock.hasAttribute('data-loading')) {
+      pendingOpen = true;
+      hint.textContent = 'Открываю…';
+      openDesktop.setAttribute('aria-label', 'Рабочий стол откроется после загрузки');
+      return;
+    }
     lock.setAttribute('data-unlocking', '');
     clockEvents.abort();
     clearTimeout(tick);
@@ -48,6 +98,8 @@
 
   function revealLock() {
     lock.removeAttribute('data-waiting');
+    // A stalled request must not lock the visitor out.
+    if (lock.hasAttribute('data-loading')) loadingTimeout = setTimeout(finishLoading, 2200);
     if (playIntro && !reducedMotion.matches) lock.setAttribute('data-entering', '');
     startPortraitDelay();
   }
