@@ -2,6 +2,7 @@
 (() => {
   const key = 'portfolio-appearance';
   const root = document.documentElement;
+  const tint = document.querySelector('meta[name="theme-color"]');
   const system = matchMedia('(prefers-color-scheme: dark)');
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
@@ -10,6 +11,7 @@
     const dark = choice === 'dark' || (choice !== 'light' && system.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
     if (!control) return;
+    if (tint) tint.content = getComputedStyle(root).getPropertyValue('--wallpaper-base').trim();
     control.setAttribute('aria-pressed', String(dark));
     control.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
   }

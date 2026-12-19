@@ -7,7 +7,7 @@ import {publicationPlatform,fileType,compareNames,orderedProjects,projectSection
 import {enableDesktopSelection} from './desktop-selection.js';
 import {iconPositions,revealIcons} from './shell-motion.js';
 import {groups,caseCategories,children,inGroup,isProjectListed,element,loadLibrary} from './library.js';
-import {browse,closeBrowser,configureBrowserMenus} from './browser.js';
+import {browse,closeBrowser,configureBrowserMenus} from './browser.js?v=2';
 import {showPreview} from './image-preview.js';
 import {mountPetGame,gameStyles} from './game-loader.js';
 import {spinBin,scatterBin} from './bin-vortex.js';
@@ -89,10 +89,16 @@ const smallShortcuts=new Set([
   'profile','goodies','design-games','showreel-2025','showreel-2023',
   'dribbble','behance','music','channel','hh','linkedin'
 ]);
+// Load covered shortcuts eagerly, but let the visible lock screen finish first.
+function shortcutImage(desktop,cls=''){
+  const img=element('img',cls);
+  if(desktop && document.querySelector('.desktop-lock[open]')) img.fetchPriority='low';
+  return img;
+}
 function placeShortcutArt(slot,key,desktop=false) {
   const name=shortcutArt.get(key);
   if(!name)return false;
-  const img=element('img','shortcut-art');
+  const img=shortcutImage(desktop,'shortcut-art');
   const file='glass-'+name+'.webp';
   const original='/assets/desktop/icons/'+file;
   if(desktop && smallShortcuts.has(key)){
@@ -131,7 +137,7 @@ function fileLink(item, desktop=false, huge=false, shelf=false){
     ? placeShortcutArt(icon,'cv')
     : (desktop || shelf || item.kind==='link') && placeShortcutArt(icon,item.id,desktop);
   if(!illustrated && src){
-    const photo=new Image();
+    const photo=shortcutImage(desktop);
     if(huge && item.previewSources){photo.sizes='(max-width:560px) 85vw, 360px';photo.srcset=item.previewSources;}
     photo.src=huge && !item.previewSources && item.kind==='image'?item.href:src;photo.alt='';photo.draggable=false;photo.loading=desktop?'eager':'lazy';
     if(item.icon){

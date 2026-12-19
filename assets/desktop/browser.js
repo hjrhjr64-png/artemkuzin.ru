@@ -76,16 +76,18 @@ function initBrowser(panel){
   }
   function fitPage(){
     if (!userMode) chooseMode(!compact.matches);
-    const width=viewport.clientWidth;
-    if(!width)return;
+    const width=viewport.clientWidth,height=viewport.clientHeight;
+    if(!width || !height)return;
     if(shortTabs!==(width<940)){
       shortTabs=width<940;
       for(const tab of tabs)tab.refreshLabel();
     }
-    const scale=mode.getAttribute('aria-pressed')==='true' ? Math.min(1,width/1440) : 1;
-    viewport.style.setProperty('--page-width',width/scale+'px');
-    viewport.style.setProperty('--page-height',viewport.clientHeight/scale+'px');
-    viewport.style.setProperty('--page-scale',scale);
+    // Keep the archives' viewport stable when the user resizes or maximizes the window.
+    const desktop=mode.getAttribute('aria-pressed')==='true';
+    const pageWidth=desktop?1920:width,pageHeight=desktop?1080:height;
+    viewport.style.setProperty('--page-width',pageWidth+'px');
+    viewport.style.setProperty('--page-height',pageHeight+'px');
+    viewport.style.setProperty('--page-scale',Math.min(width/pageWidth,height/pageHeight));
   }
   const sizes=new ResizeObserver(fitPage);
   sizes.observe(viewport);
@@ -128,6 +130,8 @@ function initBrowser(panel){
     for(const t of tabs){
       const current=t===tab;
       t.frame.hidden=!current;t.label.tabIndex=current?0:-1;
+      // Some archives measure their layout only on load. A hidden tab has zero width.
+      if(current && !t.frame.hasAttribute('src'))t.frame.src=t.history[t.index];
       t.label.setAttribute('aria-selected',String(current));
       t.node.classList.toggle('active',current);
       if(!current){
@@ -154,7 +158,7 @@ function initBrowser(panel){
     tab.frame.src=url;
     if(active===tab)update();
   }
-  function createTab(item,url,title){
+  function createTab(item,url,title,background=false){
     const frame=element('iframe'),node=element('div','browser-tab'),label=element('button');
     const tabName=element('span');
     label.append(archiveArt(item.id),tabName);
@@ -261,7 +265,9 @@ function initBrowser(panel){
       doc.addEventListener('auxclick',handleLink);
     });
     if(new URL(url).origin!==location.origin)frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');
-    frame.src=url;viewport.append(frame);select(tab);
+    frame.hidden=background;
+    viewport.append(frame);
+    if(!background)select(tab);
     return tab;
   }
   strip.addEventListener('keydown',e=>{
@@ -324,7 +330,7 @@ function initBrowser(panel){
         const url=new URL(entry.href,location.href).href;
         return tabs.find(tab=>tab.item.id===entry.id && tab.history[tab.index]===url)
           || tabs.find(tab=>tab.item.id===entry.id && tab.history[0]===url)
-          || createTab(entry,url,entry.description);
+          || createTab(entry,url,entry.description,true);
       });
       const ordered=[...roots,...tabs.filter(tab=>!roots.includes(tab))];
       if(ordered.some((tab,index)=>tab!==tabs[index])){
@@ -336,8 +342,8 @@ function initBrowser(panel){
     close(){
       dismiss(panel,false,()=>{
         tabs.length=0;active=null;strip.replaceChildren();viewport.replaceChildren();delete panel.dataset.fileId;
-        mode.setAttribute('aria-pressed','true');
-        mode.title='Десктопная версия · переключить на адаптивную';
+        userMode=false;
+        chooseMode(!compact.matches);
         if(panel!==main){
           compact.removeEventListener('change',adaptTabs);
           sizes.disconnect();disconnectTabs();browsers.delete(panel);forgetWindow(panel);

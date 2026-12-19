@@ -7,10 +7,20 @@ button { border: 0; background: none; }
 a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Safari samples the page canvas outside the fixed wallpaper. */
+html.desktop-root {
+  --wallpaper-base:#f1eff6;
+  background-color:var(--wallpaper-base);
+  color-scheme:light;
+}
+html.desktop-root[data-theme=dark] {
+  --wallpaper-base:#211e2a;
+  color-scheme:dark;
+}
 .desktop {
   --ui-font: 'Inter', sans-serif;
   color: var(--desk-ink);
-  background:#c4c0cc; isolation:isolate;
+  background:var(--wallpaper-base); isolation:isolate;
 }
 .desktop :where(a,button,input,textarea,select,[tabindex]):focus-visible {
   outline: 2px solid var(--desk-focus);
@@ -28,7 +38,6 @@ a { color: inherit; text-decoration: none; }
 time { font-size: 13px; white-space: pre; font-variant-numeric: tabular-nums; }
 .workspace { height:calc(100dvh - var(--desk-worktop)); isolation:isolate; position:relative; overflow:hidden; }
 .wallpaper {
-  --wallpaper-base:#f1eff6;
   --glyph-ink:#52466d;
   --glyph-wave:#6931d2;
   --glyph-opacity:.22;
@@ -36,7 +45,6 @@ time { font-size: 13px; white-space: pre; font-variant-numeric: tabular-nums; }
   overflow:hidden; background-color:var(--wallpaper-base);
 }
 html[data-theme=dark] .wallpaper {
-  --wallpaper-base:#211e2a;
   --glyph-ink:#c2b4df;
   --glyph-wave:#bf9aff;
   --glyph-opacity:.16;
