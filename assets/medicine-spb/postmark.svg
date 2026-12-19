@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 94">
+  <defs>
+    <path id="city" d="M12 47a35 35 0 0 1 70 0"/>
+    <path id="name" d="M4 47a43 43 0 0 0 86 0"/>
+    <path id="wave" d="M81 33c14-8 22 8 38 0s25 6 39 0"/>
+  </defs>
+  <g stroke="#122d54" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="47" cy="47" r="46"/>
+    <circle cx="47" cy="47" r="31.5"/>
+    <path d="M47 64C43 60 28 51 28 40a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 11-15 20-19 24Z" stroke-width="2.1"/>
+    <path d="M23 47h14l4-5 5 11 5-15 4 9h16" stroke-width="2"/>
+    <use xlink:href="#wave"/>
+    <use xlink:href="#wave" y="9"/>
+    <use xlink:href="#wave" y="18"/>
+    <use xlink:href="#wave" y="27"/>
+  </g>
+  <g fill="#122d54" font-family="Arial,sans-serif" font-weight="bold" font-size="9" text-anchor="middle">
+    <text letter-spacing=".8"><textPath xlink:href="#city" startOffset="50%">САНКТ-ПЕТЕРБУРГ</textPath></text>
+    <text letter-spacing="2"><textPath xlink:href="#name" startOffset="50%">МЕДИЦИНА</textPath></text>
+    <circle cx="10.5" cy="60" r="2"/><circle cx="83.5" cy="60" r="2"/>
+  </g>
+</svg>

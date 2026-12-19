@@ -8,6 +8,12 @@ export const updates = [
     cover: '/assets/boyazno/update.webp',
   },
   {
+    id: 'medicine-spb-2026-12-19', kind: 'case', file: 'medicine-spb',
+    title: 'Добавил кейс «Медицина Санкт-Петербурга»',
+    description: 'Как я обновил городской сайт и рассказал врачам о преимуществах работы в Петербурге.',
+    cover: '/assets/medicine-spb/cover-480.webp',
+  },
+  {
     id: 'gpb-2026-12-14', kind: 'case', file: 'gpb',
     title: 'Добавил кейс «Накопительный счёт»',
     description: 'Упростил сравнение счетов и расчёт процентов на сайте Газпромбанка.',

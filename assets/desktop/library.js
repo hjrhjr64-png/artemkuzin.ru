@@ -1,6 +1,7 @@
 import {designGames} from './design-games.js';
 const webCategory = 'Веб и интерфейсы';
 const catalogTitles = new Map([
+  ['medicine-spb','Медицина Петербурга'],
   ['bank','Редизайн банка'],
   ['operator','Мониторинг стройки']
 ]);

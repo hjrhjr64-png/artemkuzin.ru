@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 192" preserveAspectRatio="none">
+  <defs>
+    <mask id="perforation">
+      <rect width="312" height="192" fill="white"/>
+      <rect width="312" height="192" fill="none" stroke="black" stroke-width="6.8"
+            stroke-linecap="round" stroke-dasharray=".01 11.99" stroke-dashoffset="-6"/>
+    </mask>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <g mask="url(#perforation)">
+    <rect width="312" height="192" fill="#fff8e9"/>
+    <rect width="312" height="192" filter="url(#grain)" opacity=".21"/>
+  </g>
+</svg>
