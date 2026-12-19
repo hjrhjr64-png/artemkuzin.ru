@@ -2,6 +2,12 @@
 // Use file for a desktop item or href for a URL. An entry can omit both.
 export const updates = [
   {
+    id: 'boyazno-2026-12-19', kind: 'case', file: 'boyazno',
+    title: 'Добавил кейс «Боязно»',
+    description: 'Как я превратил лестницу в часы в клипе на песню группы «Бонд с кнопкой».',
+    cover: '/assets/boyazno/update.webp',
+  },
+  {
     id: 'gpb-2026-12-14', kind: 'case', file: 'gpb',
     title: 'Добавил кейс «Накопительный счёт»',
     description: 'Упростил сравнение счетов и расчёт процентов на сайте Газпромбанка.',
