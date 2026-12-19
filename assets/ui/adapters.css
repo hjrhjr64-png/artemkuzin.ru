@@ -1,0 +1,66 @@
+/* Compatibility aliases for the maintained static Taptop export.
+   Use ui-* primitives for new pages; legacy layout and responsive structure remain. */
+body .button { min-height: var(--ui-control-height); border-radius: var(--ui-radius-control); transition-property: background-color, color; transition-duration: var(--ui-duration); transition-timing-function: var(--ui-ease); }
+body .button:active { filter: brightness(.92); }
+body .button__case-numbers { border-radius: var(--ui-radius-pill); }
+body :is(.section-main, .about__hero-section, .white-bg-block, .hero-white) { border-radius: var(--ui-radius-section); }
+body :is(.case-item, .expirence-item, .about__intro-card-item) { border-radius: var(--ui-radius-card); }
+body :is(.slider__img, .case__img, .sol-card__img) { border-radius: var(--ui-radius-inner); }
+body :is(.problem-card, .sol-card, .principle-card, .context-card, .persona-card, .reason-card, .solution-card, .comparison-box, .metric-card, .stat-card, .comp-col) { border-radius: var(--ui-radius-card); }
+body :is(.problem-card, .principle-card, .context-card, .persona-card, .reason-card, .comparison-box, .metric-card, .stat-card, .comp-col) { padding: var(--ui-card-padding); }
+body :is(.tag-pill, .tag) { border-radius: var(--ui-radius-inner); padding: var(--ui-space-4) var(--ui-space-5); }
+body :is(.hero__desc, .hero-subtitle, .section-desc, .section-heading p) { max-width: 65ch; }
+body :is(.hero__title, .hero-title, .section-title, .section-heading h2) { text-wrap: balance; }
+body :is(.problem-grid, .solution-grid, .context-grid, .persona-grid, .reason-grid, .principles-grid, .stats-grid) { gap: var(--ui-gap); }
+/* Generated SVG contours also clip any outer focus ring. */
+body :is(.button, .work-carousel__arrow, .menu__link-lvl1):focus-visible { outline: 3px solid #4933c5; outline-offset: -4px; }
+@media (max-width: 479px) {
+  body .main__title { width: 100%; }
+  body :is(.tag, .tag-pill) { min-width: 0; }
+}
+body .header .button__tg { width: auto; min-width: max-content; }
+body .button__tg-icon { flex-shrink: 0; }
+body .skills__tab-menu { gap: var(--ui-space-2); }
+body .skills__menu-item { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 767px) {
+  body .cats__about-h2 { height: auto; min-height: 1.25em; }
+  body .skills__tab-menu { flex-wrap: wrap; height: auto; max-width: 100%; }
+}
+@media (max-width: 991px) {
+  body .menu.is-opened .menu__close-button {
+    display: block; position: absolute; top: var(--ui-space-4); right: var(--ui-space-4);
+    width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+    border-radius: var(--ui-radius-control); background-color: var(--ui-surface);
+    background-size: 24px 24px; z-index: 2; cursor: pointer;
+  }
+}
+
+body .case__card-title { overflow-wrap: break-word; }
+/* The home hero and showreel form one continuous white surface. */
+body .section-main#ihg0x00e4_0 { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+/* Shared introductory composition: Zavod, Market, Operator, Lako, Posters. */
+body .zavod-main__content-wrapper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: start; }
+body .zavod-main__head.h2-60 { width: auto; padding: 0; margin: 0; }
+body .zavod-main__text-wrapper { width: auto; min-width: 0; margin-top: 0; gap: 1.25em; }
+body .zavod-main__text { width: auto; max-width: 58ch; }
+@media (max-width: 767px) {
+  body .zavod-main__content-wrapper { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  body .case-item__title { min-width: 0; }
+}
+/* Catalog tracks must shrink independently of a long bold project name. */
+body .cases__tabs-content :is(.tabs__pane-wrapper, .tabs__pane) { min-width: 0; width: 100%; }
+body .case__card-list-wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body :is(.case__card-list-item, .case__item-linkblock, .cases-card__content-wrapper, .card__text-wrapper) { min-width: 0; }
+@media (min-width: 1440px) { body .case__card-list-wrapper { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 991px) { body .case__card-list-wrapper { grid-template-columns: minmax(0, 1fr); } }
+
+body .case__card-title > .text-block-wrap-div { min-width: 0; overflow-wrap: anywhere; }
+/* The content wrapper includes horizontal margins at intermediate widths. */
+body .contacts__content-wrapper { width: auto; min-width: 0; }
+/* Long case titles may wrap naturally within each half of the intro. */
+body .zavod-main__head.h2-60 .text-block-wrap-div { min-width: 0; }
+@media (min-width: 768px) and (max-width: 991px) {
+  body .zavod-main__content-wrapper { grid-template-columns: minmax(0, 1fr); }
+  body .zavod-main__text-wrapper { max-width: 65ch; }
+}
+body .case__card-title span[style*="white-space"] { white-space: normal !important; }

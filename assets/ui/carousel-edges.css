@@ -1,0 +1,17 @@
+:is([data-carousel-edge-left], [data-carousel-edge-right]) {
+  mask-image: linear-gradient(to right, var(--carousel-mask-left, #000 0), var(--carousel-mask-right, #000 100%));
+}
+[data-carousel-edge-left] {
+  --carousel-mask-left:
+    rgb(0 0 0 / 55%) 0,
+    rgb(0 0 0 / 70%) calc(var(--carousel-edge-left) * .22),
+    rgb(0 0 0 / 90%) calc(var(--carousel-edge-left) * .57),
+    #000 var(--carousel-edge-left);
+}
+[data-carousel-edge-right] {
+  --carousel-mask-right:
+    #000 calc(100% - var(--carousel-edge-right)),
+    rgb(0 0 0 / 90%) calc(100% - var(--carousel-edge-right) * .57),
+    rgb(0 0 0 / 70%) calc(100% - var(--carousel-edge-right) * .22),
+    rgb(0 0 0 / 55%) 100%;
+}

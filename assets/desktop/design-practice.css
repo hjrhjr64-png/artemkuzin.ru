@@ -1,0 +1,299 @@
+@import url('./design-eye.css');
+/* All measurements are relative to the window, including in its maximised state. */
+.desktop .game-window .practice-stage {container:practice / size;overflow:auto;overscroll-behavior:contain}
+:is(.dp-game,.dp-sheet) {
+  --dp-base:#f7f8fc; --dp-ink:#222234; --dp-soft:#5d5e75; --dp-line:#dbddeb;
+  --dp-accent:#6541c3; --dp-pale:#ebe7fc; --dp-dot:#bcbfd65e; --dp-shade:#2c2d45;
+  color:var(--dp-ink); font:500 14px/1.35 var(--ui-font,system-ui,sans-serif);
+  font-variant-numeric:tabular-nums; -webkit-tap-highlight-color:transparent;
+}
+.dp-game {
+  container:dp / size; isolation:isolate; display:grid;
+  grid-template-rows:auto auto 1fr auto; width:100%; height:100%; min-height:365px; overflow:hidden;
+  color:var(--dp-ink); background:var(--dp-base); font:500 14px/1.35 var(--ui-font,system-ui,sans-serif);
+  letter-spacing:-.01em; font-variant-numeric:tabular-nums; user-select:none;
+  -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+}
+html[data-theme=dark] :is(.dp-game,.dp-sheet) {
+  --dp-base:#212131; --dp-ink:#f6f5ff; --dp-soft:#bebad1; --dp-line:#434259;
+  --dp-accent:#c2abff; --dp-pale:#37304e; --dp-dot:#a09acd3d; --dp-shade:#353650;
+}
+:is(.dp-game,.dp-sheet) *, :is(.dp-game,.dp-sheet) *::before, :is(.dp-game,.dp-sheet) *::after { box-sizing:border-box; }
+.dp-game [hidden] {display:none!important}
+:is(.dp-game,.dp-sheet) svg {display:block; width:18px; height:18px; flex:none}
+:is(.dp-game,.dp-sheet) button {padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; touch-action:manipulation}
+:is(.dp-game,.dp-sheet) button:disabled {cursor:default; opacity:1}
+:is(.dp-game,.dp-sheet) :is(button,[role=slider]):focus-visible {outline:2px solid var(--dp-accent); outline-offset:3px}
+.dp-game .dp-initial:is(button,[role=slider]):focus-visible {outline:none}
+.dp-game .dp-hud, .dp-game .dp-footer {
+  display:flex; align-items:center; gap:18px; padding:0 clamp(14px,4cqw,40px);
+}
+.dp-game .dp-hud {height:clamp(48px,12cqh,76px); font-size:14px}
+.dp-game .dp-round {white-space:nowrap; font-weight:550}
+.dp-game .dp-progress {display:flex; width:clamp(50px,21cqw,172px); gap:4px}
+.dp-game .dp-progress i {flex:1; height:5px; background:var(--dp-line); border-radius:4px}
+.dp-game .dp-progress i.dp-active {border:1.5px solid var(--dp-accent)}
+.dp-game .dp-progress i.dp-filled {background:var(--dp-accent)}
+.dp-game .dp-points {margin-left:auto; font-size:17px; font-weight:650; display:flex; align-items:center; gap:6px; white-space:nowrap}
+.dp-game .dp-points svg {color:var(--dp-accent)}
+.dp-game .dp-points small {font-size:14px; color:var(--dp-soft); font-weight:500}
+.dp-game .dp-heading {text-align:center; padding:clamp(6px,1.8cqh,22px) 12px clamp(8px,2.4cqh,26px)}
+.dp-game .dp-heading h3 {margin:0; font-size:clamp(23px,4.35cqw,40px); line-height:1.09; font-weight:600; letter-spacing:-.04em}
+.dp-game .dp-heading p {margin:7px auto 0; font-size:clamp(13px,1.95cqw,16px); line-height:1.3; color:var(--dp-soft); font-weight:450; text-wrap:balance}
+.dp-game .dp-board {
+  display:grid; place-items:center; margin:0 clamp(12px,3cqw,32px); position:relative;
+  min-height:0; min-width:0; container:dp-board / size; border-radius:18px;
+}
+.dp-game:not(.practice-tint,.dp-end) .dp-board {
+  background:radial-gradient(var(--dp-dot) .9px,transparent 1.15px) center / 15px 15px;
+}
+.dp-game .dp-footer {height:clamp(65px,15cqh,86px); justify-content:center; padding-block:8px; gap:12px}
+.dp-game .dp-info {font-size:13px; font-weight:450; color:var(--dp-soft); text-wrap:balance; text-align:center}
+.dp-game .dp-info strong {font-weight:640; font-size:17px; color:var(--dp-accent); padding-right:10px}
+.dp-game .dp-info span.dp-touch {display:none}
+:is(.dp-game,.dp-sheet) .dp-go {
+  display:flex; justify-content:center; align-items:center; gap:10px; padding:0 20px; flex:none;
+  font-size:14px; line-height:1; height:42px; border-radius:14px; background:#6640cc;
+  color:white; font-weight:560; box-shadow:inset 0 1px 0 #ffffff35,0 4px 10px #5622c620;
+}
+.dp-game .dp-go:active {transform:translateY(1px)}
+.dp-game .dp-footer:has(.dp-go:not([hidden])) {justify-content:space-between}
+.dp-game .dp-footer:has(.dp-go:not([hidden])) .dp-info {text-align:left}
+@container dp (max-width:355px) {
+  .dp-game .dp-progress {display:none}
+}
+@media (hover:hover) {
+  .dp-game .dp-go:hover {background:#512cb8}
+}
+@media (pointer:coarse) {
+  .dp-game .dp-info .dp-keys {display:none}
+  .dp-game .dp-info span.dp-touch {display:inline}
+}
+@container dp (max-width:440px) {
+  .dp-game .dp-hud {font-size:13px; gap:10px}
+  .dp-game .dp-progress {gap:3px}
+  .dp-game .dp-points {gap:4px; font-size:15px}
+  .dp-game .dp-points small {font-size:12px}
+  .dp-game .dp-go {padding-inline:15px; gap:6px}
+  .dp-game .dp-info {font-size:12px}
+  .dp-game .dp-info strong {display:block; padding:0}
+}
+@container dp (max-height:390px) {
+  .dp-game .dp-hud {height:38px}
+  .dp-game .dp-heading {padding:0 8px 7px}
+  .dp-game .dp-heading h3 {font-size:20px}
+  .dp-game .dp-heading p {font-size:12px; margin-top:3px}
+  .dp-game .dp-footer {height:53px}
+  .dp-game .dp-go {height:36px}
+}
+/* Keep the controls next to the board on phones in landscape and short laptops. */
+@container practice (min-width:510px) and (max-height:364px) {
+  .dp-game {
+    min-height:200px; grid-template-columns:clamp(194px,31%,296px) 1fr;
+    grid-template-rows:auto 1fr 1fr;
+  }
+  .dp-game .dp-hud {grid-column:1 / -1;padding-inline:18px}
+  .dp-game .dp-heading {align-self:end;padding:4px 10px 6px 16px}
+  .dp-game .dp-heading h3 {font-size:clamp(17px,2.4cqw,22px);text-wrap:balance}
+  .dp-game .dp-board {grid-area:2 / 2 / 4 / 3;margin:4px 12px 10px 6px}
+  .dp-game .dp-footer {align-self:start;flex-direction:column;height:auto;padding:6px 10px 6px 16px;gap:8px}
+  .dp-game .dp-footer .dp-info {font-size:12px}
+  .dp-game .dp-footer:has(.dp-go:not([hidden])) .dp-info {text-align:center}
+  .dp-game .dp-info strong {display:block;padding:0;font-size:14px}
+  .dp-game .dp-go {height:40px}
+}
+@container practice (min-width:510px) and (max-height:240px) {
+  .dp-game .dp-heading {padding:0 10px 3px}
+  .dp-game .dp-footer {padding-block:3px;gap:4px}
+  .dp-game .dp-board {margin-block:2px 6px}
+}
+
+/* Header, score history and the in-window help screen. */
+.dp-game .dp-hud {gap:12px;padding-inline:clamp(12px,3cqw,26px)}
+.dp-game .dp-map,.dp-game .dp-hint,.dp-game .dp-restart,.dp-sheet .dp-cross {
+  height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:8px;
+  color:var(--dp-soft);border-radius:14px;flex-shrink:0;
+}
+.dp-game .dp-map {background:var(--dp-pale);color:var(--dp-accent);padding:0 13px}
+.dp-game .dp-hint {margin-left:3px}
+.dp-game .dp-restart {margin-left:-10px;margin-right:-7px}
+.dp-game .dp-run {margin-left:auto;display:flex;gap:4px;align-items:center;font-weight:600;white-space:nowrap}
+.dp-game .dp-run svg {color:#eb7827;width:21px;height:21px}
+.dp-game .dp-points {margin-left:4px}
+.dp-game .dp-progress i {background:linear-gradient(to right,var(--dp-accent) var(--extent),var(--dp-line) var(--extent));height:6px}
+.dp-game .dp-progress i.dp-active {border:1px solid var(--dp-accent)}
+.dp-game .dp-info small {display:block;margin-top:2px;color:var(--dp-soft);font:inherit;font-size:12px}
+.dp-game .dp-info strong {white-space:nowrap}
+.dp-game .dp-go:disabled {background:var(--dp-line);color:var(--dp-soft);box-shadow:none}
+.dp-game .dp-go {min-height:44px}
+.dp-game .dp-heading h3 {text-wrap:balance}
+.dp-game .dp-info {line-height:1.26}
+@container dp (max-width:575px) {
+  .dp-game .dp-hud {gap:6px}
+  .dp-game .dp-progress {display:none}
+  .dp-game .dp-map {padding-inline:10px;gap:6px}
+  .dp-game .dp-points {margin-left:5px}
+  .dp-game .dp-points small {display:none}
+  .dp-game .dp-info strong {display:block;font-size:15px}
+  .dp-game .dp-info small {display:none}
+  .dp-game .dp-footer {gap:6px;padding-inline:12px}
+}
+@container dp (max-width:420px) {
+  .dp-game .dp-round span {display:none}
+  .dp-game .dp-hint {margin-left:0}
+  .dp-game .dp-hud {gap:4px}
+  .dp-game .dp-run {gap:1px}
+  .dp-game .dp-restart {margin-left:-4px}
+}
+@container dp (max-height:390px) {
+  .dp-game .dp-hud {height:44px}
+  .dp-game .dp-map {height:38px}
+  .dp-game .dp-go {min-height:40px}
+  .dp-game .dp-info small {display:none}
+}
+.dp-sheet {
+  position:absolute;z-index:5;inset:0;display:grid;place-items:center;grid-template-rows:minmax(0,1fr);
+  padding:clamp(6px,1.8cqh,20px);background:#17123570;overscroll-behavior:contain;
+}
+.dp-sheet .dp-card {
+  display:flex;flex-direction:column;background:var(--dp-base);border-radius:20px;
+  width:min(100%,520px);max-height:100%;min-height:0;
+  box-shadow:0 12px 45px #18152730;overflow:hidden;
+}
+.dp-sheet .dp-bar {display:flex;align-items:center;justify-content:space-between;padding:4px 10px 4px 20px;gap:6px}
+.dp-sheet h3 {margin:0;color:var(--dp-ink);font:640 20px/1.2 var(--ui-font);letter-spacing:-.03em}
+.dp-sheet .dp-body {padding:0 20px 16px;overflow:auto;overscroll-behavior:contain;scroll-padding:8px}
+.dp-sheet .dp-stats,.dp-sheet .dp-review {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;
+}
+.dp-sheet .dp-stats b {font-weight:620}
+.dp-stats>b {display:flex;align-items:center;gap:6px;color:var(--dp-accent)}
+.dp-sheet .dp-legend {font-size:13px;color:var(--dp-soft);margin:7px 0 12px}
+.dp-sheet .dp-chapter {margin-top:10px}
+.dp-sheet .dp-chapter h4 {
+  display:flex;justify-content:space-between;align-items:center;
+  font:570 14px/1.3 var(--ui-font);margin:0 0 4px;
+}
+.dp-sheet .dp-chapter h4 span {font:480 12px/1.3 var(--ui-font);color:var(--dp-soft)}
+.dp-sheet .dp-chapter>div {display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.dp-sheet .dp-chapter button {
+  display:grid;place-content:center;gap:2px;height:46px;line-height:1.1;
+  background:color-mix(in srgb,var(--dp-line) 55%,transparent);border-radius:10px;font-weight:580;
+}
+.dp-sheet .dp-chapter small {font-size:11px;color:var(--dp-soft)}
+.dp-sheet .dp-chapter .dp-played {background:var(--dp-pale);color:var(--dp-accent)}
+.dp-sheet .dp-chapter .dp-perfect {background:#6241c3;color:white}
+.dp-sheet .dp-perfect small {color:white}
+.dp-sheet .dp-chapter [aria-current] {box-shadow:inset 0 0 0 2px var(--dp-accent)}
+.dp-sheet .dp-chapter .dp-perfect[aria-current] {outline:2px solid var(--dp-accent);outline-offset:1px}
+.dp-sheet .dp-review {margin-top:16px}
+.dp-sheet .dp-go {padding-inline:16px}
+.dp-sheet.dp-advice .dp-card {max-width:424px}
+.dp-sheet.dp-advice .dp-body>b {color:var(--dp-accent);font-size:13px}
+.dp-sheet.dp-advice p {font:500 16px/1.45 var(--ui-font);letter-spacing:-.01em;margin:10px 0 16px}
+.dp-sheet .dp-rules {color:var(--dp-soft);font-size:13px;line-height:1.45;border-top:1px solid var(--dp-line);padding:14px 0 18px}
+.dp-sheet.dp-advice .dp-go {margin-left:auto}
+@container practice (max-width:465px) {
+  .dp-sheet .dp-stats {display:grid;grid-template-columns:1fr 1fr}
+  .dp-sheet .dp-body {padding-inline:12px}
+  .dp-sheet .dp-bar {padding-inline:12px 5px}
+  .dp-sheet .dp-chapter>div {gap:4px}
+  .dp-sheet .dp-review {font-size:12px}
+}
+@media (hover:hover) {
+  .dp-game :is(.dp-hint,.dp-restart):hover,.dp-sheet .dp-cross:hover {background:var(--dp-pale);color:var(--dp-accent)}
+  .dp-game .dp-map:hover,.dp-sheet .dp-chapter button:hover {box-shadow:inset 0 0 0 2px var(--dp-accent)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .dp-sheet .dp-card {animation:dp-arrive .18s ease-out}
+  .dp-game.dp-answered .dp-points svg {animation:dp-reward .45s ease-out}
+  .dp-game .dp-hud button,.dp-sheet button,.dp-game .dp-go {transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+  @keyframes dp-arrive {from{opacity:0;transform:translateY(6px)}}
+  @keyframes dp-reward {40%{transform:scale(1.35) rotate(45deg)}}
+}
+
+/* Training targets and the independent five-question exam. */
+:is(.dp-game,.dp-sheet) {--dp-warn:#8c4311;--dp-wash:#ffe9cf}
+html[data-theme=dark] :is(.dp-game,.dp-sheet) {--dp-warn:#ffc586;--dp-wash:#493629}
+.dp-game .dp-floor {
+  margin-left:auto;white-space:nowrap;font-size:13px;font-weight:600;
+  color:var(--dp-accent);background:var(--dp-pale);padding:5px 9px;border-radius:10px;
+}
+.dp-game .dp-run {margin-left:2px}
+.dp-game .dp-progress {flex-shrink:1;min-width:40px}
+.dp-game.dp-short .dp-info strong {color:var(--dp-warn)}
+.dp-sheet .dp-chapter .dp-miss,.dp-sheet .dp-results .dp-miss {background:var(--dp-wash);color:var(--dp-warn)}
+.dp-sheet .dp-miss small {color:inherit;white-space:nowrap}
+.dp-sheet .dp-exam-open,.dp-sheet .dp-back {
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 12px;
+  color:var(--dp-accent);background:var(--dp-pale);border-radius:14px;font-weight:560;
+}
+.dp-sheet .dp-exam-open {margin-left:auto;min-height:38px}
+.dp-exam-sheet .dp-card {max-width:436px}
+.dp-exam-sheet .dp-exam-status {
+  display:flex;align-items:center;gap:8px;color:var(--dp-accent);
+  background:var(--dp-pale);border-radius:13px;padding:13px 15px;
+}
+.dp-exam-status svg {width:23px;height:23px}
+.dp-exam-status strong {font-weight:620;font-size:16px}
+.dp-exam-status span {margin-left:auto;font-weight:600;white-space:nowrap}
+.dp-exam-sheet .dp-results {
+  list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0;
+}
+.dp-exam-sheet .dp-results li {
+  display:grid;place-items:center;gap:2px;background:var(--dp-line);color:var(--dp-soft);
+  border-radius:12px;padding:8px 0;
+}
+.dp-exam-sheet .dp-results b {font-weight:620;font-size:18px}
+.dp-exam-sheet .dp-results .dp-good {background:#6241c3;color:white}
+.dp-exam-sheet .dp-exam-note {font-size:15px;line-height:1.45;margin:12px 0}
+.dp-exam-sheet .dp-record {line-height:1.6;font-size:13px;margin:0 0 12px}
+.dp-exam-sheet .dp-rules {padding:10px 0 14px}
+.dp-exam-sheet .dp-body {padding-bottom:0}
+.dp-exam-sheet .dp-exam-note span {display:block;color:var(--dp-soft);font-size:13px;margin-top:3px}
+.dp-exam-sheet .dp-exam-actions {display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 20px 16px}
+@container practice (max-width:465px) {
+  .dp-exam-sheet .dp-exam-actions {padding-inline:12px}
+}
+@container dp (max-width:632px) {
+  .dp-game:not(.dp-taking) .dp-progress {display:none}
+}
+@container dp (max-width:480px) {
+  .dp-game .dp-run {display:none}
+  .dp-game .dp-floor {font-size:12px;padding:5px 7px}
+}
+@container dp (max-width:370px) {
+  .dp-game .dp-map {padding-inline:7px;gap:4px}
+  .dp-game .dp-map svg {width:15px}
+  .dp-game .dp-points {margin-left:0;font-size:14px;gap:3px}
+  .dp-game .dp-points svg {width:15px}
+  .dp-game.dp-answered .dp-info strong {font-size:14px}
+  .dp-game.dp-answered .dp-go {padding-inline:12px}
+  .dp-game.dp-answered .dp-go svg {display:none}
+}
+@container practice (max-width:365px) {
+  .dp-sheet .dp-stats {font-size:12px}
+  .dp-sheet .dp-exam-open,.dp-sheet .dp-back,.dp-sheet .dp-go {font-size:13px;padding-inline:10px;gap:5px}
+  .dp-exam-sheet .dp-exam-status {padding:11px 9px;gap:6px}
+  .dp-exam-status strong {font-size:14px}
+  .dp-exam-sheet .dp-exam-actions .dp-go svg {display:none}
+}
+@container practice (max-height:364px) and (min-width:510px) {
+  .dp-exam-sheet .dp-card {max-width:620px}
+  .dp-exam-sheet .dp-body {display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding-bottom:4px}
+  .dp-exam-sheet .dp-exam-status {padding:8px;gap:5px;font-size:12px}
+  .dp-exam-status strong {font-size:14px}
+  .dp-exam-sheet .dp-exam-actions {padding-block:4px 8px}
+  .dp-exam-sheet :is(.dp-exam-status,.dp-results,.dp-rules,.dp-exam-note,.dp-record) {margin:0;align-self:center}
+  .dp-exam-sheet :is(.dp-rules,.dp-exam-note,.dp-record) {font-size:13px;line-height:1.3;padding:0;border:0}
+  .dp-exam-sheet .dp-results li {padding:2px}
+}
+@container practice (max-height:232px) and (min-width:510px) {
+  .dp-exam-sheet .dp-bar {padding-block:0}
+  .dp-exam-sheet .dp-body {gap:4px 12px}
+  .dp-exam-sheet .dp-body :is(.dp-rules,.dp-exam-note,.dp-record) {font-size:12px}
+}
+@media (hover:hover) {
+  .dp-sheet :is(.dp-exam-open,.dp-back):hover {box-shadow:inset 0 0 0 2px var(--dp-accent)}
+  .dp-exam-sheet .dp-go:hover {background:#512cb8}
+}

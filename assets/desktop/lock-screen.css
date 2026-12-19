@@ -1,0 +1,273 @@
+.desktop-lock {
+  --lock-ink: #1d1b20;
+  --lock-tint: rgb(83 76 96 / 10%);
+  --lock-ease: cubic-bezier(.42, 0, .28, 1);
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--lock-tint);
+  color: var(--lock-ink);
+  text-align: center;
+  touch-action: pinch-zoom;
+}
+
+[data-theme="dark"] .desktop-lock {
+  --lock-ink: #f7f5f8;
+  --lock-tint: rgb(15 14 18 / 52%);
+}
+
+.desktop-lock::backdrop { background: transparent; }
+
+.desktop:has(> .desktop-lock[open]:not([data-unlocking])) > .wallpaper canvas,
+.desktop:has(> .desktop-lock[open]:not([data-unlocking])) > .wallpaper::before {
+  filter: blur(1.5px);
+}
+
+.desktop:has(> .desktop-lock[open]:not([data-unlocking])) > .wallpaper canvas { opacity: .56; }
+.desktop:has(> .desktop-lock[open]:not([data-unlocking])) > .wallpaper::before { opacity: .2; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .desktop:has(> .desktop-lock[open][data-entering]) > .wallpaper canvas,
+  .desktop:has(> .desktop-lock[open][data-entering]) > .wallpaper::before {
+    transition: opacity 950ms cubic-bezier(.42, 0, .28, 1);
+  }
+
+  .desktop:has(> .desktop-lock[open][data-waiting]) > .wallpaper canvas,
+  .desktop:has(> .desktop-lock[open][data-waiting]) > .wallpaper::before {
+    opacity: 0;
+  }
+
+  .desktop:has(> .desktop-lock[open][data-unlocking]) > .wallpaper canvas,
+  .desktop:has(> .desktop-lock[open][data-unlocking]) > .wallpaper::before {
+    /* Finish at the desktop's default sharpness before the dialog is removed. */
+    transition: filter 420ms cubic-bezier(.4, 0, .2, 1), opacity 420ms cubic-bezier(.4, 0, .2, 1);
+  }
+}
+
+.desktop:has(> .desktop-lock[open]) > :is(.menubar, .workspace, .desk-footer) {
+  transition: opacity 420ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.desktop:has(> .desktop-lock[open]:not([data-unlocking])) > :is(.menubar, .workspace, .desk-footer) {
+  opacity: 0;
+  transition: none;
+}
+
+.desktop-lock-layout {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 1fr auto 1fr;
+  gap: clamp(12px, 2.4vh, 24px);
+  min-height: 100%;
+  padding-block: max(clamp(32px, 10vh, 108px), env(safe-area-inset-top), env(safe-area-inset-bottom));
+  padding-inline: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.desktop-lock-clock {
+  align-self: start;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.desktop-lock-date {
+  font-size: clamp(16px, 2.4vmin, 23px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.desktop-lock-time {
+  font-size: clamp(76px, 17vmin, 176px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+  line-height: .92;
+}
+
+.desktop-lock-profile {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.desktop-lock-portrait {
+  display: block;
+  width: clamp(64px, 9.2vmin, 92px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 1px solid #ffffff50;
+}
+
+.desktop-lock-profile h2 {
+  margin: 10px 0 3px;
+  font-size: clamp(22px, 2.95vmin, 29px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+}
+
+.desktop-lock-role {
+  font: 400 13px/18px var(--ui-font);
+  margin: 5px 0 0;
+}
+
+.desktop-lock-hint {
+  position: absolute;
+  inset-inline: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  inset-block-end: max(clamp(22px, 6.3dvh, 68px), env(safe-area-inset-bottom));
+  margin: 0 auto;
+  width: min(320px, 86%);
+  height: 50px;
+  display: grid;
+  place-items: center;
+  font: 500 14px/20px var(--ui-font);
+  letter-spacing: -.019em;
+  background: #ffffff91;
+  border: 1px solid #ffffffc7;
+  border-radius: 25px;
+}
+[data-theme=dark] .desktop-lock-hint { background: #ffffff24; border-color: #ffffff47; }
+
+/* The artwork scales independently of the clock and the video portrait. */
+.lock-art { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.lock-orbits {
+  --violet: url(icons/orbit/violet.svg);
+  --blue: url(icons/orbit/blue.svg);
+  --inner: url(icons/orbit/inner.svg);
+  --outer: url(icons/orbit/outer.svg);
+  --inner-edge: url(icons/orbit/inner-edge.svg);
+  --outer-edge: url(icons/orbit/outer-edge.svg);
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: min(100vw, 178dvh); aspect-ratio: 16/9;
+  background:
+    url(icons/orbit/dot-10.svg) 42.37% 73% / .52% auto no-repeat,
+    url(icons/orbit/dot-12.svg) 57.4% 35.67% / .625% auto no-repeat,
+    url(icons/orbit/dot-12.svg) 16.77% 77.15% / .625% auto no-repeat,
+    url(icons/orbit/dot-14.svg) 68.63% 69.89% / .73% auto no-repeat,
+    url(icons/orbit/dot-8.svg) 33.73% 47.39% / .417% auto no-repeat,
+    var(--violet) 26.92% 74.54% / 39.0625% auto no-repeat,
+    var(--blue) 73.87% 36.93% / 36.72% auto no-repeat;
+}
+[data-theme=dark] .lock-orbits {
+  --violet: url(icons/orbit/night-violet.svg);
+  --blue: url(icons/orbit/night-blue.svg);
+  --inner: url(icons/orbit/night-inner.svg);
+  --outer: url(icons/orbit/night-outer.svg);
+  --inner-edge: url(icons/orbit/night-inner-edge.svg);
+  --outer-edge: url(icons/orbit/night-outer-edge.svg);
+}
+.lock-orbits span {
+  position: absolute; translate: -50% -50%; aspect-ratio: 1;
+  background: center / contain no-repeat;
+}
+.lock-orbits :is(.orbit-inner,.orbit-outer) { left: 50%; top: 52.69%; rotate: -13deg; }
+.lock-orbits .orbit-inner { width: 57.29%; aspect-ratio: 1100/358; background-image: var(--inner); }
+.lock-orbits .orbit-outer { width: 72.92%; aspect-ratio: 1400/556; background-image: var(--outer); }
+.orbit-inner::after, .orbit-outer::after {
+  content: ""; position: absolute; inset: 0; translate: -.08% 1.08%;
+  background: var(--inner-edge) center / contain no-repeat;
+}
+.orbit-outer::after { background-image: var(--outer-edge); translate: -.06% .7%; }
+.lock-orbits .orbit-work { left: 22.95%; top: 57.8%; width: 4.95%; rotate: -12deg; background-image: url(icons/orbit/work.png); }
+.lock-orbits .orbit-cube { left: 32.73%; top: 35.74%; width: 3.23%; rotate: 8deg; background-image: url(icons/orbit/cube.png); }
+.lock-orbits .orbit-picture { left: 74.04%; top: 37%; width: 3.86%; rotate: 12deg; background-image: url(icons/orbit/picture.png); }
+.lock-orbits .orbit-call { left: 65.2%; top: 64.8%; width: 4.56%; rotate: 8deg; background-image: url(icons/orbit/call.png); }
+.orbit-call::after {
+  content: ""; position: absolute; inset: 20%; border-radius: 29%; border: 1px solid #ffffff5e;
+  background: linear-gradient(#ffffff91, #ffffff05 32%, transparent 83%, #aaf9ff54);
+}
+.lock-orbits .orbit-reel { left: 79.28%; top: 60.03%; width: 4.9%; rotate: 13deg; background-image: url(icons/orbit/reel.png); }
+.lock-orbits .orbit-resume { left: 35.1%; top: 74.66%; width: 3.64%; rotate: -16deg; background-image: url(icons/orbit/resume.png); }
+@media (min-width: 681px) and (max-width: 1199px) {
+  .lock-orbits { width: min(126vw, calc(54vw + 552px), 165dvh); }
+}
+@media (max-width: 680px) {
+  .desktop-lock-hint { width: min(260px, 86%); height: 46px; }
+  .lock-orbits { width: min(100vw, 60dvh); aspect-ratio: 1; background: none; }
+  .lock-orbits :is(.orbit-inner,.orbit-outer) { top: 47.45%; rotate: -22deg; }
+  .lock-orbits .orbit-inner { width: 100%; aspect-ratio: 390/244; background-image: url(icons/orbit/phone-inner.svg); }
+  .lock-orbits .orbit-outer { width: 125.13%; aspect-ratio: 488/352; background-image: url(icons/orbit/phone-outer.svg); }
+  [data-theme=dark] .lock-orbits :is(.orbit-inner,.orbit-outer) { opacity: .3; }
+  .orbit-inner::after, .orbit-outer::after, .lock-orbits .orbit-picture { display: none; }
+  .lock-orbits .orbit-work { left: 16.19%; top: 36.53%; width: 12.31%; rotate: -14deg; }
+  .lock-orbits .orbit-cube { left: 25.55%; top: 12.4%; width: 8.21%; rotate: 14deg; }
+  .lock-orbits .orbit-call { left: 74.25%; top: 14.51%; width: 12.42%; rotate: 13deg; }
+  .lock-orbits .orbit-reel { left: 80.52%; top: 67.4%; width: 13.34%; rotate: 12deg; }
+  .lock-orbits .orbit-resume { left: 36.81%; top: 93.25%; width: 9.75%; rotate: -12deg; }
+}
+
+.desktop-lock .desktop-lock-open {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  outline: none;
+}
+
+.desktop-lock[data-keyboard] .desktop-lock-open:focus-visible {
+  outline: 2px solid var(--lock-ink);
+  outline-offset: -6px;
+}
+
+.desktop-lock[data-waiting] .desktop-lock-layout { opacity: 0; }
+
+.desktop-lock-clock { --lock-delay: 470ms; }
+.desktop-lock-hint { --lock-delay: 740ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .desktop-lock[data-entering] :is(.lock-art, .desktop-lock-profile, .desktop-lock-clock, .desktop-lock-hint) {
+    animation: desktop-lock-enter 950ms var(--lock-ease) var(--lock-delay, 0ms) backwards;
+  }
+}
+
+.desktop-lock[data-unlocking] {
+  animation: desktop-lock-fade 420ms cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.desktop-lock[data-unlocking] .desktop-lock-layout {
+  animation: desktop-lock-lift 420ms cubic-bezier(.4, 0, .2, 1) both;
+}
+
+@keyframes desktop-lock-enter {
+  from { opacity: 0; }
+}
+
+@keyframes desktop-lock-fade {
+  to { opacity: 0; }
+}
+
+@keyframes desktop-lock-lift {
+  to { transform: translateY(-22px) scale(.99); }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .lock-art { display: none; }
+  .desktop-lock-hint { bottom: max(10px, env(safe-area-inset-bottom)); height: 38px; }
+  .desktop-lock-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    align-items: center;
+    align-content: center;
+    padding-block: max(16px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  }
+  .desktop-lock-clock { align-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-lock[data-unlocking],
+  .desktop-lock[data-unlocking] .desktop-lock-layout { animation: none; }
+  .desktop:has(> .desktop-lock[open]) > :is(.menubar, .workspace, .desk-footer) { transition: none; }
+}

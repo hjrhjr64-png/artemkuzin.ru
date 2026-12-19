@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56">
+  <defs>
+    <linearGradient id="shell" x2=".2" y2="1">
+      <stop stop-color="#fff"/><stop offset=".69" stop-color="#f6efff"/><stop offset="1" stop-color="#d0bcee"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".14" y2="1">
+      <stop stop-color="#fff"/><stop offset=".47" stop-color="#faf8ff"/><stop offset="1" stop-color="#ded0fc"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="16" width="58" height="38" rx="8" fill="#5c1982" opacity=".54"/>
+  <rect x="20" y="5" width="24" height="16" rx="5" fill="none" stroke="#bea3df" stroke-width="6"/>
+  <rect x="20" y="4" width="24" height="16" rx="5" fill="none" stroke="#fff" stroke-width="5"/>
+  <rect x="3" y="13" width="58" height="38" rx="8" fill="url(#shell)" stroke="#eee5ff"/>
+  <path d="M3 23h58v6q-29 16-58 0z" fill="#9273bd"/>
+  <path d="M3 27v-6a8 8 0 0 1 8-8h42a8 8 0 0 1 8 8v6q-29 14-58 0Z" fill="url(#lid)" stroke="#fff"/>
+  <rect x="26" y="28" width="12" height="11" rx="3" fill="#ac86da"/>
+  <rect x="27" y="27" width="10" height="10" rx="2.5" fill="#fff"/>
+</svg>

@@ -1,0 +1,36 @@
+.channel-window {
+  width:min(590px,94vw); height:min(78dvh,780px);
+}
+.channel-bar { flex:none; display:flex; gap:12px; align-items:center; min-height:46px; }
+.channel-bar h2 { flex:1; }
+.channel-window .toolbar-action { margin-inline-end:-9px; }
+.channel-scroll {
+  flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable;
+  background:var(--desk-surface); color:var(--desk-ink); padding:0 clamp(14px,2.8vw,32px) 24px;
+}
+.channel-scroll > *, .channel-posts article { max-width:640px; margin-inline:auto; }
+.channel-posts article { padding:16px 0 24px; }
+.channel-posts article + article { border-top:1px solid var(--desk-border); }
+.channel-posts article > header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:-6px 0 6px; color:var(--desk-muted); font-size:12px; }
+.channel-posts time { font:inherit; }
+.channel-posts a,.channel-older,.channel-status button { color:var(--desk-accent-ink); }
+.channel-window a:not(.toolbar-action):hover,.channel-status button:hover { text-decoration:underline; text-underline-offset:3px; }
+.channel-photos { display:grid; gap:4px; border-radius:10px; overflow:hidden; }
+.channel-photos:has(img:nth-child(2)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.channel-photos img { display:block; width:100%; height:auto; align-self:center; }
+.channel-text { font-size:15px; line-height:1.53; overflow-wrap:anywhere; }
+.channel-text { margin-top:14px; white-space:pre-line; }
+.channel-text a { text-decoration:underline; text-underline-offset:2px; }
+.channel-quote { display:block; padding:7px 11px; margin-bottom:10px; border-inline-start:3px solid #9583b9; border-radius:4px;
+  background:color-mix(in srgb,var(--desk-ink) 6%,transparent); font-size:13px; line-height:1.4; }
+.channel-quote strong { display:block; font-size:11px; margin-bottom:2px; }
+.channel-older { display:block; width:fit-content; font-size:13px; padding:8px; }
+.channel-status { font-size:14px; margin-block:20px; }
+.channel-status button { padding:2px 4px; text-decoration:underline; }
+.channel-thumb { background:var(--desk-surface) url('/artemkuzin.ru/assets/desktop/icons/channel.jpg') center / contain no-repeat; }
+@media (max-width:680px) {
+  .desktop .channel-window:not(.maximized,.positioned) {
+    inset:var(--desk-worktop) 6px auto; transform:none; width:auto; height:calc(100dvh - var(--desk-worktop) - 68px);
+  }
+  .channel-bar { gap:6px; }
+}

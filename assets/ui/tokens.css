@@ -1,0 +1,59 @@
+/* Shared portfolio tokens. Local Jost and Manrope from the original export. */
+@import url('/artemkuzin.ru/_remote/fonts.googleapis.com/a65db6c03bc6cdc044.css');
+
+:root {
+  /* Jost specimens used by the UI Kit and reusable components.
+     The exported portfolio keeps the original responsive rules per class. */
+  --ui-font: 'Jost', sans-serif;
+  --ui-weight-body: 400;
+  --ui-weight-heading: 800;
+  --ui-size-display: clamp(42px, 6.25vw, 120px);
+  --ui-size-project: var(--ui-size-section);
+  --ui-size-catalog: var(--ui-size-section);
+  --ui-size-section: clamp(28px, 3.13vw, 60px);
+  --ui-size-card: clamp(20px, 1.88vw, 36px);
+  --ui-size-body: clamp(16px, 1.25vw, 24px);
+  --ui-size-lead: clamp(18px, 1.56vw, 30px);
+  --ui-size-caption: clamp(14px, 1.09vw, 21px);
+  --ui-size-micro: 12px;
+  --ui-size-art: clamp(48px, 10vw, 160px);
+  --ui-line-heading: .93;
+  --ui-line-card: 1;
+  --ui-line-body: 1.2;
+  --ui-line-label: 1.2;
+  --ui-tracking-heading: -.01em;
+  --ui-tracking-title: -.01em;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+  --ui-space-8: 64px;
+  --ui-space-9: 96px;
+  --ui-gutter: clamp(20px, 5.56vw, 80px);
+  --ui-section-space: clamp(48px, 6.67vw, 96px);
+  --ui-card-padding: clamp(24px, 2.23vw, 32px);
+  --ui-gap: clamp(16px, 1.67vw, 24px);
+  --ui-radius-small: 8px;
+  --ui-radius-control: 16px;
+  --ui-radius-inner: 24px;
+  --ui-radius-card: 32px;
+  --ui-radius-media: clamp(24px, 3.34vw, 48px);
+  --ui-radius-section: clamp(32px, 5.56vw, 80px);
+  --ui-radius-pill: 9999px;
+  --ui-smoothing: 0.6;
+  --ui-control-height: 48px;
+  --ui-bg: #edf2f8;
+  --ui-surface: #fff;
+  --ui-text: #272838;
+  --ui-body: #453f3c;
+  --ui-muted: #655f5b;
+  --ui-accent: #715aff;
+  --ui-accent-hover: #5740e0;
+  --ui-accent-active: #4933c5;
+  --ui-border: #cbd2dc;
+  --ui-duration: 180ms;
+  --ui-ease: cubic-bezier(.2,.8,.2,1);
+}

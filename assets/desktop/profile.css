@@ -1,0 +1,149 @@
+/* Chapters share the case stylesheet. The profile keeps the desktop reader's sidebar. */
+.desktop .paper.profile-paper { padding: 0 0 56px; scrollbar-gutter: auto; }
+.reader:has(.profile-paper) .outline-file { background: transparent; }
+@media screen {
+  html .desktop[data-studio-glass] .paper.profile-paper { background: var(--desk-menu); }
+}
+.desktop .profile-paper > .paper-section {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.profile-paper .work-overview .case-intro { color: var(--case-copy); font-weight: 400; letter-spacing: -.1px; }
+.profile-paper .profile-portrait .work-cover-image { position: relative; aspect-ratio: 1; height: auto; }
+/* The full square can be taller than the reader. Observe the face as the page scrolls. */
+.profile-portrait .portrait-focus { position: absolute; inset: 12% 30% 54%; pointer-events: none; }
+.profile-portrait .preview-trigger:hover img { transform: none; }
+.profile-portrait .portrait-clip { border-radius: inherit; }
+.profile-opening-copy .case-byline strong { display: inline-flex; gap: 3px; align-items: center; }
+.profile-opening-copy .case-byline img { width: 18px; height: 18px; }
+.profile-introduction { margin-top: var(--case-overview-gap); }
+.desktop .profile-paper .work-body > p { color: var(--case-copy); font: inherit; }
+.profile-jobs { display: grid; gap: 20px; }
+.profile-job {
+  padding: 24px;
+  border: 1px solid var(--case-line);
+  border-radius: 16px;
+  background: var(--case-surface);
+}
+.profile-job-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--case-line);
+}
+.profile-job-header img {
+  display: block; padding: 6px; object-fit: contain;
+  background: #fff; border: 1px solid #e5e5e9; border-radius: 10px;
+}
+.profile-paper .profile-job-header h3 { margin: 0; }
+.desktop .profile-paper .profile-role, .profile-dates {
+  margin: 3px 0 0; color: var(--case-muted); font: 400 .8125rem/1.4 var(--ui-font);
+}
+.profile-job .work-body > p + p { margin-top: 12px; }
+.profile-paper .case-link { text-underline-offset: .2em; }
+@container (max-width: 560px) {
+  .profile-job { padding: 20px; }
+  .profile-job-header { grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; }
+  .profile-job-header img { grid-row: span 2; }
+  .profile-dates { grid-column: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-job.profile-arrived { animation: profile-card-in 420ms ease-out backwards; }
+  @keyframes profile-card-in { from { transform: perspective(900px) translateY(8px) rotateX(-2deg); } }
+}
+
+/* The scrolling sheet follows the case reader. Controls keep their focus rings. */
+.desktop .paper.profile-paper:focus { outline: none; }
+.reader:has(.profile-paper:focus-visible) #document-title { text-decoration: underline; text-underline-offset: .25em; }
+.profile-paper .profile-portrait img { display: block; width: 100%; height: auto; }
+
+.profile-opening-copy .case-byline { min-height: 0; }
+.profile-paper .profile-opening-copy .paper-title { margin-top: 10px; font-weight: 700; }
+.profile-signoff { margin-top: var(--case-media-gap); }
+.profile-paper .profile-contact {
+  --contact-fill: #48308a;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  padding: clamp(16px, 3.5cqi, 26px);
+  border-radius: 12px;
+  color: #fff;
+  background: #251d3d;
+  text-decoration: none;
+  cursor: pointer;
+}
+html[data-theme=dark] .profile-paper .profile-contact {
+  --contact-fill: #55408a;
+  background: #352b48;
+}
+.profile-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--contact-fill);
+  clip-path: circle(0% at 82% 50%);
+}
+.profile-contact:is(:hover, :focus-visible, :active)::before { clip-path: circle(120% at 82% 50%); }
+.profile-paper .profile-contact:focus-visible { outline: 3px solid var(--desk-focus); outline-offset: 3px; }
+.profile-contact-copy { display: grid; line-height: 1.1; }
+.profile-contact-copy strong {
+  font-size: clamp(1.0625rem, 3.8cqi, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -.028em;
+}
+.profile-contact-copy small { margin-top: 7px; color: #d1c6df; font-size: .875rem; }
+.profile-contact-plane {
+  position: relative;
+  flex: 0 0 18%;
+  max-width: 78px;
+  aspect-ratio: 1.5;
+  pointer-events: none;
+  background: #fff9ed;
+  clip-path: polygon(0 33%, 100% 0, 69% 100%, 43% 67%, 31% 85%, 29% 53%);
+}
+.profile-contact-plane::before, .profile-contact-plane::after { content: ""; position: absolute; inset: 0; }
+.profile-contact-plane::before { background: #9281aa; clip-path: polygon(29% 53%, 100% 0, 43% 67%, 31% 85%); }
+.profile-contact-plane::after { background: #d7cde5; clip-path: polygon(36% 59%, 100% 0, 69% 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-contact::before { transition: clip-path .32s ease-out; }
+  .profile-contact-plane { transition: transform .32s ease-out; }
+  .profile-contact:is(:hover, :focus-visible) .profile-contact-plane { transform: translate(7%, -5%) rotate(-4deg); }
+}
+.profile-chapter .work-body > p { max-inline-size: 64ch; }
+.profile-chapter figure + p { margin-top: var(--case-media-gap); }
+.profile-chapter figcaption { margin-top: 10px; line-height: 1.5; }
+.profile-prints {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+  padding: clamp(16px, 5cqi, 38px) 6%;
+  border-radius: 12px;
+  background: #e6dcf2;
+}
+html[data-theme=dark] .profile-prints { background: #3e354b; }
+.profile-prints > figure {
+  width: 31%;
+  padding: clamp(3px, .9cqi, 7px);
+  background: #faf7f0;
+  box-shadow: 0 3px 9px #28203335;
+  rotate: -5deg;
+}
+.profile-prints > figure:nth-child(2) { margin-inline: -1%; z-index: 1; rotate: 2deg; }
+.profile-prints > figure:last-child { rotate: 6deg; }
+.profile-prints > figure:focus-within { z-index: 2; }
+.profile-paper .profile-prints figure > a { border-radius: 0; }
+.profile-paper .profile-prints img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.profile-reel video { aspect-ratio: 16 / 9; height: auto; background: #191919; }
+.profile-reel video:focus-visible { outline: 2px solid var(--desk-focus); outline-offset: 3px; }

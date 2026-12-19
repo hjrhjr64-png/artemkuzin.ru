@@ -1,0 +1,61 @@
+.case-document .rm-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #e8e7e2;
+}
+
+.rm-products {
+  display: grid;
+  margin-block: var(--case-media-gap);
+}
+.rm-products article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(112px, 34%);
+  align-items: center;
+  gap: clamp(16px, 4cqw, 36px);
+  padding-block: clamp(18px, 3cqw, 26px);
+  border-top: 1px solid var(--case-line);
+}
+.rm-products article:last-child { border-bottom: 1px solid var(--case-line); }
+.case-document .rm-products h3 { margin: 0 0 8px; font-weight: 550; }
+.rm-products p { margin: 0; font-size: 15px; line-height: 1.5; }
+.rm-object {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.5;
+  border-radius: 10px;
+  background: #e5ece7;
+}
+.rm-products article:nth-child(2) .rm-object { background: #efe7e4; }
+.rm-products article:nth-child(3) .rm-object { background: #e6e8ed; }
+.rm-object img { display: block; width: 77%; height: 80%; min-height: 0; object-fit: contain; }
+@container (max-width: 420px) {
+  .rm-products article { grid-template-columns: minmax(0, 1fr) 30%; gap: 12px; }
+  .rm-object { aspect-ratio: 1; }
+}
+.rm-mobile-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 3cqw, 32px);
+  padding: clamp(16px, 4cqw, 40px);
+  margin-top: var(--case-media-gap);
+  border-radius: 14px;
+  background: #302f32;
+}
+.rm-mobile-spread figure { width: 100%; max-width: 242px; }
+.rm-mobile-spread figure:first-child { justify-self: end; }
+.rm-mobile-spread figure:nth-child(2) { margin-top: clamp(16px, 4cqw, 44px); }
+.rm-mobile-spread :is(.case-loop, figure > a) {
+  overflow: hidden;
+  border: 1px solid #575659;
+  border-radius: 10px;
+}
+.case-document .rm-mobile-spread video { border-radius: 0; }
+@container (max-width: 500px) {
+  .rm-mobile-spread { grid-template-columns: 1fr; justify-items: center; gap: 24px; }
+  .rm-mobile-spread figure:first-child { justify-self: center; }
+  .rm-mobile-spread figure:nth-child(2) { margin-top: 0; }
+}

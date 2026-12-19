@@ -1,0 +1,44 @@
+.clock-trigger { display:inline-grid; place-items:center; min-height:26px; }
+.clock-trigger > .toolbar-icon { display:none; }
+@media (max-width:680px) {
+  .desktop .menubar .clock-trigger { width:26px; height:32px; padding:0; }
+  .clock-trigger > .toolbar-icon { display:block; width:16px; height:16px; }
+}
+.calendar-toolbar { display:flex; gap:4px; align-items:center; margin:10px 12px 4px 15px; }
+.calendar-toolbar h2 { flex:1; margin:0; font-size:16px; letter-spacing:-.02em; font-weight:600; }
+.calendar-toolbar h2::first-letter { text-transform:uppercase; }
+.calendar-toolbar button {
+  display:grid; place-items:center; width:30px; height:30px; padding:0;
+  border-radius:var(--desk-control-radius);
+}
+.calendar-grid {
+  width:calc(100% - 20px); margin:0 10px 10px; table-layout:fixed;
+  border-collapse:separate; border-spacing:2px; text-align:center;
+}
+.calendar-grid th { height:21px; color:var(--desk-muted); font-size:11px; font-weight:500; }
+.calendar-grid td { height:34px; padding:0; }
+.calendar-grid button {
+  position:relative; width:100%; min-height:34px; padding:0;
+  border-radius:var(--desk-control-radius); font-size:12px; font-variant-numeric:tabular-nums;
+}
+.calendar-grid button[aria-current=date] { font-weight:600; }
+.calendar-grid td[aria-selected=true] button {
+  background:var(--desk-selected); color:var(--desk-accent-ink); font-weight:600;
+}
+@media (forced-colors:none) {
+  body.desktop .calendar-grid td button[aria-current=date] {
+    isolation:isolate; color:white; background:transparent; font-weight:600; text-decoration:none;
+  }
+  .calendar-grid button[aria-current=date]::before {
+    content:''; position:absolute; z-index:-1; left:50%; top:50%; translate:-50% -50%;
+    width:min(37px,100%); max-height:100%; aspect-ratio:1; border-radius:50%; background:#6036af;
+  }
+}
+@media (pointer:coarse) {
+  .calendar-grid td, .calendar-grid button { min-height:38px; height:38px; }
+}
+@media (forced-colors:active) {
+  .calendar-grid button[aria-current=date] { outline:1px solid CanvasText; outline-offset:-1px; }
+  .calendar-grid td[aria-selected=true] button { background:Highlight; color:HighlightText; forced-color-adjust:none; }
+  .calendar-grid td[aria-selected=true] button:focus-visible { outline:2px solid HighlightText; outline-offset:-3px; }
+}

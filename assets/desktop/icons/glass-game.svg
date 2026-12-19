@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="glass" cx=".35" cy=".22" r=".79">
+      <stop stop-color="#dfc6ff"/><stop offset=".35" stop-color="#a975ff"/>
+      <stop offset=".7" stop-color="#7439ee"/><stop offset=".91" stop-color="#4722ba"/>
+      <stop offset="1" stop-color="#8161fa"/>
+    </radialGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".4" stop-color="#ede9ff" stop-opacity=".1"/><stop offset="1" stop-color="#c1b4ff"/>
+    </linearGradient>
+    <linearGradient id="ivory" x2=".28" y2="1"><stop stop-color="white"/><stop offset=".7" stop-color="#fffbff"/><stop offset="1" stop-color="#e4dcff"/></linearGradient>
+    <g id="paw" transform="rotate(-12 64 64)">
+      <ellipse cx="34" cy="58" rx="8" ry="12" transform="rotate(-24 34 58)"/>
+      <ellipse cx="53" cy="43" rx="9" ry="13" transform="rotate(-9 53 43)"/>
+      <ellipse cx="76" cy="43" rx="9" ry="13" transform="rotate(10 76 43)"/>
+      <ellipse cx="95" cy="58" rx="8" ry="12" transform="rotate(24 95 58)"/>
+      <path d="M64 60c-11 0-27 18-27 28 0 9 8 13 16 11 8-3 15-3 23 0 9 2 16-2 16-11 0-10-17-28-28-28Z"/>
+    </g>
+  </defs>
+  <circle cx="64" cy="64" r="59" fill="url(#glass)" stroke="#5422c7" stroke-width="1.5"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <path d="M17 37Q64 2 111 37M16 88Q64 124 112 88" stroke="#fff" stroke-width="4" opacity=".24" fill="none"/>
+  <use href="#paw" fill="#38167f" opacity=".44" y="4"/>
+  <use href="#paw" fill="url(#ivory)" stroke="#fff" stroke-width="1.4"/>
+  <path d="M22 30Q42 3 82 12Q46 13 22 30" fill="white" opacity=".92"/>
+</svg>

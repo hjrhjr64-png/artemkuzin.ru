@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link href="/artemkuzin.ru/_remote/fonts.googleapis.com/f567564b0ac1bde7e4.css" rel="stylesheet">
+<link rel="stylesheet" href="/artemkuzin.ru/assets/ui/tokens.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A/B-аналитика — Кейс портфолио</title>
+
+
+
+<link rel="stylesheet" href="/artemkuzin.ru/assets/ui/ab-standalone.css">
+<link rel="stylesheet" href="/artemkuzin.ru/assets/ui/components.css">
+<link rel="stylesheet" href="/artemkuzin.ru/assets/ui/adapters.css">
+<script type="module" src="/artemkuzin.ru/assets/ui/smoothing.js"></script>
+<link rel="stylesheet" href="/artemkuzin.ru/assets/ui/carousel-edges.css">
+<script type="module" src="/artemkuzin.ru/assets/ui/carousel-edges.js"></script>
+</head>
+<body>
+<div class="ab-case">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<div class="hero">
+  <div class="hero-white">
+    <div class="container">
+      <h1 class="hero__title">Данные были. Смысла&nbsp;&mdash; нет</h1>
+      <p class="hero__desc">Внутренняя платформа для&nbsp;A/B-аналитики. Аналитики тонули в&nbsp;таблице и&nbsp;не&nbsp;могли нормально сравнить группы. Я&nbsp;упростил восприятие метрик, сократил визуальный шум и&nbsp;сделал данные пригодными для&nbsp;быстрых решений</p>
+      <div class="hero__tags">
+        <div class="tag-pill"><span class="tag-pill__label">Роль</span><span class="tag-pill__value">Product Designer</span></div>
+        <div class="tag-pill"><span class="tag-pill__label">Платформа</span><span class="tag-pill__value">Внутренняя платформа</span></div>
+        <div class="tag-pill"><span class="tag-pill__label">Фокус</span><span class="tag-pill__value">Прототипирование</span></div>
+      </div>
+    </div>
+    <div class="laptop-wrap">
+      <div class="laptop-mockup">
+        <img src="/artemkuzin.ru/_embed/ab-test-case/images/laptop-mockup.png" alt="A/B Analytics Platform" loading="eager">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTEXT — ЧТО НЕ ТАК
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label reveal"><span class="section-label__line"></span><span class="section-label__text">Контекст</span><span class="section-label__line"></span></div>
+    <h2 class="section-title reveal">Что не&nbsp;так</h2>
+    <p class="section-desc reveal">Платформа знала всё про&nbsp;данные. Но&nbsp;показывала это так, что&nbsp;хотелось закрыть вкладку</p>
+    <div class="cards-grid">
+      <div class="problem-card reveal reveal-d1">
+        <span class="problem-card__emoji">📋</span>
+        <h3 class="problem-card__title">Бесконечная простыня</h3>
+        <p class="problem-card__desc">Все метрики, все срезы, все группы&nbsp;&mdash; в&nbsp;одном полотне. Пока доскроллишь до&nbsp;нужного, забудешь зачем открыл</p>
+      </div>
+      <div class="problem-card reveal reveal-d2">
+        <span class="problem-card__emoji">🔒</span>
+        <h3 class="problem-card__title">Ноль гибкости</h3>
+        <p class="problem-card__desc">Хочешь только iOS? Только выручку? Только две группы из&nbsp;четырёх? Нет, смотри всё. Или&nbsp;никак</p>
+      </div>
+      <div class="problem-card reveal reveal-d3">
+        <span class="problem-card__emoji">🤕</span>
+        <h3 class="problem-card__title">Сравнивай на&nbsp;глаз</h3>
+        <p class="problem-card__desc">Данные размазаны по&nbsp;колонкам. Чтобы понять, какая группа лучше&nbsp;&mdash; нужна фотографическая память</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOLUTION
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label reveal"><span class="section-label__line"></span><span class="section-label__text">Решение</span><span class="section-label__line"></span></div>
+    <h2 class="section-title reveal">Не&nbsp;показывай всё подряд.<br><span class="section-title__accent">Дай управление</span></h2>
+    <p class="section-desc reveal">Аналитик сам решает, что&nbsp;видеть и&nbsp;как сравнивать.<br>Платформа подчиняется, а&nbsp;не&nbsp;диктует</p>
+    <div class="solution-cards">
+      <!-- Card 1: Summary -->
+      <div class="sol-card reveal reveal-d1">
+        <div class="sol-card__img">
+          <img src="/artemkuzin.ru/_embed/ab-test-case/images/sol-1.png" alt="Карточки ключевых метрик">
+        </div>
+        <div class="sol-card__body">
+          <span class="sol-card__emoji">📈</span>
+          <h3 class="sol-card__title">Главное&nbsp;&mdash; сверху</h3>
+          <p class="sol-card__short">Ключевые показатели видны сразу, без&nbsp;погружения в&nbsp;таблицу</p>
+          <p class="sol-card__long">Карточки с&nbsp;топ-метриками и&nbsp;дельтами вынесены над&nbsp;таблицей. Покупки, выручка, средний чек, конверсия&nbsp;&mdash; и&nbsp;сразу понятно, растём или&nbsp;падаем. Общая картина за&nbsp;секунду</p>
+        </div>
+      </div>
+      <!-- Card 2: Filters -->
+      <div class="sol-card reveal reveal-d2">
+        <div class="sol-card__img">
+          <img src="/artemkuzin.ru/_embed/ab-test-case/images/sol-2.png" alt="Фильтры: срезы, метрики, группы">
+        </div>
+        <div class="sol-card__body">
+          <span class="sol-card__emoji">🎛️</span>
+          <h3 class="sol-card__title">Покажи только нужное</h3>
+          <p class="sol-card__short">Три фильтра + поиск. Никакого мусора на&nbsp;экране</p>
+          <p class="sol-card__long">Группы, метрики, срезы&nbsp;&mdash; три независимых дропдауна. Контрольная всегда на&nbsp;месте. Срезы с&nbsp;вложенностью: платформа → iOS / Android, регион → Москва / СПб. Плюс поиск метрик на&nbsp;лету&nbsp;&mdash; начинаешь печатать, таблица фильтруется</p>
+        </div>
+      </div>
+      <!-- Card 3: Comparison -->
+      <div class="sol-card reveal reveal-d3">
+        <div class="sol-card__img">
+          <img src="/artemkuzin.ru/_embed/ab-test-case/images/sol-3.png" alt="Режим сравнения групп">
+        </div>
+        <div class="sol-card__body">
+          <span class="sol-card__emoji">🌡️</span>
+          <h3 class="sol-card__title">Все группы&nbsp;&mdash; в&nbsp;одной ячейке</h3>
+          <p class="sol-card__short">Компактный режим с&nbsp;heatmap. Инсайт бросается в&nbsp;глаза</p>
+          <p class="sol-card__long">Переключатель «Таблица / Сравнение». В&nbsp;компактном режиме дельты всех групп стоят рядом с&nbsp;цветовыми точками. Heatmap подсвечивает силу: зелёный&nbsp;&mdash; рост, красный&nbsp;&mdash; просадка. Лучший результат&nbsp;&mdash; жирным. Паттерны видны мгновенно</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROTOTYPE
+     ============================================================ -->
+<section class="prototype-section">
+  <div class="container">
+    <div class="prototype-wrap reveal">
+      <div class="prototype-header">
+        <div class="prototype-header__left">
+          <div class="prototype-dots">
+            <span class="prototype-dot prototype-dot--red"></span>
+            <span class="prototype-dot prototype-dot--yellow"></span>
+            <span class="prototype-dot prototype-dot--green"></span>
+          </div>
+          <span class="prototype-header__title">Потыкай сам</span>
+        </div>
+        <span class="prototype-header__badge">Вайбкод 🥰</span>
+      </div>
+      <div class="prototype-body">
+        <iframe src="/artemkuzin.ru/_embed/ab-test-case/prototype.html" loading="lazy" title="A/B Test Platform Prototype"></iframe>
+      </div>
+      <div class="prototype-mobile-stub">
+        <span class="prototype-mobile-stub__emoji">🌚</span>
+        <span class="prototype-mobile-stub__text">Прототип доступен только на&nbsp;десктопе</span>
+      </div>
+      <div class="prototype-footer">👆 Пощёлкай фильтры · переключи режим · поищи метрику</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BEFORE / AFTER
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label reveal"><span class="section-label__line"></span><span class="section-label__text">Было → Стало</span><span class="section-label__line"></span></div>
+    <h2 class="section-title reveal">Если коротко</h2>
+    <p class="section-desc reveal">Что изменилось для&nbsp;аналитика</p>
+    <div class="comparison-wrap">
+      <div class="comp-col comp-col--before reveal reveal-d1">
+        <div class="comp-col__title comp-col__title--red">❌ Было</div>
+        <ul class="comp-list">
+          <li>Все данные в&nbsp;одной простыне&nbsp;&mdash; листай и&nbsp;ищи</li>
+          <li>Выбрать нужные группы или&nbsp;метрики? Нельзя</li>
+          <li>Один режим на&nbsp;все случаи жизни</li>
+          <li>Сравнение групп&nbsp;&mdash; упражнение для&nbsp;памяти</li>
+          <li>Где инсайт непонятно, всё одинаковое</li>
+        </ul>
+      </div>
+      <div class="comp-col comp-col--after reveal reveal-d2">
+        <div class="comp-col__title comp-col__title--green">✅ Стало</div>
+        <ul class="comp-list">
+          <li>Сводка ключевых метрик&nbsp;&mdash; сразу видно общую картину</li>
+          <li>Три фильтра + поиск, на&nbsp;экране только нужное</li>
+          <li>Два режима: детальный и&nbsp;компактное сравнение</li>
+          <li>Группы рядом в&nbsp;одной ячейке&nbsp;&mdash; сравнение за&nbsp;секунду</li>
+          <li>Heatmap подсвечивает, где рост и&nbsp;где просадка</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESULTS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label reveal"><span class="section-label__line"></span><span class="section-label__text">Результат</span><span class="section-label__line"></span></div>
+    <h2 class="section-title reveal">А&nbsp;оно вообще сработало?</h2>
+    <p class="section-desc reveal">Прогнозные метрики на&nbsp;основе аналогичных кейсов редизайна</p>
+    <div class="stats-grid">
+      <div class="stat-card reveal reveal-d1">
+        <div class="stat-card__number stat-card__number--orange" data-count="-40" data-suffix="%">−40%</div>
+        <div class="stat-card__label">Время до&nbsp;инсайта</div>
+        <div class="stat-card__sub">фильтры + сводка</div>
+      </div>
+      <div class="stat-card reveal reveal-d2">
+        <div class="stat-card__number stat-card__number--blue" data-count="-60" data-suffix="%">−60%</div>
+        <div class="stat-card__label">Ошибки сравнения</div>
+        <div class="stat-card__sub">компактный режим</div>
+      </div>
+      <div class="stat-card reveal reveal-d3">
+        <div class="stat-card__number stat-card__number--green" data-count="4" data-suffix="">4</div>
+        <div class="stat-card__label">Клика до&nbsp;результата</div>
+        <div class="stat-card__sub">вместо бесконечного скролла</div>
+      </div>
+      <div class="stat-card reveal reveal-d4">
+        <div class="stat-card__number stat-card__number--purple" data-count="35" data-suffix="%" data-prefix="+">+35%</div>
+        <div class="stat-card__label">Удовлетворённость</div>
+        <div class="stat-card__sub">SUS-прогноз</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     UX PRINCIPLES
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label reveal"><span class="section-label__line"></span><span class="section-label__text">Почему это работает</span><span class="section-label__line"></span></div>
+    <h2 class="section-title reveal">Для&nbsp;тех, кто&nbsp;любит умные слова</h2>
+    <p class="section-desc reveal">Не&nbsp;потому что&nbsp;модно, а&nbsp;потому что&nbsp;работает</p>
+    <div class="principles-grid" data-carousel-edges>
+      <div class="principle-card reveal reveal-d1">
+        <span class="principle-card__emoji">🧅</span>
+        <h3 class="principle-card__title">Progressive Disclosure</h3>
+        <p class="principle-card__desc">Сначала общая картина, детали&nbsp;&mdash; по&nbsp;запросу</p>
+      </div>
+      <div class="principle-card reveal reveal-d2">
+        <span class="principle-card__emoji">🧠</span>
+        <h3 class="principle-card__title">Cognitive Load</h3>
+        <p class="principle-card__desc">Меньше данных на&nbsp;экране = меньше шума в&nbsp;голове</p>
+      </div>
+      <div class="principle-card reveal reveal-d3">
+        <span class="principle-card__emoji">🌡</span>
+        <h3 class="principle-card__title">Pre-attentive</h3>
+        <p class="principle-card__desc">Heatmap считывается до&nbsp;сознательного анализа</p>
+      </div>
+      <div class="principle-card reveal reveal-d4">
+        <span class="principle-card__emoji">⚡</span>
+        <h3 class="principle-card__title">Recognition &gt; Recall</h3>
+        <p class="principle-card__desc">Данные рядом&nbsp;&mdash; узнать проще, чем&nbsp;вспомнить</p>
+      </div>
+      <div class="principle-card reveal reveal-d5">
+        <span class="principle-card__emoji">🔧</span>
+        <h3 class="principle-card__title">Flexibility</h3>
+        <p class="principle-card__desc">Два режима&nbsp;&mdash; для&nbsp;разных задач без&nbsp;ущерба</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /ab-case -->
+
+<script>
+// Intersection Observer for scroll reveals
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); }});
+}, {threshold: 0.15});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Counter animation
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(!e.isIntersecting || e.target.dataset.counted) return;
+    e.target.dataset.counted = '1';
+    const el = e.target;
+    if(el.dataset.noAnimate) return;
+    const target = parseInt(el.dataset.count);
+    const prefix = el.dataset.prefix || (target < 0 ? '−' : '');
+    const suffix = el.dataset.suffix || '';
+    const abs = Math.abs(target);
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(eased * abs);
+      el.textContent = prefix + val + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}, {threshold: 0.5});
+document.querySelectorAll('.stat-card__number').forEach(el => countObs.observe(el));
+
+// Auto-focus prototype iframe on hover — no double-click needed
+const protoBody = document.querySelector('.prototype-body');
+const protoFrame = document.querySelector('.prototype-body iframe');
+if(protoBody && protoFrame){
+  protoBody.addEventListener('mouseenter', () => protoFrame.focus());
+}
+
+// Prototype window controls
+(function(){
+  const wrap   = document.querySelector('.prototype-wrap');
+  const body   = document.querySelector('.prototype-body');
+  const yellow = document.querySelector('.prototype-dot--yellow');
+  const green  = document.querySelector('.prototype-dot--green');
+  if(!wrap || !body || !yellow || !green) return;
+
+  const naturalH = 'clamp(500px, 52.083vw, 750px)';
+  let collapsed = false;
+  let fullscreen = false;
+
+  function exitFullscreen(){
+    wrap.classList.remove('proto-fs');
+    document.documentElement.style.overflow = '';
+    fullscreen = false;
+  }
+
+  yellow.addEventListener('click', () => {
+    if(fullscreen) return;
+    if(!collapsed){
+      body.style.height = body.offsetHeight + 'px';
+      requestAnimationFrame(() => { body.style.height = '0px'; });
+      collapsed = true;
+    } else {
+      body.style.height = naturalH;
+      collapsed = false;
+    }
+  });
+
+  green.addEventListener('click', () => {
+    if(!fullscreen){
+      if(collapsed){ body.style.height = naturalH; collapsed = false; }
+      wrap.classList.add('proto-fs');
+      document.documentElement.style.overflow = 'hidden';
+      fullscreen = true;
+    } else {
+      exitFullscreen();
+    }
+  });
+
+  // ESC key — works when page (not iframe) has focus
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && fullscreen) exitFullscreen();
+  });
+})();
+</script>
+</body>
+</html>

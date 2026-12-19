@@ -1,0 +1,8 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="15.8514" height="15.8514" transform="matrix(-1 0 0 1 47.5547 15.8515)" fill="#AE3027"/>
+<rect width="15.8514" height="15.8514" transform="matrix(-1 0 0 1 31.7031 31.7029)" fill="#AE3027"/>
+<path d="M0 47.5543V7.92574H7.92571V47.5543H0Z" fill="#AE3027"/>
+<path d="M55.4805 55.1828V15.8515H63.4062V55.1828H55.4805Z" fill="#AE3027"/>
+<path d="M7.92613 2.87854e-05L47.5547 3.05176e-05L47.5547 7.92574L7.92613 7.92574L7.92613 2.87854e-05Z" fill="#AE3027"/>
+<path d="M15.8519 55.48L55.4805 55.48L55.4805 63.4057L15.8519 63.4057L15.8519 55.48Z" fill="#AE3027"/>
+</svg>

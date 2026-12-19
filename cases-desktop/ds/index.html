@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Дизайн-система N — Артём Кузин</title>
+    <link rel="icon" href="/artemkuzin.ru/favicon.svg" />
+    <link rel="stylesheet" href="/artemkuzin.ru/_remote/fonts.googleapis.com/343401950dbe46d6fc.css" />
+    <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/case-document.css" />
+    <script type="module" src="/artemkuzin.ru/assets/desktop/case-entry.js"></script>
+  </head>
+  <body class="case-standalone">
+    <header class="case-page-header">
+      <a class="case-page-brand" href="/artemkuzin.ru/"><img src="/artemkuzin.ru/favicon.svg" alt="" />Артём Кузин</a>
+      <nav aria-label="Навигация по портфолио"><a href="/artemkuzin.ru/cases">Кейсы</a><a href="/artemkuzin.ru/about">Обо мне</a></nav>
+    </header>
+    <main class="case-document" data-discipline="UX/UI-дизайн">
+      <section class="work-cover work-overview" data-chapter="Обзор">
+        <a class="case-page-back" rel="up" href="/artemkuzin.ru/cases-desktop#file=ds"><span aria-hidden="true">←</span> Назад</a>
+        <div class="case-byline">
+          <span class="case-mark" aria-hidden="true"><img src="/artemkuzin.ru/assets/desktop/icons/cases/ds.png" width="28" height="28" data-preview-ignore alt="" /></span>
+          <strong>Дизайн-система N</strong>
+        </div>
+        <h1 class="paper-title">Как я собрал дизайн-систему для банка</h1>
+        <p class="case-intro">Когда банк начал ребрендинг, у каждого продукта были свои кнопки, поля и формы. Часть макетов всё ещё собирали в Photoshop. Дизайн-систему я спроектировал и собрал в Figma самостоятельно, а фронтенд реализовывал компоненты в коде. Переводить продукты на общую библиотеку нужно было в рамках уже запланированных релизов.</p>
+        <dl class="case-facts">
+          <div>
+            <dt>Роль</dt>
+            <dd>UX/UI-дизайн</dd>
+          </div>
+          <div>
+            <dt>Фокус</dt>
+            <dd>Компоненты и токены</dd>
+          </div>
+          <div>
+            <dt>Платформа</dt>
+            <dd>Figma и Storybook</dd>
+          </div>
+        </dl>
+        <figure class="case-hero case-model" data-case-model="ds">
+          <div class="case-model-stage">
+            <img data-preview-ignore src="/artemkuzin.ru/assets/desktop/media/case-figma/ds.png" width="648" height="349" decoding="async" alt="Два стеклянных фрагмента пазла" />
+            <button type="button" class="case-loop-toggle case-model-control" aria-label="Показать 3D-модель" hidden></button>
+          </div>
+        </figure>
+      </section>
+      <section class="work-row" data-chapter="Как расходились кнопки, поля и формы">
+        <h2 class="work-label">Как расходились кнопки, поля и формы</h2>
+        <div class="work-body">
+          <p>Я начал с аудита макетов и рабочих экранов. Основные кнопки (Primary) заметно различались между продуктами и даже на одном экране. Это было видно по высоте, скруглению, отступам, шрифту и тени. На иллюстрации ниже — шесть вариантов оформления кнопки «Продолжить».</p>
+          <figure>
+            <a href="/artemkuzin.ru/assets/desktop/media/case-figma/button-audit.png" target="_blank" rel="noopener">
+              <img loading="lazy" decoding="async" src="/artemkuzin.ru/assets/desktop/media/case-figma/button-audit.png" alt="Шесть вариантов основной кнопки «Продолжить». При одинаковой роли и фиолетовой заливке различаются ширина, отступы вокруг надписи, начертание шрифта и тень." width="648" height="432" />
+            </a>
+          </figure>
+          <p>Такой же разнобой был и в других компонентах. Подсказки к полям ввода появлялись в разных местах и с разными отступами. Формы вели себя непредсказуемо. Я описал, как должны выглядеть и вести себя компоненты при фокусе и ошибке, чтобы фронтенд мог сверить реализацию с макетом.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Почему Ant Design">
+        <h2 class="work-label">Почему Ant Design</h2>
+        <div class="work-body">
+          <p>Команда была небольшой. Если бы мы начали с собственной реализации каждого контрола, те же разработчики одновременно поддерживали бы продукты и отлаживали базовые вещи вроде ввода с клавиатуры. Я предложил взять Ant Design. У библиотеки уже было рабочее поведение компонентов, и мы могли сосредоточиться на том, что специфично для банка.</p>
+          <p>Первый набор компонентов я определил по ближайшим релизам. Начал с полей, кнопок и форм, которые понадобятся сразу нескольким продуктам. Я проектировал состояния в Figma, а разработчик проверял, какие из них можно получить настройками Ant и что потребует отдельной реализации. Продвинутые таблицы, графики и анимацию оставили на следующие итерации.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Как из поля получается банковская форма">
+        <h2 class="work-label">Как из поля получается банковская форма</h2>
+        <div class="work-body">
+          <p>Я начал с переменных Ant и собрал из них тему банка. Например, у поля есть цвет рамки при фокусе, а у кнопки — внутренний отступ для каждого размера. Эти значения я задал в библиотеке Figma. Дизайнер мог поставить на экран компактную кнопку, и разработчик понимал, какие параметры стоят за этим вариантом.</p>
+          <figure>
+            <a href="/artemkuzin.ru/assets/desktop/media/case-figma/atomic-form.png" target="_blank" rel="noopener">
+              <img loading="lazy" decoding="async" src="/artemkuzin.ru/assets/desktop/media/case-figma/atomic-form.png" alt="Слева — три слоя: заголовок «Перевод», поля получателя и суммы, кнопка «Далее». Справа — собранная из них форма перевода." width="648" height="432" />
+            </a>
+          </figure>
+          <p>У каждого слоя своя область изменений. Если банк меняет цвет ошибки, его получают все поля, которые ссылаются на этот токен. Если в одной форме нужен дополнительный реквизит, меняется сама форма. Так у продуктовых команд осталось место для своих задач, при этом базовые элементы можно поддерживать централизованно.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Один компонент в Figma и в браузере">
+        <h2 class="work-label">Один компонент в Figma и в браузере</h2>
+        <div class="work-body">
+          <p>В Figma я собрал варианты компонентов и настроил передачу токенов. В Storybook фронтенд показывал их реализацию. Для сверки мы брали одну и ту же форму. В макете видны нужные состояния, а в браузере можно поставить курсор в поле, ввести значение и посмотреть, где появится ошибка. На такой проверке сразу понятно, что поправить в библиотеке и что уточнить в макете.</p>
+          <figure>
+            <a href="/artemkuzin.ru/thumb/2/9RHrvVti2Hb5Lf8R61S8vA/4000r2351/d/ui.webp" target="_blank" rel="noopener"
+              ><img
+                loading="lazy"
+                src="/artemkuzin.ru/thumb/2/9RHrvVti2Hb5Lf8R61S8vA/4000r2351/d/ui.webp"
+                alt="Библиотека банка в Figma: компоненты Ant Design, варианты полей и параметры кнопки"
+                width="4000"
+                height="2351"
+            /></a>
+          </figure>
+          <p>На очных встречах я собирал с коллегами рабочий экран. Разработчикам, которые впервые открывали Figma, оставил короткую памятку со ссылками на библиотеки и примерами. А менеджеры могли открыть Storybook и попробовать готовый компонент ещё до обсуждения сроков новой функции.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Как переезжали действующие продукты">
+        <h2 class="work-label">Как переезжали действующие продукты</h2>
+        <div class="work-body">
+          <p>Для новых экранов правило было простым — сразу брать компоненты из общей библиотеки. С действующими продуктами я пошёл от их планов. Когда команда возвращалась к форме по своей задаче, мы смотрели, какие элементы можно заменить в этом же релизе. На соседнем экране до его очереди могла остаться старая версия.</p>
+          <p>Я ввёл дизайн-ревью на тестовом стенде для всех сценариев. Мы с разработчиком проходили форму от ввода до результата, в том числе ошибались в данных и пробовали ещё раз. Если проблема повторялась в разных формах, исправление возвращалось в базовую библиотеку.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Что изменилось в работе команды">
+        <h2 class="work-label">Что изменилось в работе команды</h2>
+        <div class="work-body">
+          <dl class="case-stats case-stats--ruled">
+            <div><dt>Быстрее собирали экраны</dt><dd>≈5×</dd></div>
+            <div><dt>Меньше правок и согласований</dt><dd>3×</dd></div>
+            <div><dt>Выше скорость переноса макетов в код</dt><dd>≈80%</dd></div>
+          </dl>
+          <p>Так команда оценила первые месяцы работы с библиотекой. Выигрыш был особенно заметен, когда другому продукту требовалась похожая форма. Я менял состав полей и порядок шагов, а разработчик собирал экран из компонентов, которые мы уже проверили в работе.</p>
+        </div>
+      </section>
+      <section class="work-more" data-chapter="Другие работы">
+        <h2>Другие работы</h2>
+        <div class="related-grid">
+          <a href="/artemkuzin.ru/cases-desktop/gpb" data-file="gpb"
+            ><img
+              src="/artemkuzin.ru/thumb/2/OE2e6yDGMMVWPP7eOKxNvg/2048r1535/d/1_241241232.webp"
+              loading="lazy"
+              decoding="async"
+              alt=""
+              width="2048"
+              height="1535"
+              srcset="
+                /artemkuzin.ru/optimized/previews/1_241241232-3fec4eb9fd2e-320.webp         320w,
+                /artemkuzin.ru/optimized/previews/1_241241232-3fec4eb9fd2e-480.webp         480w,
+                /artemkuzin.ru/optimized/previews/1_241241232-3fec4eb9fd2e-640.webp         640w,
+                /artemkuzin.ru/optimized/previews/1_241241232-3fec4eb9fd2e-800.webp         800w,
+                /artemkuzin.ru/optimized/previews/1_241241232-3fec4eb9fd2e-960.webp         960w,
+                /artemkuzin.ru/optimized/previews/1_241241232-3fec4eb9fd2e-1280.webp       1280w,
+                /artemkuzin.ru/optimized/previews/1_241241232-3fec4eb9fd2e-1600.webp       1600w,
+                /artemkuzin.ru/thumb/2/OE2e6yDGMMVWPP7eOKxNvg/2048r1535/d/1_241241232.webp 2048w
+              "
+              sizes="auto, (max-width: 600px) 80vw, (max-width: 900px) 55vw, (max-width: 1440px) 40vw, 576px"
+            /><span class="related-meta">Веб и интерфейсы</span><strong>Накопительный счёт</strong></a
+          ><a href="/artemkuzin.ru/cases-desktop/zavod" data-file="zavod"
+            ><img
+              src="/artemkuzin.ru/thumb/2/c8ALpGR2UvGIv63zBd77YQ/3840r2238/d/zavod_04.webp"
+              loading="lazy"
+              decoding="async"
+              alt=""
+              width="3840"
+              height="2238"
+              srcset="
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-320.webp         320w,
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-480.webp         480w,
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-640.webp         640w,
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-800.webp         800w,
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-960.webp         960w,
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-1280.webp       1280w,
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-1600.webp       1600w,
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-1920.webp       1920w,
+                /artemkuzin.ru/optimized/previews/zavod_04-84d95f39de85-2560.webp       2560w,
+                /artemkuzin.ru/thumb/2/c8ALpGR2UvGIv63zBd77YQ/3840r2238/d/zavod_04.webp 3840w
+              "
+              sizes="auto, (max-width: 600px) 80vw, (max-width: 900px) 55vw, (max-width: 1440px) 40vw, 576px"
+            /><span class="related-meta">Веб и интерфейсы</span><strong>Завод N</strong></a
+          ><a href="/artemkuzin.ru/cases-desktop/market" data-file="market"
+            ><img
+              src="/artemkuzin.ru/thumb/2/xZ9i0NLiV9rvEglOLvIANA/3840r2238/d/marketpleis_botov_04.webp"
+              loading="lazy"
+              decoding="async"
+              alt=""
+              width="3840"
+              height="2238"
+              srcset="
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-320.webp         320w,
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-480.webp         480w,
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-640.webp         640w,
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-800.webp         800w,
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-960.webp         960w,
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-1280.webp       1280w,
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-1600.webp       1600w,
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-1920.webp       1920w,
+                /artemkuzin.ru/optimized/previews/marketpleis_botov_04-4793635855e1-2560.webp       2560w,
+                /artemkuzin.ru/thumb/2/xZ9i0NLiV9rvEglOLvIANA/3840r2238/d/marketpleis_botov_04.webp 3840w
+              "
+              sizes="auto, (max-width: 600px) 80vw, (max-width: 900px) 55vw, (max-width: 1440px) 40vw, 576px"
+            /><span class="related-meta">Веб и интерфейсы</span><strong>Маркетплейс N</strong></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer><a href="/artemkuzin.ru/cases-desktop/operator">Следующий кейс · Мониторинг строительства N →</a></footer>
+  </body>
+</html>

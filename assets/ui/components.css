@@ -1,0 +1,34 @@
+@import url('./text-link.css');
+
+/* Shared behavior and reusable primitives; legacy aliases live in adapters.css. */
+html { -webkit-text-size-adjust: 100%; }
+body.kit { font-family: var(--ui-font); font-size: var(--ui-size-body); line-height: var(--ui-line-body); }
+::selection { background: #ddd7ff; color: #272838; }
+a { text-underline-offset: .2em; }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid var(--ui-accent-hover); outline-offset: -3px; }
+.ui-display { font: var(--ui-weight-heading) var(--ui-size-display)/var(--ui-line-heading) var(--ui-font); letter-spacing: var(--ui-tracking-heading); }
+.ui-heading { font: var(--ui-weight-heading) var(--ui-size-section)/var(--ui-line-heading) var(--ui-font); letter-spacing: var(--ui-tracking-heading); }
+.ui-title { font: var(--ui-weight-heading) var(--ui-size-card)/var(--ui-line-card) var(--ui-font); letter-spacing: var(--ui-tracking-title); }
+.ui-body { font: var(--ui-weight-body) var(--ui-size-body)/var(--ui-line-body) var(--ui-font); }
+.ui-caption { font: var(--ui-weight-body) var(--ui-size-caption)/var(--ui-line-label) var(--ui-font); }
+.ui-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-space-2); min-height: var(--ui-control-height); padding: var(--ui-space-3) var(--ui-space-5); border: 0; border-radius: var(--ui-radius-control); background: var(--ui-accent); color: #fff; font: var(--ui-weight-body) var(--ui-size-caption)/var(--ui-line-label) var(--ui-font); text-decoration: none; cursor: pointer; transition: background-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease); }
+.ui-button:hover { background: var(--ui-accent-hover); }
+.ui-button:active { background: var(--ui-accent-active); }
+.ui-button--secondary { background: var(--ui-bg); color: var(--ui-text); }
+.ui-button--secondary:hover { background: #ddd7ff; }
+.ui-button:disabled, .ui-button[aria-disabled='true'] { opacity: .45; cursor: not-allowed; }
+.ui-field { width: 100%; min-height: var(--ui-control-height); box-sizing: border-box; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-control); padding: var(--ui-space-3) var(--ui-space-4); background: var(--ui-surface); color: var(--ui-text); font-size: var(--ui-size-body); caret-color: var(--ui-accent); }
+.ui-field::placeholder { color: var(--ui-muted); }
+.ui-field[aria-invalid='true'] { border-color: #bd2440; }
+.ui-card { padding: var(--ui-card-padding); border-radius: var(--ui-radius-card); background: var(--ui-surface); }
+.ui-tag { display: inline-flex; padding: var(--ui-space-2) var(--ui-space-4); border-radius: var(--ui-radius-inner); background: var(--ui-bg); font-size: var(--ui-size-caption); }
+/* Clip-path would clip an external focus ring, so focus uses an inset outline. */
+[data-ui-smooth]:focus-visible { outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .ui-button { transition: none; } }
+/* Smooth the contact panel's background without clipping its protruding 3D art. */
+[data-ui-smooth-surface] { position: relative; isolation: isolate; background: transparent !important; }
+[data-ui-smooth-surface]::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ui-smooth-background); clip-path: var(--ui-smooth-path); }
+
+.ui-project { font: var(--ui-weight-heading) var(--ui-size-project)/var(--ui-line-heading) var(--ui-font); letter-spacing: var(--ui-tracking-heading); }
+.ui-art { font: var(--ui-weight-heading) var(--ui-size-art)/1 var(--ui-font); letter-spacing: var(--ui-tracking-heading); }
+.ui-body { color: var(--ui-body); }

@@ -1,0 +1,14 @@
+/* Keep the introduction label on its own line on narrow screens. */
+@media (max-width: 1199px) {
+  html body#portfolio-ui .styles_introduce_top__uwQ8V { display: flex !important; flex-direction: column; gap: 16px; }
+  html body#portfolio-ui .styles_introduce_top__desc__lzfek { position: static; float: none; width: auto; margin: 0 !important; }
+  html body#portfolio-ui .styles_introduce_top__title__R8Ivx { padding-left: 0 !important; text-indent: 0 !important; }
+}
+
+#portfolio-ui video[data-local-lazy-video]:not(.has-frame) { opacity:0; }
+#portfolio-ui .scene-play {
+  display:none; position:absolute; z-index:5; bottom:1rem; left:50%; transform:translateX(-50%);
+  border:1px solid #fff6; border-radius:2rem; padding:.6rem 1rem; background:#191919; color:white;
+  font:inherit; cursor:pointer;
+}
+#portfolio-ui .needs-video-play .scene-play { display:block; }

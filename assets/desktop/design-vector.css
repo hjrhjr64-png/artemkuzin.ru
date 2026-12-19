@@ -1,0 +1,92 @@
+.dp-game .dv-drawing {position:relative; width:min(94cqw,181cqh); aspect-ratio:480 / 252; touch-action:none}
+.dp-game .dv-drawing svg {width:100%; height:100%; display:block; overflow:visible; fill:none; stroke-linejoin:round; stroke-linecap:round}
+.dp-game .dv-reference {stroke:var(--dp-soft); stroke-width:3; stroke-dasharray:6 8}
+.dp-game .dv-live {stroke:var(--dp-accent); stroke-width:4; fill:var(--dp-pale); fill-opacity:.6}
+.dp-game.practice-bezier .dv-live {fill:none}
+.dp-game .dv-levers {stroke:#d58547; stroke-width:1.75}
+.dp-game button.dv-pin {
+  position:absolute; touch-action:none; transform:translate(-50%,-50%); cursor:grab;
+  width:clamp(28px,6cqw,40px); height:clamp(28px,6cqw,40px); display:grid; place-items:center; border-radius:50%;
+}
+.dp-game .dv-pin::after {content:""; width:46%; height:46%; border-radius:50%; background:#ff9657; border:2px solid white; box-shadow:0 0 0 1px #813f1c99,0 3px 6px #40175530}
+.dp-game .dv-pin:active {cursor:grabbing}
+.dp-game .dv-checked .dv-pin,.dp-game .dv-checked .dv-levers {display:none}
+.dp-game .dv-type {display:grid; justify-items:center; gap:5cqh; width:100%; font-size:min(var(--dv-letter-size),34cqh,148px)}
+.dp-game .dv-caption {font:500 13px/1.2 var(--ui-font,system-ui,sans-serif); color:var(--dp-soft)}
+.dp-game .dv-model,.dp-game .dv-word {display:flex; line-height:1; font-weight:550; letter-spacing:0}
+.dp-game .dv-model {font-size:.53em; color:var(--dp-soft)}
+.dp-game .dv-word {padding:.18em 0; border-block:1px dashed var(--dp-line)}
+.dp-game .dv-slot {position:relative}
+.dp-game .dv-shift {color:transparent}
+.dp-game .dv-checked .dv-shift {-webkit-text-stroke:1px var(--dp-soft)}
+.dp-game button.dv-letter {font:inherit; letter-spacing:inherit; color:var(--dp-accent); position:absolute; inset:-.1em 0; touch-action:none; cursor:ew-resize; -webkit-text-stroke:0}
+.dp-game button.dv-letter:active {z-index:2}
+.dp-game .dv-combine,.dp-game .dv-paragraph {position:absolute; inset:0; margin:auto; display:flex; flex-direction:column; justify-content:space-evenly; gap:5px; width:min(100%,760px); height:100%}
+.dp-game .dv-panels,.dp-game .dv-selects,.dp-game .dv-adjust {display:flex; gap:clamp(4px,2cqw,20px); justify-content:center}
+.dp-game .dv-panels {flex:1; min-height:0}
+.dp-game .dv-sample {display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; min-width:0; gap:5px}
+.dp-game .dv-figure {display:block; min-height:0; width:100%; height:min(40cqw,calc(100% - 24px),300px); object-fit:contain; pointer-events:none}
+.dp-game .dv-field {display:flex; flex:1; max-width:180px; flex-direction:column; gap:5px; min-width:0; text-align:center}
+.dp-game select.dv-operation {width:100%; height:38px; border-radius:12px; border:1px solid var(--dp-line); font:inherit; background:var(--dp-base); color:var(--dp-ink); padding:0 6px}
+.dp-game select.dv-operation:focus-visible {outline:2px solid var(--dp-accent)}
+@container dp-board (max-width:380px) {
+  .dp-game .dv-caption {font-size:11px}
+  .dp-game select.dv-operation {font-size:12px; padding:0 1px}
+}
+.dp-game .dv-pages {display:flex; align-items:center; justify-content:space-evenly; gap:8px; width:100%}
+.dp-game .dv-page {
+  display:flex; flex:1; flex-direction:column; justify-content:center; align-items:center;
+  min-width:0; max-width:314px; height:min(55cqh,146px); background:var(--dp-base);
+  border:1px solid var(--dp-line); border-radius:15px;
+}
+.dp-game .dv-copy {font-weight:450; color:var(--dp-ink); margin:8px 0 0; white-space:pre; text-align:left}
+.dp-game .dv-range {width:100%; min-width:0; accent-color:var(--dp-accent); margin:0; height:30px}
+.dp-game .dv-value {color:var(--dp-accent); font-weight:620}
+@container dp-board (max-width:440px) {
+  .dp-game .dv-pages {flex-direction:column; gap:12px}
+  .dp-game .dv-page {flex:none; width:100%; height:min(34cqh,135px)}
+}
+@container dp-board (max-width:440px) and (max-height:300px) {
+  .dp-game .dv-pages {gap:5px}
+  .dp-game .dv-page {display:grid; grid-template-columns:66px 1fr; padding-inline:8px; text-align:left}
+  .dp-game .dv-copy {margin:0}
+}
+@container dp-board (max-height:172px) {
+  .dp-game .dv-copy {margin:0}
+  .dp-game .dv-operation {height:29px}
+  .dp-game .dv-range {height:22px}
+  .dp-game .dv-field {gap:0}
+}
+.dp-game .dv-guide {stroke:var(--dp-soft); stroke-dasharray:3 6; stroke-width:1.75}
+.dp-game .dv-anchors {fill:var(--dp-ink); stroke:var(--dp-base); stroke-width:2}
+.dp-game .dv-correction {stroke:#ed7d35; stroke-width:3}
+.dp-game .dv-checked .dv-anchors {display:none}
+.dp-game .dv-checked .dv-live {stroke-width:3}
+.dp-game button.dv-page {
+  display:flex; background:var(--dp-base); border:1px solid var(--dp-line); touch-action:none;
+  -webkit-touch-callout:none; cursor:zoom-in;
+}
+.dp-game button.dv-comparing {outline:1px dashed var(--dp-accent)}
+.dp-game .dv-page .dv-copy {font-family:var(--ui-font,system-ui,sans-serif)}
+.dp-game .dv-letter {white-space:nowrap}
+.dp-game .dv-letter:focus-visible {z-index:3}
+.dp-game .dv-checked button.dv-letter {opacity:.78}
+@container dp-board (max-width:440px) and (max-height:300px) {
+  .dp-game button.dv-page {display:grid; padding-inline:8px; text-align:left}
+}
+@container dp-board (max-width:420px) {
+  .dp-game .dv-adjust:has(.dv-field:nth-child(4)) .dv-value {display:block}
+}
+@container dp-board (max-height:210px) {
+  .dp-game .dv-field {gap:0}
+  .dp-game .dv-sample {gap:0}
+  .dp-game button.dv-pin {width:26px;height:26px}
+}
+
+.dp-game .dv-estimate:not(.dv-checked) .dv-reference {visibility:hidden}
+.dp-game .dv-missed .dv-value {text-decoration:underline wavy #ed7d35; text-underline-offset:3px}
+.dp-game .dv-letter:focus-visible {outline-offset:1px}
+@media (pointer:coarse) {
+  .dp-game button.dv-pin {width:clamp(28px,11cqw,34px);height:clamp(28px,11cqw,34px)}
+  .dp-game button.dv-pin::after {width:44%;height:44%}
+}

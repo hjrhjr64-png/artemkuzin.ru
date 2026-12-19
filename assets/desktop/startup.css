@@ -1,0 +1,58 @@
+.desktop-intro {
+  --intro-bg: #e9e9eb;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--intro-bg);
+  transition: opacity 460ms cubic-bezier(.4, 0, .2, 1);
+}
+
+[data-theme="dark"] .desktop-intro { --intro-bg: #201e25; }
+.desktop-intro[open] { display: grid; place-items: center; }
+.desktop-intro:focus { outline: none; }
+.desktop-intro::backdrop { background: transparent; }
+.desktop-intro[data-revealing] { opacity: 0; }
+
+.desktop-intro-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(84vmin, 420px);
+  aspect-ratio: 1;
+}
+
+.desktop-intro-stage img {
+  width: 54%;
+  height: auto;
+  animation: desktop-intro-mark 680ms cubic-bezier(.2, .7, .15, 1) both;
+}
+
+.desktop-intro-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.desktop-intro[data-glass] canvas { visibility: visible; }
+.desktop-intro[data-glass] img { visibility: hidden; }
+
+@keyframes desktop-intro-mark {
+  from { opacity: 0; transform: scale(.92); }
+  20% { opacity: 0; }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-intro { transition: none; }
+  .desktop-intro-stage img { animation: none; }
+}

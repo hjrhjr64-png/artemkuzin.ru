@@ -1,0 +1,36 @@
+.mail-window { width:min(620px,94vw); height:min(472px,78dvh); }
+.mail-window .window-bar { min-height:46px; gap:12px; }
+.mail-window h2 { flex:1; }
+.mail-window .mail-send { margin-inline-end:-8px; }
+.mail-fields {
+  display:flex; flex-direction:column; flex:1; min-height:0; overflow:auto;
+  color:var(--desk-ink); background:var(--desk-surface); font-size:14px;
+}
+.mail-row { display:flex; flex:none; align-items:center; min-height:41px; padding:0 18px; border-bottom:1px solid var(--desk-border); }
+.mail-label { flex:0 0 66px; color:var(--desk-muted); font-size:13px; }
+.mail-recipient { background:var(--desk-hover); border-radius:var(--desk-pill); padding:4px 11px; font-size:13px; font-weight:500; }
+.mail-fields .mail-copy { margin-left:auto; margin-right:-10px; }
+.mail-fields :is(input,textarea) {
+  flex:1; color:inherit; font:inherit; border:0; border-radius:0; background:transparent;
+  padding:0 2px; min-width:0; outline-offset:-2px;
+}
+.mail-fields input { min-height:36px; }
+.mail-fields textarea { padding:16px 18px; line-height:1.55; resize:none; min-height:98px; }
+.desktop[data-pointer-input] .mail-fields :is(input,textarea):focus { outline:none; }
+.mail-thumb { background:var(--desk-surface) url('icons/glass-mail.webp') center / contain no-repeat; }
+@media (max-width:680px) {
+  .mail-window .window-bar { gap:6px; }
+  .mail-row { padding-inline:12px; min-height:46px; }
+  .mail-label { flex-basis:54px; }
+  .mail-fields :is(textarea,input) { font-size:16px; }
+  .mail-fields textarea { padding-inline:12px; }
+}
+.mail-window { container:mail / inline-size; }
+@container mail (max-width:438px) {
+  .mail-window .mail-recipient { display:none; }
+  .mail-fields .mail-copy { margin-left:-8px; }
+}
+@container mail (max-width:340px) {
+  .mail-window .mail-send span { display:none; }
+  .mail-window .mail-send { min-width:44px; }
+}

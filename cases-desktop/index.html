@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Портфолио — рабочий стол Артёма Кузина</title>
+  <script src="/artemkuzin.ru/assets/desktop/theme.js"></script>
+  <link rel="icon" href="/artemkuzin.ru/favicon.svg">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/ui/tokens.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/ui/components.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/_remote/fonts.googleapis.com/343401950dbe46d6fc.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/desktop.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/startup.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/lock-screen.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/updates.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/updates-calendar.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/case-document.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/profile.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/channel-widget.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/mail.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/pet-game.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/paper-toss.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/design-practice.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/design-vector.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/design-color.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/design-layout.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/design-code.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/bin-vortex.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/mobile-shell.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/finder-layout.css">
+  <link rel="stylesheet" href="/artemkuzin.ru/assets/desktop/media-viewers.css">
+  <script type="module" src="/artemkuzin.ru/assets/desktop/desktop.js"></script>
+  <script type="module" src="/artemkuzin.ru/assets/desktop/glyph-wallpaper.js"></script>
+</head>
+<body class="desktop">
+  <dialog class="desktop-lock" aria-label="Экран блокировки">
+    <div class="desktop-lock-layout">
+      <div class="lock-art" aria-hidden="true">
+        <div class="lock-orbits">
+          <span class="orbit-inner"></span><span class="orbit-outer"></span>
+          <span class="orbit-work"></span><span class="orbit-cube"></span>
+          <span class="orbit-picture"></span><span class="orbit-call"></span>
+          <span class="orbit-reel"></span><span class="orbit-resume"></span>
+        </div>
+      </div>
+      <div class="desktop-lock-clock">
+        <time class="desktop-lock-date"></time>
+        <time class="desktop-lock-time"></time>
+      </div>
+      <div class="desktop-lock-profile">
+        <span class="desktop-lock-avatar">
+          <img class="desktop-lock-portrait" src="/artemkuzin.ru/assets/desktop/media/avatars/first-frame.webp" width="960" height="960" loading="lazy" decoding="async" alt="Портрет Артёма Кузина">
+        </span>
+        <h2>Артём Кузин</h2>
+        <p class="desktop-lock-role">Мультидисциплинарный<br>UX/UI-дизайнер</p>
+      </div>
+      <p class="desktop-lock-hint" aria-hidden="true">Нажми, чтобы открыть</p>
+    </div>
+    <button class="desktop-lock-open" type="button" aria-label="Открыть рабочий стол" autofocus></button>
+  </dialog>
+  <dialog class="desktop-intro" aria-label="Загрузка рабочего стола">
+    <div class="desktop-intro-stage" aria-hidden="true">
+      <img src="/artemkuzin.ru/favicon.svg" alt="" width="129" height="129">
+      <canvas></canvas>
+    </div>
+  </dialog>
+  <div class="wallpaper" aria-hidden="true">
+    <canvas></canvas>
+  </div>
+  <script src="/artemkuzin.ru/assets/desktop/startup.js"></script>
+  <header class="menubar">
+    <button class="identity" data-menu="identity" aria-haspopup="menu" aria-expanded="false" aria-controls="commands"><span class="brand-mark"><img src="/artemkuzin.ru/favicon.svg" alt=""></span><span>Артём<span class="identity-surname"> Кузин</span></span></button>
+    <nav class="top-menus" aria-label="Меню рабочего стола">
+      <button data-menu="cases" aria-haspopup="dialog" aria-expanded="false" aria-controls="case-switcher">Работы</button>
+      <section id="case-switcher" class="case-switcher popover" role="dialog" aria-label="Быстрый доступ к работам" hidden>
+        <div class="case-switcher-header">
+          <div class="search-field">
+            <i data-icon="search"></i><input id="case-query" type="search" aria-label="Поиск по работам" placeholder="Поиск по работам" autocomplete="off">
+            <button type="button" class="clear-search" aria-label="Очистить поиск" hidden><i data-icon="close"></i></button>
+          </div>
+        </div>
+        <div class="case-options"></div>
+        <div class="case-switcher-footer">
+          <button type="button" data-folder="cases"><i data-icon="grid"></i>Открыть папку «Работы»<i data-icon="next"></i></button>
+          <span class="sr-only" role="status"></span>
+        </div>
+      </section>
+      <button data-menu="view" aria-haspopup="menu" aria-expanded="false" aria-controls="commands">Вид</button>
+      <button data-menu="favorites" aria-haspopup="menu" aria-expanded="false" aria-controls="commands" hidden>Избранное</button>
+    </nav>
+    <button class="mobile-only window-list" aria-label="Свёрнутые окна" title="Свёрнутые окна" aria-haspopup="dialog" aria-expanded="false"><i data-icon="windows"></i><span>Окна</span></button>
+    <div class="bar-search">
+      <button class="search-command" type="button" data-search aria-label="Открыть поиск" aria-expanded="false" aria-controls="bar-search-controls"><i data-icon="search"></i></button>
+      <div id="bar-search-controls" class="bar-search-controls" hidden>
+        <div class="search-field">
+          <i data-icon="search"></i><input id="bar-query" type="search" aria-label="Поиск по портфолио" placeholder="Найти на рабочем столе" autocomplete="off">
+          <button type="button" class="search-dismiss" aria-label="Закрыть поиск"><i data-icon="close"></i></button>
+        </div>
+      </div>
+      <div class="search-results popover" aria-label="Результаты поиска" hidden></div>
+    </div>
+    <div class="theme-slot"></div>
+    <div class="bar-updates">
+      <button class="updates-trigger" type="button" aria-label="Что нового" aria-expanded="false" aria-controls="desktop-updates" title="Что нового">
+        <i data-icon="bell"></i><span class="updates-dot" aria-hidden="true" hidden></span>
+      </button>
+      <button class="clock-trigger" type="button" aria-label="Открыть календарь" title="Календарь" aria-expanded="false" aria-controls="desktop-calendar">
+        <time id="desktop-clock"></time><i data-icon="calendar"></i>
+      </button>
+      <section id="desktop-calendar" class="updates-panel popover" aria-labelledby="calendar-month" hidden>
+        <div class="calendar-toolbar">
+          <h2 id="calendar-month" aria-live="polite"></h2>
+          <button type="button" data-calendar-month="-1" aria-label="Предыдущий месяц"><i data-icon="previous"></i></button>
+          <button type="button" data-calendar-month="1" aria-label="Следующий месяц"><i data-icon="next"></i></button>
+        </div>
+        <table class="calendar-grid" role="grid" aria-labelledby="calendar-month">
+          <thead><tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section id="desktop-updates" class="updates-panel popover" aria-labelledby="desktop-updates-title" hidden>
+        <div class="updates-header">
+          <h2 id="desktop-updates-title" tabindex="-1">Что нового</h2>
+        </div>
+        <ul class="updates-list" id="recent-updates"></ul>
+      </section>
+    </div>
+  </header>
+  <main class="workspace">
+    <h1 class="sr-only">Портфолио Артёма Кузина</h1>
+    <div class="objects" aria-label="Папки, архив портфолио и ресурсы"></div>
+    <noscript><a class="fallback" href="/artemkuzin.ru/cases">Открыть каталог проектов</a></noscript>
+    <p class="load-error" hidden>Не удалось загрузить проекты. <a href="/artemkuzin.ru/cases">Открыть каталог</a></p>
+  </main>
+  <footer class="desk-footer">
+    <nav class="dock" aria-label="Dock">
+      <button data-folder="cases" aria-label="Работы"><span class="app dock-art work-art" aria-hidden="true"><img src="/artemkuzin.ru/assets/desktop/icons/glass-work.webp" width="48" height="48" alt=""></span><span class="hint">Работы</span></button>
+      <button data-file="archive-browser" aria-label="Браузер"><span class="app dock-art" aria-hidden="true"><img src="/artemkuzin.ru/assets/desktop/icons/glass-browser.webp" width="48" height="48" alt=""></span><span class="hint">Браузер</span></button>
+      <button data-file="cv" aria-label="Предпросмотр резюме"><span class="app dock-art" aria-hidden="true"><img src="/artemkuzin.ru/assets/desktop/icons/glass-resume.webp" width="48" height="48" alt=""></span><span class="hint">Резюме</span></button>
+      <button data-folder="profile" aria-label="Про меня"><span class="app dock-art" aria-hidden="true"><img src="/artemkuzin.ru/assets/desktop/icons/glass-card.webp" width="48" height="48" alt=""></span><span class="hint">Про меня</span></button>
+      <a href="https://t.me/artem_unfa" target="_blank" rel="noopener" aria-label="Написать в Telegram"><span class="app dock-art" aria-hidden="true"><img src="/artemkuzin.ru/assets/desktop/icons/glass-telegram.webp" width="48" height="48" alt=""></span><span class="hint">Telegram</span></a>
+      <a href="mailto:artem@unfa-design.ru" data-file="email" aria-haspopup="dialog" aria-label="Написать по электронной почте"><span class="app dock-art" aria-hidden="true"><img src="/artemkuzin.ru/assets/desktop/icons/glass-mail.webp" width="48" height="48" alt=""></span><span class="hint">Почта</span></a>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <button class="restore" data-restore="web-window" aria-label="Восстановить браузер" hidden><span class="window-thumb web-window-thumb" aria-hidden="true"></span><span class="hint">Восстановить браузер</span></button>
+      <button class="restore" data-restore="finder" aria-label="Восстановить папку" hidden><span class="window-thumb finder-thumb" aria-hidden="true"></span><span class="hint">Восстановить папку</span></button>
+      <button class="restore" data-restore="game-window" aria-label="Восстановить игру" hidden><span class="window-thumb game-thumb" aria-hidden="true"></span><span class="hint">Лови мяч!</span></button>
+      <button class="restore" data-restore="mail-window" aria-label="Восстановить письмо" hidden><span class="window-thumb mail-thumb" aria-hidden="true"></span><span class="hint">Новое сообщение</span></button>
+      <button class="restore" data-restore="channel-window" aria-label="Восстановить канал" hidden><span class="window-thumb channel-thumb" aria-hidden="true"></span><span class="hint">Хабар дизайнера</span></button>
+      <button class="restore" data-restore="reader" aria-label="Восстановить документ" hidden><span class="window-thumb reader-thumb" aria-hidden="true"></span><span class="hint">Восстановить документ</span></button>
+      <button id="restore-preview" aria-label="Восстановить Preview" hidden><span class="app app-preview"><span></span></span><span class="hint">Preview</span></button>
+      <button class="trash-button" data-folder="trash" aria-label="Корзина"><span class="app dock-art" aria-hidden="true"><span class="bin-art"></span></span><span class="hint">Корзина</span></button>
+    </nav>
+  </footer>
+  <section id="game-window" data-file-id="pet-game" class="os-window game-window" role="dialog" aria-labelledby="game-title" tabindex="-1" hidden>
+    <header class="window-bar">
+      <div class="lights">
+        <button data-action="close" class="red" aria-label="Закрыть" title="Закрыть"></button>
+        <button data-action="minimize" class="yellow" aria-label="Свернуть в Dock" title="Свернуть в Dock"></button>
+        <button data-action="zoom" class="green" aria-label="Развернуть или восстановить" aria-pressed="false" title="Развернуть или восстановить"></button>
+      </div>
+      <h2 id="game-title"><img class="game-mark" src="/artemkuzin.ru/assets/desktop/icons/glass-game.svg" alt="" width="20" height="20">Лови мяч!</h2>
+    </header>
+    <div class="pet-arcade"></div>
+  </section>
+  <template id="practice-template">
+    <section class="os-window game-window" role="dialog" tabindex="-1" hidden>
+      <header class="window-bar">
+        <div class="lights">
+          <button data-action="close" class="red" aria-label="Закрыть" title="Закрыть"></button>
+          <button data-action="minimize" class="yellow" aria-label="Свернуть в Dock" title="Свернуть в Dock"></button>
+          <button data-action="zoom" class="green" aria-label="Развернуть или восстановить" aria-pressed="false"></button>
+        </div>
+        <h2><img class="game-mark" alt="" width="20" height="20"></h2>
+      </header>
+      <div class="practice-stage"></div>
+    </section>
+  </template>
+  <section id="mail-window" class="os-window mail-window" role="dialog" aria-labelledby="mail-title" tabindex="-1" hidden>
+    <header class="window-bar"><div class="lights">
+        <button data-action="close" class="red" aria-label="Закрыть" title="Закрыть"></button>
+        <button data-action="minimize" class="yellow" aria-label="Свернуть в Dock" title="Свернуть в Dock"></button>
+        <button data-action="zoom" class="green" aria-label="Развернуть или восстановить" aria-pressed="false" title="Развернуть или восстановить"></button>
+      </div>
+      <h2 id="mail-title">Новое сообщение</h2>
+      <a class="toolbar-action mail-send" title="Продолжить в почтовой программе" aria-label="Отправить через почтовую программу"><i data-icon="send"></i><span>Отправить</span></a>
+    </header>
+    <div class="mail-fields">
+      <div class="mail-row">
+        <span class="mail-label">Кому</span><span class="mail-recipient">Артём Кузин</span>
+        <button class="toolbar-action mail-copy" type="button" title="Скопировать адрес"><i data-icon="copy"></i><span></span></button>
+      </div>
+      <label class="mail-row"><span class="mail-label">Тема</span><input type="text" name="subject" placeholder="Тема письма" value="Давайте познакомимся"></label>
+      <textarea aria-label="Текст сообщения" name="body">Артём, привет!&#10;&#10;</textarea>
+    </div>
+  </section>
+  <section id="channel-window" class="os-window channel-window" role="dialog" aria-labelledby="channel-title" tabindex="-1" hidden>
+    <header class="window-bar channel-bar"><div class="lights">
+        <button data-action="close" class="red" aria-label="Закрыть" title="Закрыть"></button>
+        <button data-action="minimize" class="yellow" aria-label="Свернуть в Dock" title="Свернуть в Dock"></button>
+        <button data-action="zoom" class="green" aria-label="Развернуть или восстановить" aria-pressed="false" title="Развернуть или восстановить"></button>
+      </div>
+      <h2 id="channel-title">Хабар дизайнера</h2>
+      <a class="channel-link toolbar-action" href="https://t.me/s/habar_designer" target="_blank" rel="noopener">В Telegram <i data-icon="external"></i></a>
+    </header>
+    <div class="channel-scroll" tabindex="0" role="region" aria-label="Публикации канала">
+      <p role="status" class="channel-status">Загружаем публикации…</p>
+      <div class="channel-posts"></div>
+      <a class="channel-older" hidden target="_blank" rel="noopener">Ранее в Telegram ↗</a>
+    </div>
+  </section>
+  <section id="finder" class="os-window finder" role="dialog" aria-labelledby="finder-title" tabindex="-1" hidden>
+    <header class="window-bar finder-bar" role="presentation"><div class="lights">
+        <button data-action="close" class="red" aria-label="Закрыть" title="Закрыть"></button>
+        <button data-action="minimize" class="yellow" aria-label="Свернуть в Dock" title="Свернуть в Dock"></button>
+        <button data-action="zoom" class="green" aria-label="Развернуть или восстановить" aria-pressed="false" title="Развернуть или восстановить"></button>
+      </div>
+      <h2 id="finder-title"><button type="button" class="folder-up" hidden><i data-icon="previous"></i></button><span class="folder-title">Все проекты</span><button class="mobile-only folder-menu" aria-label="Выбрать папку" aria-haspopup="dialog" aria-expanded="false"></button></h2>
+      <button class="mobile-only finder-settings" aria-label="Действия с папкой" aria-haspopup="dialog" aria-expanded="false"><i data-icon="more"></i></button>
+      <div class="finder-options">
+        <button type="button" data-finder-option="view" aria-label="Вид папки" aria-haspopup="menu" aria-expanded="false" aria-controls="commands" title="Вид папки"><i data-icon="grid"></i><i data-icon="down"></i></button>
+        <button type="button" data-finder-option="sort" aria-label="Сортировка" aria-haspopup="menu" aria-expanded="false" aria-controls="commands" title="Сортировка"><i data-icon="sort"></i><i data-icon="down"></i></button>
+      </div>
+      <div class="find-field search-field">
+        <i data-icon="search"></i><input type="search" aria-label="Поиск в папке" placeholder="Поиск в папке" autocomplete="off">
+        <button type="button" class="clear-search" aria-label="Очистить поиск" hidden><i data-icon="close"></i></button>
+      </div>
+    </header>
+    <div class="finder-body">
+      <nav class="sidebar" aria-label="Папки"></nav>
+      <div class="finder-content"><div class="case-tabs" role="tablist" aria-label="Направление дизайна" hidden></div><div id="folder-files" class="files" aria-label="Содержимое папки"></div></div>
+    </div>
+    <footer class="finder-footer"><div class="status" role="status"></div><button class="bin-command" hidden>Очистить корзину</button></footer>
+  </section>
+  <section id="reader" class="os-window reader" role="dialog" aria-labelledby="document-title" tabindex="-1" hidden>
+    <header class="window-bar reader-bar" role="presentation"><div class="lights">
+        <button data-action="close" class="red" aria-label="Закрыть" title="Закрыть"></button>
+        <button data-action="minimize" class="yellow" aria-label="Свернуть в Dock" title="Свернуть в Dock"></button>
+        <button data-action="zoom" class="green" aria-label="Развернуть или восстановить" aria-pressed="false" title="Развернуть или восстановить"></button>
+      </div>
+      <button class="case-back" data-action="back"><i data-icon="previous"></i><span>Назад</span></button>
+      <button data-action="sidebar" aria-label="Оглавление" title="Оглавление" aria-expanded="true" aria-controls="reader-outline"><i data-icon="sidebar"></i></button>
+      <h2 id="document-title"></h2><small class="reading-time" hidden></small>
+      <button class="mobile-only reader-more" aria-label="Действия с документом" aria-haspopup="dialog" aria-expanded="false">•••</button>
+      <div class="reader-tools">
+        <a class="pdf-original" target="_blank" rel="noopener" hidden aria-label="Открыть оригинал PDF" title="Открыть оригинал PDF"><i data-icon="external"></i><span>Оригинал PDF</span></a>
+        <button data-action="print-pdf" hidden aria-label="Напечатать PDF" title="Напечатать PDF"><i data-icon="print"></i><span>Печать</span></button>
+        <a class="open-case-page" target="_blank" rel="noopener" aria-label="Открыть кейс в новой вкладке" title="Открыть кейс в новой вкладке" hidden><i data-icon="external"></i></a>
+        <button data-action="copy" title="Скопировать ссылку" aria-label="Скопировать ссылку"><i data-icon="copy"></i><span>Ссылка</span></button>
+        <button data-action="next" aria-label="Следующий документ" title="Следующий документ"><span class="next-title"></span><i data-icon="next"></i></button>
+        <a title="Скачать PDF" class="download-document" download="Артём Кузин — резюме.pdf" hidden aria-label="Скачать PDF"><i data-icon="download"></i><span>Скачать PDF</span></a>
+      </div>
+    </header>
+    <div class="reader-body">
+      <div class="case-toc" hidden>
+        <button class="case-toc-trigger" type="button" aria-label="Оглавление" aria-expanded="false" aria-controls="case-toc-panel">
+          <span class="case-toc-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        </button>
+        <div id="case-toc-panel" class="case-toc-panel popover" hidden>
+          <div class="case-toc-header">
+            <strong>Содержание</strong>
+            <button class="case-toc-pin" type="button" aria-label="Закрепить оглавление" aria-pressed="false"><i data-icon="pin"></i></button>
+          </div>
+          <nav class="case-toc-links" aria-label="Оглавление документа"></nav>
+        </div>
+      </div>
+      <aside id="reader-outline" class="outline"><div class="outline-file"></div><nav class="chapters" aria-label="Оглавление документа"></nav></aside>
+      <article class="paper" tabindex="0" aria-label="Содержание документа"></article>
+    </div>
+  </section>
+  <section id="web-window" class="os-window web-window" role="dialog" aria-labelledby="web-title" tabindex="-1" hidden>
+    <header class="window-bar" role="presentation"><div class="lights">
+        <button data-action="close" class="red" aria-label="Закрыть" title="Закрыть"></button>
+        <button data-action="minimize" class="yellow" aria-label="Свернуть в Dock" title="Свернуть в Dock"></button>
+        <button data-action="zoom" class="green" aria-label="Развернуть или восстановить" aria-pressed="false" title="Развернуть или восстановить"></button>
+      </div>
+      <h2 id="web-title" class="sr-only">Браузер</h2>
+      <div class="browser-tabs" role="tablist" aria-label="Вкладки браузера"></div>
+    </header>
+    <div class="browser-toolbar">
+      <button id="browser-back" aria-label="Назад" disabled><i data-icon="previous"></i></button>
+      <button id="browser-forward" aria-label="Вперёд" disabled><i data-icon="next"></i></button>
+      <button id="browser-reload" aria-label="Обновить страницу"><i data-icon="reload"></i></button>
+      <output class="address"></output>
+      <button class="mobile-only browser-more" type="button" aria-label="Действия браузера" aria-haspopup="dialog" aria-expanded="false"><i data-icon="more"></i></button>
+      <button class="desktop-mode" type="button" aria-pressed="true" aria-label="Десктопная версия" title="Десктопная версия · переключить на адаптивную"><i data-icon="monitor"></i></button>
+      <a class="open-tab" target="_blank" rel="noopener" aria-label="Открыть в новой вкладке браузера" title="Открыть в новой вкладке браузера"><i data-icon="external"></i></a>
+    </div>
+    <div class="browser-viewport"></div>
+  </section>
+  <div id="commands" tabindex="-1" class="command-menu popover" role="menu" aria-label="Действия" hidden></div>
+  <template id="desktop-menu-layout">
+    <div class="desktop-menu-groups">
+      <section aria-label="Портфолио">
+        <div class="menu-shortcuts">
+          <button type="button" data-command="works"><span data-folder-art="cases"></span>Работы</button>
+          <button type="button" data-command="about"><img src="/artemkuzin.ru/assets/desktop/icons/glass-card.webp" alt="">Обо мне</button>
+        </div>
+        <div class="menu-rows">
+          <button type="button" data-command="favorites" hidden><i data-icon="star"></i>Избранное</button>
+          <button type="button" data-command="resume"><img src="/artemkuzin.ru/assets/desktop/icons/glass-resume.webp" alt="">Резюме</button>
+          <button type="button" data-command="certificates"><span data-folder-art="certificates"></span>Сертификаты</button>
+          <button type="button" data-command="folders"><span data-folder-art="resources"></span>Все папки</button>
+          <button type="button" data-command="view"><img src="/artemkuzin.ru/assets/desktop/icons/practice/grid.webp" alt="">Вид</button>
+        </div>
+      </section>
+      <section aria-label="Оформление">
+        <div class="menu-rows">
+          <label class="menu-appearance">Тёмная тема</label>
+        </div>
+      </section>
+    </div>
+  </template>
+  <dialog class="mobile-sheet" id="mobile-sheet" aria-labelledby="sheet-title">
+    <header><h2 id="sheet-title"></h2><button type="button" class="sheet-close" aria-label="Закрыть меню"><i data-icon="close"></i></button></header>
+    <div class="sheet-body"></div>
+  </dialog>
+  <output id="feedback" role="status"></output>
+</body>
+</html>

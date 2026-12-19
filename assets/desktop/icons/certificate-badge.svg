@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52">
+  <defs>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#c5a5e8"/>
+    </linearGradient>
+    <path id="medal" d="M10 28L1 46L10 44L15 50L23 34H25L33 50L38 44L47 46L38 28A18 18 0 1 0 10 28Z"/>
+  </defs>
+  <use href="#medal" y="2" fill="#341956" opacity=".65"/>
+  <use href="#medal" fill="url(#face)"/>
+  <circle cx="24" cy="17" r="13" fill="none" stroke="#7431ad" stroke-width="3"/>
+</svg>

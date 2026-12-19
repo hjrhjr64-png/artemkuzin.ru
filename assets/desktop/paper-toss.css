@@ -1,0 +1,157 @@
+.pt-scene {
+  position:relative; isolation:isolate; width:100%; height:100%; overflow:hidden; container:paper / size;
+  color:#fff; background:#14102c; font:500 14px/1.26 var(--ui-font,system-ui,sans-serif);
+  font-variant-numeric:tabular-nums; letter-spacing:-.02em; user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.pt-scene [hidden] {display:none!important}
+.pt-scene .pt-game,.pt-scene .pt-field {display:block;width:100%;height:100%}
+.pt-scene .pt-field {touch-action:none;cursor:grab}
+.pt-scene .pt-field:active {cursor:grabbing}
+.pt-scene .pt-field:focus-visible {outline:2px solid #dcb4ff;outline-offset:-3px}
+.pt-scene svg {width:20px;height:20px;flex:none}
+.pt-scene button {
+  font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;min-width:42px;height:42px;
+  border:1px solid #d9e1ff29;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;background:#ffffff13;margin:0;padding:0;
+}
+.pt-scene button:focus-visible,.pt-scene input:focus-visible {outline:2px solid #ffdf71;outline-offset:2px}
+.pt-scene button:disabled {opacity:.48;cursor:default}
+.pt-scene button:active:enabled {box-shadow:inset 0 2px 6px #150f304f}
+.pt-scene .pt-hud,.pt-scene .pt-strip {
+  position:absolute;display:flex;align-items:center;gap:8px;left:0;right:0;
+  pointer-events:none;padding-inline:clamp(10px,2.4cqw,26px);
+}
+.pt-scene .pt-hud {top:0;height:74px}
+.pt-hud button {pointer-events:auto}
+.pt-scene .pt-fast {padding:0 14px;color:#ffdf89;border-color:#ffc66447}
+.pt-scene .pt-hud .pt-map {margin-right:auto;gap:11px;width:auto;padding-right:13px;border-radius:14px;max-width:49%}
+.pt-hud .pt-map svg {margin-left:11px}
+.pt-hud .pt-map span {display:grid;min-width:0;text-align:left;gap:1px;line-height:1.13}
+.pt-hud .pt-map b {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:15px;font-weight:600}
+.pt-hud .pt-map small,.pt-keys {font-size:12px;color:#d4ccec;font-weight:450}
+.pt-score,.pt-stat,.pt-top span {display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pt-score {position:absolute;left:50%;transform:translateX(-50%);font-size:25px;letter-spacing:-.04em}
+.pt-score svg,.pt-top span svg {color:#ffd668;filter:drop-shadow(0 1px 5px #ff8e2144)}
+.pt-score svg {width:25px;height:25px}
+.pt-scene .pt-strip {bottom:0;height:72px;justify-content:space-between;background:linear-gradient(transparent,#120c24a1)}
+.pt-stat {font-size:18px;text-shadow:0 2px 4px #150829}
+.pt-stat canvas {width:36px;height:36px;flex:none}
+.pt-stat b {font-weight:620}
+.pt-instruction {display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;text-shadow:0 1px 3px #20142c}
+.pt-guide {font-size:clamp(13px,2cqw,16px);font-weight:600}
+.pt-keys {white-space:pre-wrap}
+.pt-keys:empty {display:none}
+.pt-wind {
+  position:absolute;top:69px;left:50%;transform:translateX(-50%);color:#fff3af;white-space:nowrap;
+  font-weight:600;pointer-events:none;background:#22173ba6;border-radius:19px;padding:4px 11px;
+}
+.pt-scene .pt-main {
+  color:#2c193d;background:linear-gradient(#ffe69a,#ffb84f);height:46px;padding:0 20px;
+  border-color:#ffdc95;font-size:16px;font-weight:650;box-shadow:inset 0 -3px #d9833680;
+}
+.pt-pad {display:none}
+.pt-shade {
+  position:absolute;inset:0;display:grid;place-items:center;z-index:2;
+  background:#0f0b29a6;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+}
+.pt-card {
+  position:relative;width:min(440px,100% - 24px);max-height:calc(100% - 22px);overflow:auto;padding:clamp(14px,4cqw,26px);
+  text-align:center;background:linear-gradient(150deg,#393163,#211939);border:1px solid #ffedfc42;
+  border-radius:24px;box-shadow:0 18px 55px #0e04275c;overscroll-behavior:contain;
+}
+.pt-card.pt-selection {width:min(540px,100% - 20px)}
+.pt-card h3 {margin:0;font-size:clamp(21px,4cqw,29px);line-height:1.14;letter-spacing:-.035em;color:white}
+.pt-card p,.pt-card small {font-size:14px;font-weight:450;line-height:1.45;margin:14px 0 0;color:#e0d9fc}
+.pt-card small {display:block;margin:0 0 8px}
+.pt-top,.pt-actions {display:flex;gap:10px;justify-content:center;align-items:center}
+.pt-actions {margin-top:20px}
+.pt-top h3 {margin-right:auto}
+.pt-card .pt-trial {
+  display:grid;text-align:left;justify-content:start;gap:3px;margin-top:12px;width:100%;height:auto;
+  padding:10px 14px;border-color:#ffc6644f;background:linear-gradient(100deg,#df62612b,#ffb73814);
+}
+.pt-trial span {display:flex;align-items:center;gap:5px;font-size:16px;color:#ffdc81;font-weight:650}
+.pt-trial small {margin:0;font-size:13px;line-height:1.3}
+.pt-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.pt-grid button {display:grid;justify-items:center;align-content:center;gap:3px;height:58px;font-weight:650}
+.pt-grid button[aria-current] {border-color:#ffcf77;background:#ffbc481f}
+.pt-grid button:disabled {background:#140f2936}
+.pt-stars {display:flex;justify-content:center;gap:2px;line-height:0;color:#756f93}
+.pt-stars i.lit {color:#ffce5c}
+.pt-stars svg {width:11px;height:11px}
+.pt-final .pt-stars {gap:8px;margin:17px auto 0}
+.pt-final .pt-stars svg {width:42px;height:42px}
+.pt-final .pt-stars i:nth-child(2) {transform:translateY(-5px) scale(1.2)}
+.pt-announcer {position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover) {
+  .pt-scene button:hover:enabled {background-color:#ffffff26}
+  .pt-scene .pt-main:hover:enabled {filter:brightness(1.07)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pt-card {animation:pt-appear .2s ease-out}
+}
+@keyframes pt-appear {from {transform:translateY(6px) scale(.97);opacity:0}}
+@container paper (max-width:620px) {
+  .pt-scene .pt-fast {display:none}
+  .pt-score {position:static;transform:none;font-size:19px;gap:4px}
+  .pt-score svg {width:19px;height:19px}
+  .pt-scene .pt-hud,.pt-scene .pt-strip {gap:6px;padding-inline:9px;height:60px}
+  .pt-stat {font-size:14px;gap:2px}
+  .pt-stat canvas {width:27px;height:27px}
+  .pt-hud .pt-map b {font-size:13px}
+  .pt-scene .pt-hud .pt-map {gap:7px;padding-right:8px}
+  .pt-hud .pt-map svg {margin-left:8px}
+  .pt-hud .pt-map small {font-size:11px}
+  .pt-keys {display:none}
+  .pt-wind {top:58px;font-size:12px}
+}
+@container paper (max-width:435px) {
+  .pt-grid {grid-template-columns:repeat(4,1fr);gap:6px}
+  .pt-grid button {height:49px}
+  .pt-actions {gap:7px}
+  .pt-actions .pt-main {padding:0 11px;font-size:14px}
+  .pt-card .pt-trial {padding:9px 10px}
+  .pt-card p {font-size:13px}
+  .pt-card.pt-selection {padding:12px}
+  .pt-selection .pt-grid {margin-top:11px}
+}
+@container paper (max-aspect-ratio: 9/10) and (min-height:426px) {
+  .pt-scene .pt-strip {bottom:var(--pad-height);height:64px}
+  .pt-game {--pad-height:clamp(141px,26cqh,190px)}
+  .pt-pad {
+    display:grid;position:absolute;inset:auto 0 0;height:var(--pad-height);align-content:center;
+    padding:0 clamp(16px,5cqw,48px) 7px;background:#130e28;
+  }
+  .pt-pad label {display:grid;align-items:center;grid-template-columns:44px 1fr 48px;gap:10px;font-size:14px}
+  .pt-pad output {text-align:right}
+  .pt-pad input {
+    appearance:none;-webkit-appearance:none;background:transparent;
+    width:100%;height:clamp(35px,6cqh,48px);min-width:0;margin:0;cursor:pointer;accent-color:#ffc656;touch-action:pan-y
+  }
+  .pt-pad input::-webkit-slider-runnable-track {
+    height:6px;border-radius:4px;background:linear-gradient(to right,#ffc656 var(--fill),#554f73 var(--fill))
+  }
+  .pt-pad input::-webkit-slider-thumb {
+    appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;
+    background:#ffdf92;border:2px solid #fff4cb;border-radius:50%;box-shadow:0 2px 6px #100a29aa
+  }
+  .pt-pad button.pt-fire {margin-top:7px}
+}
+@container paper (max-aspect-ratio: 9/10) and (min-height:540px) and (max-width:620px) {
+  .pt-scene .pt-fast {display:flex;position:absolute;top:59px;left:9px;height:36px;font-size:13px}
+}
+@container paper (max-height:420px) {
+  .pt-scene .pt-hud {height:48px}
+  .pt-scene .pt-strip {height:40px}
+  .pt-hud button {min-width:36px;height:36px;border-radius:11px}
+  .pt-wind {top:46px}
+  .pt-keys {display:none}
+  .pt-stat canvas {width:27px;height:27px}
+  .pt-guide,.pt-stat {font-size:13px}
+  .pt-final {padding:12px}
+  .pt-final small {display:none}
+  .pt-final .pt-stars {margin-top:9px}
+  .pt-final .pt-stars svg {width:25px;height:25px}
+  .pt-actions,.pt-card p {margin-top:9px}
+}

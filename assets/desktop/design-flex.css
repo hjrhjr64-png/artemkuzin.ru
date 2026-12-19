@@ -1,0 +1,75 @@
+/* The two shelves have identical tracks, including at the narrowest size. */
+.dp-game .dpf-puzzle {
+  display:grid; grid-template-rows:minmax(0,1fr) auto;
+  width:min(98cqw,740px); height:min(98cqh,510px); gap:clamp(7px,3cqh,17px);
+  --shelf-gap:clamp(6px,2.4cqw,16px);
+}
+.dp-game .dpf-panels,.dp-game .dpf-form {display:grid; grid-auto-columns:minmax(0,1fr); gap:var(--shelf-gap)}
+.dp-game .dpf-panels {grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}
+.dp-game .dpf-panel {
+  background:var(--dp-base); border:1px solid var(--dp-line); border-radius:14px;
+  padding:clamp(4px,1.3cqw,10px); box-shadow:inset 0 -3px 0 var(--dp-line);
+  display:grid; gap:4px; grid-template-rows:auto minmax(0,1fr); min-height:0;
+}
+.dp-game .dpf-title {font:600 clamp(12px,2cqw,15px)/1.2 var(--ui-font,system-ui,sans-serif);color:var(--dp-soft);text-align:center}
+.dp-game .dpf-panel:last-child .dpf-title {color:var(--dp-accent)}
+.dp-game .dpf-stack {
+  container:bookcase / size; display:flex; min-height:0; border-radius:6px; outline:1px dashed var(--dp-line);
+  background:linear-gradient(180deg,var(--dp-dot),transparent 13%);
+}
+.dp-game .dpf-book,.dp-game .dpf-order {
+  --ink:#6752c5; --depth:68%;
+}
+.dp-game :is(.dpf-book,.dpf-order):nth-child(2) {--ink:#b14637; --depth:89%}
+.dp-game :is(.dpf-book,.dpf-order):nth-child(3) {--ink:#067869; --depth:78%}
+.dp-game :is(.dpf-book,.dpf-order):nth-child(4) {--ink:#3666b7; --depth:96%}
+.dp-game :is(.dpf-book,.dpf-order):nth-child(5) {--ink:#ac3c72; --depth:62%}
+.dp-game .dpf-book {
+  flex:none; position:relative; display:grid; place-items:center;
+  width:min(calc(20cqw - 7.5px),42px); height:min(var(--depth),132px);
+  background:linear-gradient(90deg,#0002,#fff2 18%,transparent 60%,#0002),
+    linear-gradient(180deg,transparent 11%,#fff9 11% 13%,transparent 13% 84%,#fff9 84% 86%,transparent 86%),
+    var(--ink);
+  color:white; border-radius:4px; box-shadow:inset 0 0 0 1px #0001;
+  font:650 clamp(10px,6cqw,18px)/1 var(--ui-font,system-ui,sans-serif);
+}
+.dp-game .dpf-stack.is-column .dpf-book {
+  width:min(var(--depth),152px); height:min(calc(20cqh - 7.5px),37px);
+  background:linear-gradient(180deg,#0002,#fff2 18%,transparent 60%,#0002),
+    linear-gradient(90deg,transparent 11%,#fff9 11% 13%,transparent 13% 84%,#fff9 84% 86%,transparent 86%),
+    var(--ink);
+  font-size:clamp(10px,8cqh,18px);
+}
+.dp-game .dpf-panel:first-child .dpf-book {
+  color:var(--dp-ink); background:color-mix(in srgb,var(--ink) 15%,var(--dp-base));
+  outline:1.5px dashed color-mix(in srgb,var(--ink),var(--dp-ink) 30%);outline-offset:-1px;
+}
+.dp-game .dpf-panel:first-child .dpf-book.is-right {outline-style:solid; background:var(--ink);color:#fff}
+.dp-game .dpf-panel:last-child .dpf-book.is-off {outline:2px dashed var(--dp-ink);outline-offset:-1px}
+.dp-game .dpf-form {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px; width:min(100%,520px);justify-self:center}
+.dp-game .dpf-field {
+  display:grid; gap:4px; min-width:0; color:var(--dp-soft);
+  font:500 clamp(11px,2cqw,14px)/1.1 ui-monospace,monospace;
+}
+.dp-game .dpf-field:only-child,.dp-game .dpf-field:first-child:has(+.dpf-orders) {
+  grid-column:1/-1;width:min(100%,260px);justify-self:center;
+}
+.dp-game .dpf-value,.dp-game .dpf-order {
+  border-radius:11px; min-width:0; color:var(--dp-ink); border:1px solid var(--dp-line);
+  background:var(--dp-base);height:44px; cursor:pointer; padding:0 6px;
+  font:560 clamp(12px,2.1cqw,15px)/1 var(--ui-font,system-ui,sans-serif);
+}
+.dp-game .dpf-value:disabled {opacity:1;cursor:default}
+.dp-game .dpf-value:focus-visible {outline:2px solid var(--dp-accent);outline-offset:1px}
+.dp-game .dpf-orders {grid-column:1/-1; display:grid;grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(4px,1.5cqw,10px)}
+.dp-game .dpf-order {display:flex;align-items:center;justify-content:center;gap:4px;padding:0}
+.dp-game .dpf-order:hover,.dp-game .dpf-order:focus-visible {background:var(--dp-pale)}
+.dp-game .dpf-number {display:grid;place-items:center;min-width:19px;height:24px;color:white;background:var(--ink);border-radius:4px;font-size:12px}
+.dp-game .dpf-tag {min-width:2ch}
+@container dp-board (max-height:250px) {
+  .dp-game .dpf-form {row-gap:4px}
+  .dp-game .dpf-field {gap:2px}
+  .dp-game .dpf-panel {padding:4px;gap:2px}
+  .dp-game .dpf-title {font-size:11px}
+  .dp-game .dpf-value,.dp-game .dpf-order {height:37px}
+}

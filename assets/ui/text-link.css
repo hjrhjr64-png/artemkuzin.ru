@@ -1,0 +1,21 @@
+/* Editorial links in the design system, case documents and reader. */
+a:is(.ui-text-link, .case-link, .source-link) {
+  border-radius: 2px;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .21em;
+  transition: text-decoration-color 180ms ease-out;
+}
+a:is(.ui-text-link, .case-link, .source-link)::after {
+  content: "\00a0›" / "";
+  text-decoration: none;
+}
+a.case-link > span[aria-hidden="true"]:last-child { display: none; }
+@media (hover: hover) {
+  a:is(.ui-text-link, .case-link, .source-link):hover { text-decoration-color: currentColor; }
+}
+a:is(.ui-text-link, .case-link, .source-link):is(:focus-visible, :active) { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  a:is(.ui-text-link, .case-link, .source-link) { transition: none; }
+}
