@@ -22,5 +22,5 @@ const games=[
 export const designGames=games.map(([key,title,description,engine])=>{
   const id='practice-'+key;
   return {id,title,description,engine,group:'design-games',kind:'game',
-    href:'/artemkuzin.ru/cases-desktop#file='+id,icon:'/artemkuzin.ru/assets/desktop/icons/practice/'+key+'.webp'};
+    href:'/cases-desktop#file='+id,icon:'/assets/desktop/icons/practice/'+key+'.webp'};
 });

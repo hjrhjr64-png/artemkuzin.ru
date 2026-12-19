@@ -186,7 +186,7 @@ export function showPreview(entries, index, origin, onDismiss, onDisplay) {
     const certificate=entry.group==='certificates';
     dialog.classList.toggle('certificate-preview',certificate);
     const icon=network?.toLowerCase() || (certificate?'certificates':entry.albumPhoto?'team':video?entry.id:null);
-    mark.src=icon?'/artemkuzin.ru/assets/desktop/icons/glass-'+icon+'.webp':'/artemkuzin.ru/assets/desktop/icons/folders/picture.png';
+    mark.src=icon?'/assets/desktop/icons/glass-'+icon+'.webp':'/assets/desktop/icons/folders/picture.png';
     restore.style.setProperty('--thumb-app','url("'+mark.src+'")');
     if(network){
       platform.href=entry.externalHref;

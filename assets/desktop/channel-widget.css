@@ -27,7 +27,7 @@
 .channel-older { display:block; width:fit-content; font-size:13px; padding:8px; }
 .channel-status { font-size:14px; margin-block:20px; }
 .channel-status button { padding:2px 4px; text-decoration:underline; }
-.channel-thumb { background:var(--desk-surface) url('/artemkuzin.ru/assets/desktop/icons/channel.jpg') center / contain no-repeat; }
+.channel-thumb { background:var(--desk-surface) url('/assets/desktop/icons/channel.jpg') center / contain no-repeat; }
 @media (max-width:680px) {
   .desktop .channel-window:not(.maximized,.positioned) {
     inset:var(--desk-worktop) 6px auto; transform:none; width:auto; height:calc(100dvh - var(--desk-worktop) - 68px);

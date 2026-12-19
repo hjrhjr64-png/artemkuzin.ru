@@ -60,7 +60,7 @@ export function watchPortrait(host, visibleArea = host, revealed = Promise.resol
     video.preload = 'auto';
     // WebKit can report "playing" at time zero indefinitely for a detached preload.
     host.append(video);
-    video.src = '/artemkuzin.ru/assets/desktop/media/avatars/' + scene + '.mp4';
+    video.src = '/assets/desktop/media/avatars/' + scene + '.mp4';
     return video;
   }
 

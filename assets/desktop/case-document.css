@@ -234,7 +234,7 @@
 }
 .case-mark:has(img) { border-radius: 24%; overflow: hidden; }
 .case-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.case-mark img[src$="/artemkuzin.ru/cases/svyaz.png"] { transform: scale(1.59); }
+.case-mark img[src$="/cases/svyaz.png"] { transform: scale(1.59); }
 .case-document .case-page-back {
   display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: -6px 0 12px;
   color: var(--case-muted); font-size: 13px; text-decoration: none;

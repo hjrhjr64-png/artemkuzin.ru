@@ -22,7 +22,7 @@ function chaptersFromPage(fragment, profile) {
   const body = fragment.cloneNode(true);
   const gallery = [];
   const originals = new Set();
-  for (const link of body.querySelectorAll('a.prev__link-wrapper[href^="/artemkuzin.ru/d/"]')) {
+  for (const link of body.querySelectorAll('a.prev__link-wrapper[href^="/d/"]')) {
     const path = link.getAttribute('href');
     const img = link.querySelector('img');
     if (img && !originals.has(path)) {
@@ -89,7 +89,7 @@ export async function renderDocument(item,article,toc,onSection,signal) {
     const {folder,count,width,height}=item.pages;
     for(let page=1;page<=count;page++){
       const sheet=chapter('Страница '+page,'',true);
-      const image=picture('/artemkuzin.ru/assets/desktop/media/'+folder+'/page-'+page+'.jpg',item.title+', страница '+page);
+      const image=picture('/assets/desktop/media/'+folder+'/page-'+page+'.jpg',item.title+', страница '+page);
       image.width=width;image.height=height;
       if(page===1)image.loading='eager';
       sheet.append(image);
@@ -103,7 +103,7 @@ export async function renderDocument(item,article,toc,onSection,signal) {
     onSection();return;
   }
   if(item.id==='about'){
-    const profile=await source('/artemkuzin.ru/assets/desktop/profile.html');
+    const profile=await source('/assets/desktop/profile.html');
     if(signal.aborted)return;
     article.classList.add('profile-paper');
     article.addEventListener('keydown',event=>{

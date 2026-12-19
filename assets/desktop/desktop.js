@@ -89,7 +89,7 @@ function placeShortcutArt(slot,key) {
   const name=shortcutArt.get(key);
   if(!name)return false;
   const img=element('img','shortcut-art');
-  img.src='/artemkuzin.ru/assets/desktop/icons/glass-'+name+'.webp';
+  img.src='/assets/desktop/icons/glass-'+name+'.webp';
   img.alt='';img.draggable=false;
   slot.classList.add('has-art');
   slot.append(img);
@@ -97,7 +97,7 @@ function placeShortcutArt(slot,key) {
 }
 function art(src,cls=''){
   const image=element('img',cls);
-  image.src='/artemkuzin.ru/assets/desktop/icons/'+src;
+  image.src='/assets/desktop/icons/'+src;
   image.alt='';image.draggable=false;
   return image;
 }
@@ -749,7 +749,7 @@ function createFinder(){
       ...nested.map(node=>({node,name:node.textContent,type:'Папка',group:groups.get(folder)})),
       ...items.map(item=>{
         const file=useShowcase && item.id==='about'
-          ? {...item,image:'/artemkuzin.ru/assets/desktop/media/avatars/first-frame.webp'} : item;
+          ? {...item,image:'/assets/desktop/media/avatars/first-frame.webp'} : item;
         const useIcon=folder==='resources' || (item.id==='about' && !useShowcase);
         const node=fileLink(file,false,preferences.view==='huge',useIcon);
         if(folder==='design-games'){

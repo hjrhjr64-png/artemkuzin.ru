@@ -15,7 +15,7 @@ const archiveTabs={
 };
 function archiveArt(key,preview=false){
   const image=element('img');
-  image.src='/artemkuzin.ru/assets/desktop/icons/viewers/'+(preview?'thumb-'+key+'.jpg':key+'.png');
+  image.src='/assets/desktop/icons/viewers/'+(preview?'thumb-'+key+'.jpg':key+'.png');
   image.alt='';image.draggable=false;
   return image;
 }

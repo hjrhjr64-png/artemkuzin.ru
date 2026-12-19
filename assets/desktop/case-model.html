@@ -36,7 +36,7 @@
       } else {
         context.getExtension('WEBGL_lose_context')?.loseContext();
         const [scene, version] = model;
-        viewer.setAttribute('url', '/artemkuzin.ru/_remote/prod.spline.design/' + scene + '/scene.splinecode');
+        viewer.setAttribute('url', '/_remote/prod.spline.design/' + scene + '/scene.splinecode');
         const unavailable = () => {
           clearTimeout(timer);
           send('unavailable');
@@ -48,7 +48,7 @@
           setTimeout(() => send('ready'), 0);
         }, {once: true});
         try {
-          await import('/artemkuzin.ru/_remote/unpkg.com/@splinetool/viewer@' + version + '/build/spline-viewer.js');
+          await import('/_remote/unpkg.com/@splinetool/viewer@' + version + '/build/spline-viewer.js');
         } catch {
           unavailable();
         }

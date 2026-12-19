@@ -48,7 +48,7 @@ function thumbnail(panel,button){
     : panel.id==='channel-window' ? 'channel'
     : panel.id==='mail-window' ? 'mail'
     : panel.querySelector('.profile-portrait') ? 'card' : 'resume';
-  const src=badge?.src || '/artemkuzin.ru/assets/desktop/icons/glass-'+kind+'.webp';
+  const src=badge?.src || '/assets/desktop/icons/glass-'+kind+'.webp';
   thumb.style.setProperty('--thumb-app','url('+JSON.stringify(src)+')');
   thumb.replaceChildren();
   thumb.style.removeProperty('background-image');

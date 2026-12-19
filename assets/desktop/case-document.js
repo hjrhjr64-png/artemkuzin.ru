@@ -32,12 +32,12 @@ const archivePaths = new Map([
 import {element, groups, inGroup, isProjectListed, loadProjects, source} from './library.js';
 
 export function casePath(id) {
-  return '/artemkuzin.ru/cases-desktop/' + encodeURIComponent(archivePaths.get(id) || id);
+  return '/cases-desktop/' + encodeURIComponent(archivePaths.get(id) || id);
 }
 
 // Keep new tabs in the same full-screen reader as the green window button.
 export function casePagePath(id) {
-  return '/artemkuzin.ru/cases-desktop#file=' + encodeURIComponent(id) + '&fullscreen=1';
+  return '/cases-desktop#file=' + encodeURIComponent(id) + '&fullscreen=1';
 }
 
 function connectCaseCarousel(track, controls, labels, reduced, signal) {
@@ -128,7 +128,7 @@ function connectRelatedWorks(section, reduced, signal, currentId) {
         link.target = '_blank';
         link.rel = 'noopener';
       } else if (item.kind === 'image') {
-        link.href = '/artemkuzin.ru/cases-desktop#file=' + encodeURIComponent(item.id) + '&preview=1';
+        link.href = '/cases-desktop#file=' + encodeURIComponent(item.id) + '&preview=1';
       } else link.href = casePagePath(item.id);
       link.dataset.file = item.id;
       const image = element('img');
@@ -248,7 +248,7 @@ function connectCaseModel(figure, reduced, signal) {
       const scroller = figure.closest('.paper') || window;
       scroller.scrollBy({top: event.detail, behavior: 'instant'});
     });
-    frame.src = '/artemkuzin.ru/assets/desktop/case-model.html#' + encodeURIComponent(figure.dataset.caseModel);
+    frame.src = '/assets/desktop/case-model.html#' + encodeURIComponent(figure.dataset.caseModel);
     stage.append(frame);
     updateControl();
   }
@@ -334,8 +334,8 @@ function connectPrompt(button, signal) {
 export function connectCaseDocument(root, signal, currentId) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   applyTypography(root);
-  for (const link of root.querySelectorAll('body > footer a[href^="/artemkuzin.ru/cases-desktop/"]')) {
-    const id = decodeURIComponent(link.getAttribute('href').slice('/artemkuzin.ru/cases-desktop/'.length));
+  for (const link of root.querySelectorAll('body > footer a[href^="/cases-desktop/"]')) {
+    const id = decodeURIComponent(link.getAttribute('href').slice('/cases-desktop/'.length));
     if (!isProjectListed(id)) link.hidden = true;
   }
   connectCover(root,reduced,signal);

@@ -5,7 +5,7 @@ import {toolbarIcon} from './toolbar-icons.js';
 const timecode = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
 const icon = name => {
   const image=element('img');
-  image.alt=''; image.src='/artemkuzin.ru/assets/desktop/icons/viewers/'+name+'.svg';
+  image.alt=''; image.src='/assets/desktop/icons/viewers/'+name+'.svg';
   return image;
 };
 function button(cls,label,content,action){

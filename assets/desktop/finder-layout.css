@@ -50,7 +50,7 @@
 .desktop .object .file-icon[data-kind=svyaz-call] .brand-tile { background:none; box-shadow:none; width:46px; height:46px; }
 .desktop .file-icon:is([data-kind=tekstom],[data-kind=pet-game],[data-kind=paper-toss],[data-kind=hartens-tv],[data-kind=svyaz-call]) .brand-tile { background:none; box-shadow:none; border-radius:0; }
 .desktop .file-table td:nth-child(2) { white-space:nowrap; }
-.desktop [src$="/artemkuzin.ru/cases/svyaz.png"]:is(.folder-art,.brand-tile img) {
+.desktop [src$="/cases/svyaz.png"]:is(.folder-art,.brand-tile img) {
   scale:1.55; clip-path:inset(18.5% round 16%);
 }
 .desktop .file-icon .type-badge {

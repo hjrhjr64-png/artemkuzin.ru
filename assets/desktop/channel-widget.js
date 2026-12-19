@@ -87,7 +87,7 @@ async function refresh() {
   if (busy || Date.now() - checked < 300_000) return;
   busy = true;
   try {
-    const response = await fetch('/artemkuzin.ru/assets/desktop/channel-posts.json', {signal:AbortSignal.timeout(9000)});
+    const response = await fetch('/assets/desktop/channel-posts.json', {signal:AbortSignal.timeout(9000)});
     if (!response.ok) throw new Error();
     const posts = (await response.json()).filter(post => /^\d+$/.test(post.id));
     if (!posts.length) throw new Error();
