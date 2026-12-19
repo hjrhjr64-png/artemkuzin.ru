@@ -2,15 +2,19 @@
 (() => {
   const key = 'portfolio-appearance';
   const root = document.documentElement;
-  const tint = document.querySelector('meta[name="theme-color"]');
+  let tint = document.querySelector('meta[name="theme-color"]');
   const system = matchMedia('(prefers-color-scheme: dark)');
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
   let control;
   function syncTint() {
     if (!tint) return;
-    const style = getComputedStyle(root);
-    const color = (style.getPropertyValue('--lock-edge') || style.getPropertyValue('--wallpaper-base')).trim();
+    const style = getComputedStyle(document.body);
+    const edge = style.getPropertyValue('--surface-edge').trim();
+    if (root.style.getPropertyValue('--browser-edge') !== edge) root.style.setProperty('--browser-edge', edge);
+    if (document.body.matches('.case-standalone')) root.style.backgroundColor = style.backgroundColor;
+    const color = (style.getPropertyValue('--lock-edge') || edge ||
+      style.getPropertyValue('--wallpaper-base') || style.backgroundColor).trim();
     if (color && tint.content !== color) tint.content = color;
   }
   function apply() {
@@ -88,15 +92,34 @@
     });
 
     slot.append(control);
-    apply();
-    const lock = document.querySelector('.desktop-lock[open]');
-    if (lock) {
-      window.addEventListener('resize', syncTint);
-      lock.addEventListener('close', () => {
-        window.removeEventListener('resize', syncTint);
-        syncTint();
-      }, { once: true });
+    if (!tint && document.body.matches('.case-standalone')) {
+      tint = document.createElement('meta');
+      tint.name = 'theme-color';
+      document.head.append(tint);
     }
+    apply();
+    if (!document.body.matches('.desktop')) return;
+
+    // Watch only the entry dialog, root sheet and front window, never the document contents.
+    const mobile = matchMedia('(pointer: coarse), (max-width: 680px)');
+    const observer = new MutationObserver(syncTint);
+    function watchSurface() {
+      observer.disconnect();
+      if (mobile.matches) {
+        observer.observe(document.body, {attributeFilter:['data-studio-glass']});
+        for (const dialog of document.querySelectorAll('.desktop-lock, #mobile-sheet')) {
+          observer.observe(dialog, {attributeFilter:['open']});
+        }
+        const front = document.querySelector('body > .front');
+        if (front) observer.observe(front, {attributeFilter:['class','hidden','inert','open']});
+      }
+      syncTint();
+    }
+    mobile.addEventListener('change', watchSurface);
+    document.addEventListener('windowfrontchange', () => {
+      if (mobile.matches) queueMicrotask(watchSurface);
+    }, true);
+    watchSurface();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
   else mount();

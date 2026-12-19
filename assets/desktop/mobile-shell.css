@@ -1,7 +1,28 @@
 .mobile-brand,.desktop .mobile-only, :is(.desktop,.case-standalone) .lights-toggle, .mobile-sheet:not([open],[data-leaving]) { display:none; }
 
-/* Keep the controls anchored to the same spot while their touch targets expand. */
 @media screen and (pointer:coarse), screen and (max-width:680px) {
+  /* Let the wallpaper and shadows settle to the canvas colour before the browser bar. */
+  html.desktop-root, body.desktop { background-color:var(--browser-edge,var(--wallpaper-base)); }
+  .desktop .wallpaper::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(var(--wallpaper-base) 1px,transparent 12px,
+      transparent calc(100% - 16px),var(--wallpaper-base) calc(100% - 2px));
+  }
+  .desktop .desk-footer .dock {
+    --desk-popover-shadow:0 2px 8px -3px #28173838,0 1px 3px #23183221;
+  }
+  /* Match the exposed paper, leaving photographs and video free to scroll to the edge. */
+  .desktop { --paper-edge:#fff; }
+  html[data-theme=dark] .desktop { --paper-edge:var(--desk-chrome); }
+  .desktop[data-studio-glass] { --paper-edge:#f7f7fc; }
+  html[data-theme=dark] .desktop[data-studio-glass] { --paper-edge:#191b22; }
+  body.desktop:has(> :where(.maximized.front:not([hidden],[inert]))) { --surface-edge:var(--desk-chrome); }
+  body.desktop:has(> :where(.reader.maximized.front:not([hidden],[inert]))) { --surface-edge:var(--paper-edge); }
+  body.desktop:has(> .mobile-sheet[open]) { --surface-edge:var(--desk-surface); }
+  body.desktop > :is(.os-window,.image-preview).front.maximized {
+    box-shadow:inset 0 calc(-1 * env(safe-area-inset-bottom)) 0 var(--surface-edge,var(--desk-chrome));
+  }
+  /* Keep the controls anchored to the same spot while their touch targets expand. */
   :is(.desktop,.case-standalone) .window-bar { position:relative; z-index:3; overflow:visible; }
   :is(.desktop,.case-standalone) .window-bar > .lights-toggle {
     display:inline-flex; align-items:center; justify-content:center; gap:3px;
@@ -123,6 +144,10 @@
   }
   .desktop > :is(.os-window,.image-preview):not(.front,.in-flight) { visibility:hidden; }
   .desktop > .in-flight[inert] { z-index:99998 !important; pointer-events:none; }
+  /* The gap below an ordinary mobile window is only 4px. */
+  body.desktop > :is(.os-window,.image-preview).front:not(.maximized) {
+    box-shadow:var(--desk-rim),0 -2px 6px -3px #21143045;
+  }
   /* All window types, including formerly positioned windows after rotation. */
   body.desktop > :is(.os-window,.image-preview):is([id],dialog) {
     inset:var(--desk-worktop) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));
@@ -246,6 +271,11 @@
     html[data-theme=dark] .mobile-sheet { --desk-border:rgb(238 232 250 / 6%); }
   }
   .mobile-sheet { isolation:isolate; }
+  .mobile-sheet::before {
+    content:""; position:absolute; inset:auto 0 0; height:max(12px,env(safe-area-inset-bottom));
+    z-index:-1; pointer-events:none;
+    background:linear-gradient(transparent,var(--desk-surface) calc(100% - 2px));
+  }
   @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
     .mobile-sheet {
       background:linear-gradient(155deg,color-mix(in srgb,var(--desk-surface) 83%,transparent),color-mix(in srgb,var(--desk-chrome) 72%,transparent));
