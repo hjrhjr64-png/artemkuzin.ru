@@ -1,5 +1,5 @@
-import {connectDiffusion} from './backdrop-diffusion.js';
-import {displacementMap} from './glass-edge.js';
+import {connectDiffusion} from './backdrop-diffusion.js?v=2';
+import {displacementMap} from './glass-edge.js?v=2';
 
 const solid = matchMedia('(prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active)');
 const hasBlur = CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)');
@@ -24,7 +24,7 @@ function install() {
   let nextId = 0;
   function update(node) {
     const entry = maps.get(node);
-    if (!entry || solid.matches || node.matches('.window-gesture') || !node.offsetWidth || !node.offsetHeight) return;
+    if (!entry || solid.matches || node.matches('[hidden],.window-gesture,.in-flight') || !node.offsetWidth || !node.offsetHeight) return;
     const style = getComputedStyle(node);
     const w = node.offsetWidth, h = node.offsetHeight;
     const r = Math.min(w / 2, h / 2, parseFloat(style.borderTopLeftRadius) || 0);
@@ -42,7 +42,7 @@ function install() {
     node.style.setProperty('--desk-optical', 'url("#' + id + '")');
   }
   const sizes = new ResizeObserver(entries => { for (const {target} of entries) update(target); });
-  // A resize gesture uses the live blur throughout. Refresh the lens geometry on release.
+  // Keep native blur during motion. Resolve the lens once at the final size.
   const gestures = new MutationObserver(entries => {
     for (const {target} of entries) update(target);
   });

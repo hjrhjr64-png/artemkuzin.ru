@@ -226,10 +226,14 @@ function mount(wallpaper, workspace) {
     renderer.draw(time, activity, waveData, trailData);
   }
 
+  const moving = document.getElementsByClassName('in-flight');
   function tick(now) {
     const elapsed = now - previous;
-    const interval = waves.length || trail.length ? 1000 / 60 : 1000 / 24;
-    if (elapsed >= interval - 0.5) {
+    const interactive = waves.length || trail.length;
+    const interval = interactive ? 1000 / 60 : 1000 / 24;
+    // Keep ripples and pointer trails live. Reuse the idle frame during a window flight.
+    if (!interactive && moving.length) previous = now;
+    else if (elapsed >= interval - 0.5) {
       previous = now;
       const dt = Math.min(elapsed / 1000, 0.12);
       time += dt;

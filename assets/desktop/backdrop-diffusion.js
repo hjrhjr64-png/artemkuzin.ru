@@ -4,6 +4,7 @@ export function connectDiffusion(defs, svg, solid, {sceneGlass}) {
   const windows = '.os-window,.image-preview[open]';
   const floats = '.menubar .popover,#commands';
   const scene = sceneGlass ? [...document.querySelectorAll('.wallpaper,.workspace')] : [];
+  const workspace = document.querySelector('.workspace');
   const toc = document.querySelector('.case-toc-panel');
   const filters = new Map();
   const settling = new WeakSet();
@@ -71,7 +72,9 @@ export function connectDiffusion(defs, svg, solid, {sceneGlass}) {
       filters.forEach((state,node) => detach(node,state));
       return;
     }
-    const layers = Array.from(sceneGlass ? document.querySelectorAll(windows+','+floats) : [], node => {
+    // In compact mode the workspace is inert under a single full-size window.
+    const maskedScene = sceneGlass && !workspace?.inert;
+    const layers = Array.from(maskedScene ? document.querySelectorAll(windows+','+floats) : [], node => {
       const box = node.getBoundingClientRect(), style = getComputedStyle(node);
       const z = node.matches(floats) ? 1e8 : Number(style.zIndex);
       // Native transmission continues in flight. Apply additional diffusion at rest
@@ -87,8 +90,8 @@ export function connectDiffusion(defs, svg, solid, {sceneGlass}) {
       }
       return {node,box,z,flying,radius:Math.min(box.height/2,parseFloat(style.borderTopLeftRadius)||0)};
     }).filter(layer => layer.box.width && layer.box.height);
-    const below = [...scene.map(node => ({node,box:node.getBoundingClientRect(),z:-Infinity})),
-      ...layers.filter(({node}) => node.matches(windows))];
+    const below = maskedScene ? [...scene.map(node => ({node,box:node.getBoundingClientRect(),z:-Infinity})),
+      ...layers.filter(({node}) => node.matches(windows))] : [];
     const used = new Set();
     function diffuse(node,box,covers) {
       if (!covers.length || !box.width || !box.height) return;
@@ -128,6 +131,7 @@ export function connectDiffusion(defs, svg, solid, {sceneGlass}) {
   const observed = new WeakSet();
   const sizes = new ResizeObserver(schedule);
   const changes = new MutationObserver(schedule);
+  if (sceneGlass && workspace) changes.observe(workspace,{attributes:true,attributeFilter:['inert']});
   function watch(node) {
     if (observed.has(node)) return;
     observed.add(node);

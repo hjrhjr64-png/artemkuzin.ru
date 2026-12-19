@@ -22,6 +22,20 @@ html.desktop-root[data-theme=dark] {
   color: var(--desk-ink);
   background:var(--wallpaper-base); isolation:isolate;
 }
+/* Keep native blur on the moving surface without resampling the SVG lens. */
+.desktop :is(.os-window,.image-preview).in-flight {
+  backdrop-filter:var(--desk-blur);
+}
+@supports (-webkit-backdrop-filter:blur(1px)) {
+  /* Keep the mobile file grid on its layer between opening and closing. */
+  @media (max-width:680px) and (prefers-reduced-motion:no-preference) {
+    .desktop .finder:not([hidden]) { will-change:transform,opacity; }
+  }
+  /* Compact windows cover the whole icon grid. No separate SVG masks are needed. */
+  .desktop[data-studio-glass]:has(> .front:not(.in-flight)) > .workspace[inert] {
+    filter:blur(10px);
+  }
+}
 .desktop :where(a,button,input,textarea,select,[tabindex]):focus-visible {
   outline: 2px solid var(--desk-focus);
   outline-offset: -2px;

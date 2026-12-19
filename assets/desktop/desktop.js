@@ -1,7 +1,7 @@
 import {compact, openSheet, actionSheet, closeSheet} from './mobile-shell.js';
 import {openChannel} from './channel-widget.js';
 import {showSurface} from './panel-motion.js';
-import './optics.js';
+import './optics.js?v=2';
 import {connectTabs} from './liquid-flow.js';
 import {publicationPlatform,fileType,compareNames,orderedProjects,projectSections,projectSection,sorted,folderTable} from './finder.js';
 import {enableDesktopSelection} from './desktop-selection.js';
@@ -927,11 +927,21 @@ function createFinder(){
 function openFolder(key,origin){
   let finder=finders.get(origin?.closest('.finder'));
   if(!finder){
+    const shortcut=origin?.matches('.objects > .object') ? key : null;
+    // A second click during the return trip reverses the existing flight.
+    // Once the window has settled the same shortcut can open another copy.
+    if(shortcut) for(const entry of finders.values()){
+      const panel=entry.dialog;
+      if(entry.shortcut===shortcut && panel.inert && !panel.dataset.minimized && panel.classList.contains('in-flight')){
+        return present(panel,origin);
+      }
+    }
     if(mainFinder.hidden && !mainFinder.dataset.minimized)finder=finders.get(mainFinder);
     if(!finder){
       finder=createFinder();
       finders.set(finder.dialog,finder);
     }
+    finder.shortcut=shortcut;
   }
   finder.open(key,origin);
 }
