@@ -182,16 +182,16 @@
   background: var(--inner-edge) center / contain no-repeat;
 }
 .orbit-outer::after { background-image: var(--outer-edge); translate: -.06% .7%; }
-.lock-orbits .orbit-work { left: 22.95%; top: 57.8%; width: 4.95%; rotate: -12deg; background-image: url(icons/orbit/work.png); }
-.lock-orbits .orbit-cube { left: 32.73%; top: 35.74%; width: 3.23%; rotate: 8deg; background-image: url(icons/orbit/cube.png); }
-.lock-orbits .orbit-picture { left: 74.04%; top: 37%; width: 3.86%; rotate: 12deg; background-image: url(icons/orbit/picture.png); }
-.lock-orbits .orbit-call { left: 65.2%; top: 64.8%; width: 4.56%; rotate: 8deg; background-image: url(icons/orbit/call.png); }
+.lock-orbits .orbit-work { left: 22.95%; top: 57.8%; width: 4.95%; rotate: -12deg; background-image: url(icons/orbit/work.webp); }
+.lock-orbits .orbit-cube { left: 32.73%; top: 35.74%; width: 3.23%; rotate: 8deg; background-image: url(icons/orbit/cube.webp); }
+.lock-orbits .orbit-picture { left: 74.04%; top: 37%; width: 3.86%; rotate: 12deg; background-image: url(icons/orbit/picture.webp); }
+.lock-orbits .orbit-call { left: 65.2%; top: 64.8%; width: 4.56%; rotate: 8deg; background-image: url(icons/orbit/call.webp); }
 .orbit-call::after {
   content: ""; position: absolute; inset: 20%; border-radius: 29%; border: 1px solid #ffffff5e;
   background: linear-gradient(#ffffff91, #ffffff05 32%, transparent 83%, #aaf9ff54);
 }
-.lock-orbits .orbit-reel { left: 79.28%; top: 60.03%; width: 4.9%; rotate: 13deg; background-image: url(icons/orbit/reel.png); }
-.lock-orbits .orbit-resume { left: 35.1%; top: 74.66%; width: 3.64%; rotate: -16deg; background-image: url(icons/orbit/resume.png); }
+.lock-orbits .orbit-reel { left: 79.28%; top: 60.03%; width: 4.9%; rotate: 13deg; background-image: url(icons/orbit/reel.webp); }
+.lock-orbits .orbit-resume { left: 35.1%; top: 74.66%; width: 3.64%; rotate: -16deg; background-image: url(icons/orbit/resume.webp); }
 @media (min-width: 681px) and (max-width: 1199px) {
   .lock-orbits { width: min(126vw, calc(54vw + 552px), 165dvh); }
 }
@@ -203,11 +203,11 @@
   .lock-orbits .orbit-outer { width: 125.13%; aspect-ratio: 488/352; background-image: url(icons/orbit/phone-outer.svg); }
   [data-theme=dark] .lock-orbits :is(.orbit-inner,.orbit-outer) { opacity: .3; }
   .orbit-inner::after, .orbit-outer::after, .lock-orbits .orbit-picture { display: none; }
-  .lock-orbits .orbit-work { left: 16.19%; top: 36.53%; width: 12.31%; rotate: -14deg; }
-  .lock-orbits .orbit-cube { left: 25.55%; top: 12.4%; width: 8.21%; rotate: 14deg; }
-  .lock-orbits .orbit-call { left: 74.25%; top: 14.51%; width: 12.42%; rotate: 13deg; }
-  .lock-orbits .orbit-reel { left: 80.52%; top: 67.4%; width: 13.34%; rotate: 12deg; }
-  .lock-orbits .orbit-resume { left: 36.81%; top: 93.25%; width: 9.75%; rotate: -12deg; }
+  .lock-orbits .orbit-work { left: 16.19%; top: 36.53%; width: 12.31%; rotate: -14deg; background-image: url(icons/orbit/work-small.webp); }
+  .lock-orbits .orbit-cube { left: 25.55%; top: 12.4%; width: 8.21%; rotate: 14deg; background-image: url(icons/orbit/cube-small.webp); }
+  .lock-orbits .orbit-call { left: 74.25%; top: 14.51%; width: 12.42%; rotate: 13deg; background-image: url(icons/orbit/call-small.webp); }
+  .lock-orbits .orbit-reel { left: 80.52%; top: 67.4%; width: 13.34%; rotate: 12deg; background-image: url(icons/orbit/reel-small.webp); }
+  .lock-orbits .orbit-resume { left: 36.81%; top: 93.25%; width: 9.75%; rotate: -12deg; background-image: url(icons/orbit/resume-small.webp); }
 }
 
 .desktop-lock .desktop-lock-open {

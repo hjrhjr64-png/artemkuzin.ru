@@ -10,7 +10,6 @@ import {groups,caseCategories,children,inGroup,isProjectListed,element,loadLibra
 import {browse,closeBrowser,configureBrowserMenus} from './browser.js';
 import {showPreview} from './image-preview.js';
 import {mountGame} from './pet-game.js';
-import {mountPractice} from './design-practice.js';
 import {spinBin,scatterBin} from './bin-vortex.js';
 import {showAlbums,albumPhotos} from './team.js';
 import {renderDocument} from './reader.js';
@@ -85,11 +84,22 @@ const shortcutArt = new Map([
   ['dribbble','dribbble'], ['behance','behance'], ['music','music'], ['channel','channel'],
   ['hh','hh'], ['linkedin','linkedin'], ['telegram','telegram'], ['email','mail']
 ]);
-function placeShortcutArt(slot,key) {
+// The desktop art fits inside 64 CSS px. Finder and high-density screens keep the originals.
+const smallShortcuts=new Set([
+  'profile','goodies','design-games','showreel-2025','showreel-2023',
+  'dribbble','behance','music','channel','hh','linkedin'
+]);
+function placeShortcutArt(slot,key,desktop=false) {
   const name=shortcutArt.get(key);
   if(!name)return false;
   const img=element('img','shortcut-art');
-  img.src='/assets/desktop/icons/glass-'+name+'.webp';
+  const file='glass-'+name+'.webp';
+  const original='/assets/desktop/icons/'+file;
+  if(desktop && smallShortcuts.has(key)){
+    img.sizes='64px';
+    img.srcset='/assets/desktop/icons/small/'+file+' 128w, '+original+(key==='design-games'?' 256w':' 192w');
+  }
+  img.src=original;
   img.alt='';img.draggable=false;
   slot.classList.add('has-art');
   slot.append(img);
@@ -119,7 +129,7 @@ function fileLink(item, desktop=false, huge=false, shelf=false){
   const src=(huge && item.preview) || item.icon || item.thumbnail || item.image;
   const illustrated=item.kind==='pdf' && !huge
     ? placeShortcutArt(icon,'cv')
-    : (desktop || shelf || item.kind==='link') && placeShortcutArt(icon,item.id);
+    : (desktop || shelf || item.kind==='link') && placeShortcutArt(icon,item.id,desktop);
   if(!illustrated && src){
     const photo=new Image();
     if(huge && item.previewSources){photo.sizes='(max-width:560px) 85vw, 360px';photo.srcset=item.previewSources;}
@@ -155,14 +165,14 @@ function fileLink(item, desktop=false, huge=false, shelf=false){
   link.append(icon,label);
   return link;
 }
-function folderArtwork(key,opened=true) {
+function folderArtwork(key,opened=true,desktop=false) {
   if(key==='svyaz-call')return art('cases/svyaz.png','folder-art');
   if(key==='trash')return art('glass-trash.webp','folder-art');
   if(key==='dribbble-folder' || key==='behance-folder')key='resources';
   if(caseCategories.includes(key) || key==='interface')key='cases';
   const icon=element('span','folder-art folder-icon '+key);
   icon.setAttribute('aria-hidden','true');
-  placeShortcutArt(icon,key);
+  placeShortcutArt(icon,key,desktop);
   if(['cases','profile','goodies','design-games','resources'].includes(key)){
     icon.classList.add('foldable');
     icon.toggleAttribute('data-open',opened);
@@ -174,7 +184,7 @@ function folderButton(key, desktop = false) {
   btn.type = 'button';
   btn.dataset.folder = key;
   btn.className = desktop ? 'object folder-object' : 'side-item';
-  const icon=folderArtwork(key,false);
+  const icon=folderArtwork(key,false,desktop);
   icon.setAttribute('aria-hidden','true');
   const label = document.createElement('span');
   label.className = 'filename';
@@ -982,17 +992,15 @@ function openGameWindow(item,origin){
   registerWindow(panel);
   present(panel,origin);
   const stage=panel.querySelector('.practice-stage');
-  if(item.id!=='paper-toss'){
-    exercises.set(panel,mountPractice(stage,item.id));
-    return;
-  }
   // Closing a window while the game is loading must also remove its Dock slot.
   exercises.set(panel,{destroy(){}});
   stage.setAttribute('aria-busy','true');
-  import('./paper-toss.js').then(({mountPaper})=>{
+  const paper=item.id==='paper-toss';
+  const game=paper ? import('./paper-toss.js') : import('./design-practice.js');
+  game.then(module=>{
     if(!exercises.has(panel))return;
-    exercises.set(panel,mountPaper(stage));
-    if(panel===document.activeElement)stage.querySelector('.pt-field')?.focus({preventScroll:true});
+    exercises.set(panel,paper ? module.mountPaper(stage) : module.mountPractice(stage,item.id));
+    if(paper && panel===document.activeElement)stage.querySelector('.pt-field')?.focus({preventScroll:true});
   }).catch(()=>{
     if(exercises.has(panel))stage.textContent='Не удалось открыть игру. Закройте окно и попробуйте ещё раз.';
   }).finally(()=>stage.removeAttribute('aria-busy'));

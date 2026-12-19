@@ -15,6 +15,8 @@ const connection = navigator.connection;
 
 export function watchPortrait(host, visibleArea = host, revealed = Promise.resolve()) {
   if (!host || !('IntersectionObserver' in window)) return;
+  // Only the lock portrait is capped at 92 CSS px. Keep full resolution in the profile.
+  const folder = host.classList.contains('desktop-lock-avatar') ? 'lock/' : '';
   const controller = new AbortController();
   const { signal } = controller;
   let visible = false, enabled = false;
@@ -60,7 +62,7 @@ export function watchPortrait(host, visibleArea = host, revealed = Promise.resol
     video.preload = 'auto';
     // WebKit can report "playing" at time zero indefinitely for a detached preload.
     host.append(video);
-    video.src = '/assets/desktop/media/avatars/' + scene + '.mp4';
+    video.src = '/assets/desktop/media/avatars/' + folder + scene + '.mp4';
     return video;
   }
 

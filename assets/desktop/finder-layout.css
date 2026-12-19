@@ -1,6 +1,6 @@
 /* Closed folders share the 2 × 2 image used by the Figma components. */
 .desktop .folder-icon.foldable:not([data-open]),.desktop .dock .work-art {
-  background:url("icons/folders/closed.png") 2.37% 1.47% / 205.24% 202.47% no-repeat;
+  background:url("icons/folders/closed.webp") 2.37% 1.47% / 205.24% 202.47% no-repeat;
 }
 .desktop .folder-icon.foldable:not([data-open]) > img,.desktop .dock .work-art > img { visibility:hidden; }
 .desktop .folder-icon.profile.foldable:not([data-open]) { background-position:97.95% 1.47%; }

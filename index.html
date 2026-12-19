@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/assets/desktop/lock-screen.css">
   <link rel="stylesheet" href="/assets/desktop/updates.css">
   <link rel="stylesheet" href="/assets/desktop/updates-calendar.css">
+  <link rel="preload" as="style" href="/assets/desktop/materials.css">
   <link rel="stylesheet" href="/assets/desktop/case-document.css">
   <link rel="stylesheet" href="/assets/desktop/profile.css">
   <link rel="stylesheet" href="/assets/desktop/channel-widget.css">
@@ -31,6 +32,15 @@
   <link rel="stylesheet" href="/assets/desktop/mobile-shell.css">
   <link rel="stylesheet" href="/assets/desktop/finder-layout.css">
   <link rel="stylesheet" href="/assets/desktop/media-viewers.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_remote/fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/_remote/fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2">
+  <!-- Start the desktop catalogue in parallel with the module graph (library.js). -->
+  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/cases">
+  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/cases-desktop/posters">
+  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/archive/classic/">
+  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/about">
+  <link rel="preload" as="fetch" fetchpriority="low" crossorigin href="/cats">
+  <link rel="modulepreload" href="/assets/desktop/startup-glass.js" media="(prefers-reduced-motion: no-preference)">
   <script type="module" src="/assets/desktop/desktop.js"></script>
   <script type="module" src="/assets/desktop/glyph-wallpaper.js"></script>
 </head>
@@ -51,7 +61,7 @@
       </div>
       <div class="desktop-lock-profile">
         <span class="desktop-lock-avatar">
-          <img class="desktop-lock-portrait" src="/assets/desktop/media/avatars/first-frame.webp" width="960" height="960" loading="lazy" decoding="async" alt="Портрет Артёма Кузина">
+          <img class="desktop-lock-portrait" src="/assets/desktop/media/avatars/lock/first-frame.webp" width="320" height="320" loading="lazy" fetchpriority="high" decoding="async" alt="Портрет Артёма Кузина">
         </span>
         <h2>Артём Кузин</h2>
         <p class="desktop-lock-role">Мультидисциплинарный<br>UX/UI-дизайнер</p>
@@ -62,7 +72,7 @@
   </dialog>
   <dialog class="desktop-intro" aria-label="Загрузка рабочего стола">
     <div class="desktop-intro-stage" aria-hidden="true">
-      <img src="/favicon.svg" alt="" width="129" height="129">
+      <img src="/favicon.svg" fetchpriority="high" alt="" width="129" height="129">
       <canvas></canvas>
     </div>
   </dialog>

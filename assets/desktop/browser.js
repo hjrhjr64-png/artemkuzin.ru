@@ -15,6 +15,7 @@ const archiveTabs={
 };
 function archiveArt(key,preview=false){
   const image=element('img');
+  if(key==='windows')image.loading='lazy';
   image.src='/assets/desktop/icons/viewers/'+(preview?'thumb-'+key+'.jpg':key+'.png');
   image.alt='';image.draggable=false;
   return image;
