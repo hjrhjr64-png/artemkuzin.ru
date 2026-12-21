@@ -1,6 +1,7 @@
+import {stackSheet} from '../mobile-shell.js';
 import {toolbarIcon} from '../toolbar-icons.js';
 
-const touchLayout=matchMedia('(pointer:coarse), (max-width:680px)');
+export const touchLayout=matchMedia('(pointer:coarse), (max-width:680px)');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 
 // Keep each sheet in its app's DOM for delegated events and inherited tokens.
@@ -21,6 +22,7 @@ window.visualViewport?.addEventListener('scroll',fitSheets);
 
 export function studioSheet(parent,title,content,dismiss){
   if(!touchLayout.matches)return null;
+  const current=[...parent.closest('.st-app').querySelectorAll('dialog.st-sheet[open]')].at(-1);
   const sheet=document.createElement('dialog');
   sheet.className='mobile-sheet st-sheet';
   sheet.setAttribute('aria-label',title);
@@ -64,6 +66,7 @@ export function studioSheet(parent,title,content,dismiss){
   parent.append(sheet);
   fitSheet(sheet);
   sheet.showModal();
+  stackSheet(current,sheet);
   if(!reduce.matches)sheet.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],
     {duration:255,easing:'cubic-bezier(.22,.72,.22,1)'});
   return sheet;
@@ -97,7 +100,7 @@ export function studioWindow(shade, main, title, content, wide, dismiss) {
   const inside = document.createElement('div');
   inside.className = typing?'ty-inside':'st-content';
   inside.innerHTML = content;
-  shade.replaceChildren();
+  if(!shade.querySelector('.st-sheet[open]'))shade.replaceChildren();
   shade.hidden = false;
   main.inert = true;
   const sheet = studioSheet(shade,title,inside,dismiss);

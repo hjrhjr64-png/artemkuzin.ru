@@ -4,6 +4,36 @@ const touchControls = matchMedia('(pointer: coarse), (max-width: 680px)');
 const root = document.querySelector('#mobile-sheet');
 const layers = [];
 
+// A taller child must still leave its parent's header visible. Native
+// modal dialogs keep interaction and focus in the top layer.
+export function stackSheet(parent, child) {
+  if (!parent) return;
+  const depth = 1 + Number(parent.dataset.depth || 0);
+  child.dataset.depth = depth;
+  child.classList.add('sheet-child');
+  const scrolled = [...parent.querySelectorAll('*')].filter(el=>el.scrollTop || el.scrollLeft)
+    .map(el=>[el,el.scrollLeft,el.scrollTop]);
+  const fit = () => {
+    const height = window.visualViewport?.height || innerHeight;
+    const gap = Math.min(height < 440 ? 52 : 60, Math.floor(height / (depth + 3)));
+    child.style.setProperty('--stack-limit', Math.max(100, height - gap * depth - 8) + 'px');
+    parent.style.minHeight = Math.min(height - 6, child.offsetHeight + gap) + 'px';
+  };
+  let frame;
+  const observer = new ResizeObserver(()=>{
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{if(child.open && child.isConnected)fit()});
+  });
+  observer.observe(child);
+  fit();
+  child.addEventListener('close', () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    parent.style.removeProperty('min-height');
+    for (const [el,x,y] of scrolled) if (el.isConnected) el.scrollTo(x,y);
+  }, {once:true});
+}
+
 function syncViewport() {
   const viewport = window.visualViewport;
   if (!viewport) return;
@@ -194,6 +224,7 @@ export function openSheet(title, origin, render) {
   panel.showModal();
   syncViewport();
   layer.cleanup = render(body);
+  stackSheet(parent,panel);
   body.scrollTop = 0;
   if (!reducedMotion.matches) layer.flight = travel(panel,below,rest,285);
 }

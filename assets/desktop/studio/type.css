@@ -220,6 +220,39 @@
   .ty-app .ty-page .ty-stat { font-size:11px; }
 }
 
+/* Keep the editor toolbar, field headings and counters on the same inset. */
+.ty-writer .ty-compact { display:none; }
+@media (pointer:coarse),(max-width:680px) {
+  .ty-writer .ty-writer-bar { display:flex; flex-wrap:nowrap; padding:6px var(--edge); gap:4px; }
+  .ty-writer .ty-writer-bar .ty-select { flex:1 1 0; max-width:142px; width:auto; }
+  .ty-writer .ty-writer-bar .ty-select:first-child { flex-grow:1.45; max-width:174px; }
+  .ty-writer .ty-writer-bar .st-gap,.ty-writer .ty-main .st-btn span { display:none; }
+  .ty-writer .ty-writer-bar .ty-select .pal-select { padding-inline:10px 8px; gap:3px; }
+  .ty-writer .ty-writer-bar [data-cmd=rules] { margin-left:auto; }
+  .ty-writer .ty-main button.st-btn {
+    flex:none; width:44px; height:44px; padding:0; gap:3px; color:var(--fg);
+  }
+  .ty-writer .ty-main .st-btn svg { display:block; width:20px; height:20px; stroke-width:1.65; }
+  .ty-writer .ty-main [data-cmd=case]::before { content:"Aa"; font-size:18px; letter-spacing:-.04em; }
+  .ty-writer .ty-main [data-cmd=symbols]::before { content:"Ω"; font-size:20px; }
+  .ty-writer .ty-main [data-cmd=spaces]::before { content:"¶"; font-size:20px; }
+  .ty-writer .ty-main button[data-cmd=copy] { color:white; }
+  .ty-writer .ty-page { gap:4px; padding-block:5px 0; }
+  .ty-writer .ty-page .ty-row { flex:none; gap:3px; }
+  .ty-writer .ty-page .ty-stat { padding-top:0; min-height:45px; font-size:12px; }
+  .ty-writer .ty-stat button[data-cmd=changes] { width:auto; padding-inline:5px; }
+  .ty-writer .ty-stat [data-cmd=changes]::after { content:attr(data-count); font-size:12px; }
+  @container practice (max-width:440px) {
+    .ty-writer .ty-writer-bar .pal-select span { display:none; }
+    .ty-writer .ty-writer-bar .pal-select::before { content:attr(data-short); white-space:nowrap; }
+  }
+  @container practice (max-width:351px) {
+    .ty-writer .ty-writer-bar { gap:2px; padding-inline:8px; }
+    .ty-writer .ty-writer-bar .ty-select .pal-select { padding-inline:6px 4px; gap:1px; font-size:12px; }
+    .ty-writer .ty-writer-bar .pal-select svg { width:12px; height:12px; }
+  }
+}
+
 /* Font workbench */
 .ty-app .ft-switch.case-tabs { width:224px; margin:0; font-size:15px; line-height:1.25; }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {

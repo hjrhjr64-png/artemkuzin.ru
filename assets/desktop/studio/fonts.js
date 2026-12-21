@@ -4,6 +4,8 @@ import {catalog,family,weightFor,registerFaces,loadFamily} from './font-library.
 import {fontChooser,specimen} from './fonts-catalog.js';
 import {library,forFace,supportsRussian} from './font-pairs.js';
 import {pairRack,pairTray} from './font-tray.js';
+import {compactSearch} from './compact-search.js';
+import {touchLayout} from './studio-windows.js';
 import {connectCaseTabs} from '../liquid-flow.js';
 
 const papers=[
@@ -37,13 +39,24 @@ function inspector(i) {
 function editor(i,label) {
   return '<div class="ft-edit ft-style'+i+'"><textarea rows="1" spellcheck="false" autocorrect="off" autocomplete="off" aria-label="'+label+'" placeholder="'+label+'"></textarea></div>';
 }
+// The specimen stays in place. These two shortcuts open the same chooser
+// as the controls in the settings sheet, with their own focus return point.
+function mobileActions(){
+  const faces=[0,1].map(i=>'<button type="button" class="ft-quick" data-choose="'+i+'" aria-haspopup="dialog" aria-expanded="false">'+
+    '<small></small><span></span></button>').join('');
+  return '<div class="ft-mobile"><div class="ft-current">'+faces+'</div>'+
+    '<div class="ft-tools">'+button('catalog','Открыть каталог пар','grid','Каталог пар')+
+    button('shuffle','Подобрать другую пару','generate','Подобрать пару','st-primary')+'</div></div>';
+}
+
 export function mount(stage) {
   registerFaces();
   const ui=application(stage,'ty-fonts',
     '<div class="ty-bar ft-bar"><div class="case-tabs ft-switch" role="tablist" aria-label="Режим примерки">'+
       '<button type="button" role="tab" data-cmd="pair">Пары</button><button type="button" role="tab" data-cmd="compare">Кириллица</button>'+
     '</div><span class="st-gap"></span>'+
-    button('saved','Избранные пары','heart','Избранное')+button('pick','Подобрать другую пару','generate','Подобрать пару','st-primary')+'</div>'+
+    button('saved','Избранные пары','heart','Избранное')+
+    button('settings','Настройки шрифтов','tune')+button('pick','Подобрать другую пару','generate','Подобрать пару','st-primary')+'</div>'+
     '<div class="ft-workspace"><div class="ft-stage">'+
       '<section class="ft-paper"><div class="ty-row ft-caption">'+
         button('edit','Изменить свой текст',null,'Свой текст')+'<span class="st-gap"></span>'+
@@ -60,12 +73,12 @@ export function mount(stage) {
         '<button style="--swatch:'+bg+'" title="'+title+'" aria-label="'+title+'" data-paper="'+i+'"></button>').join('')+'</div></div>'+
       '<div class="ft-actions">'+button('swap','Поменять шрифты местами',null,'Поменять местами')+
         '<div class="ty-row">'+button('reset','Сбросить настройки','reset','Сбросить')+
-        button('copy','Скопировать названия и параметры','copy','Скопировать')+'</div></div></aside></div>');
+        button('copy','Скопировать названия и параметры','copy','Скопировать')+'</div></div></aside></div>'+mobileActions());
   const {root,q,modal,toast}=ui;
   const btn=id=>q('[data-cmd="'+id+'"]'), field=name=>q('[name="'+name+'"]');
   const editors=[q('.ft-edit.ft-style0 textarea'),q('.ft-edit.ft-style1 textarea')];
   btn('swap').insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>');
-  const mobile=()=>stage.clientWidth<670;
+  const mobile=()=>stage.clientWidth<670 || (touchLayout.matches && stage.clientHeight<420);
   const sizes=()=>mobile()?[40,16]:[Math.round(limit((stage.clientWidth-300)/12.5,42,76)),stage.clientHeight<520?16:19];
   const slots=[0,1], locks=[false,false];
   let page=0, compare=false, demo=true, pairSnapshot=null;
@@ -197,7 +210,7 @@ export function mount(stage) {
       btn(mode).setAttribute('aria-selected',String(active));
       btn(mode).tabIndex=active?0:-1;
     }
-    btn('pick').disabled=locks.every(Boolean);
+    btn('shuffle').disabled=btn('pick').disabled=locks.every(Boolean);
     for(const i of slots){
       const info=catalog.get(faces[i]), input=field('weight'+i);
       input.min=info.variable?info.weights[0]:0;
@@ -211,6 +224,12 @@ export function mount(stage) {
       root.style.setProperty('--size'+i,fontSizes[i]+'px');
       root.style.setProperty('--weight'+i,weights[i]);
       const trigger=field('face'+i), label=compare?'Шрифт '+(i+1):i?'Текст':'Заголовок';
+      const quick=q('[data-choose="'+i+'"]');
+      const size=compare?field('compareSize').value:fontSizes[i];
+      quick.firstElementChild.textContent=label+' · '+size+' px';
+      quick.querySelector('span').textContent=quick.value=faces[i];
+      quick.setAttribute('aria-label',label+' · '+faces[i]+'. Выбрать шрифт');
+      quick.classList.toggle('ft-locked',locks[i]);
       trigger.value=faces[i];
       trigger.firstElementChild.textContent=faces[i];
       trigger.setAttribute('aria-label',label+' · '+faces[i]+'. Выбрать шрифт Google Fonts');
@@ -244,6 +263,7 @@ export function mount(stage) {
     applyPair(pair,fixed);
     anchor=fixed;
     render();
+    q('.ft-catalog-sheet')?.dismiss();
   },()=>{anchor=null});
   function reset(){
     locks.fill(false);
@@ -317,6 +337,34 @@ export function mount(stage) {
     anchor=fixed;
     tray.reset(faces,compare,anchor,pair);
     render();
+  };
+  btn('shuffle').onclick=()=>btn('pick').click();
+
+  // Move the existing controls so that live values, locks, filters and
+  // image/font observers always belong to one specimen.
+  function openPanel(title,type,nodes){
+    const sheet=modal(title,'',true);
+    sheet.classList.add(type);
+    const inside=sheet.querySelector('.ty-inside');
+    const slots=nodes.map(node=>{
+      const slot=document.createComment('settings');
+      node.replaceWith(slot);
+      inside.append(node);
+      return slot;
+    });
+    sheet.addEventListener('st-dismiss',()=>nodes.forEach((node,i)=>slots[i].replaceWith(node)),{once:true});
+    return sheet;
+  }
+  btn('settings').onclick=()=>{
+    const ranges=compare?[...q('.ft-options').querySelectorAll('.ft-range')]:[];
+    openPanel('Настройки шрифтов','ft-settings-sheet',[...ranges,q('.ft-controls')]);
+  };
+  btn('catalog').onclick=()=>{
+    const rack=q('.ft-rack');
+    const sheet=openPanel('Каталог пар','ft-catalog-sheet',[rack]);
+    const head=rack.querySelector('.ft-rack-head');
+    compactSearch(head,head.querySelector('input'));
+    tray.openCatalog(sheet);
   };
   const closeChooser=fontChooser(root,changeFace);
   const disconnectTabs=connectCaseTabs(q('.ft-switch'),tab=>switchMode(tab.dataset.cmd==='compare'));

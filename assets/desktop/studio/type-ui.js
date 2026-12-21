@@ -1,3 +1,4 @@
+import {compactSearch} from './compact-search.js';
 import {escapeText} from './ui.js';
 import {bindTypeMenus} from './type-menus.js';
 import {studioWindow} from './studio-windows.js';
@@ -48,21 +49,25 @@ export function application(stage, kind, html) {
     clearTimeout(timer);
     notice.hidden = true;
     const origin = document.activeElement;
-    // A new tool replaces the current local panel, including its restore button.
+    // A nested sheet, e.g. manual copy in Symbols, leaves the editor intact.
     q('.st-return')?.remove();
-    q('.ty-shade')?.remove();
+    if(!q('.ty-shade .st-sheet[open]'))q('.ty-shade')?.remove();
     const shade = document.createElement('div');
     shade.className = 'st-shade ty-shade';
     root.append(shade);
     function dismiss() {
+      dialog.dispatchEvent(new Event('st-dismiss'));
+      if(dialog.open)dialog.close();
       shade.remove();
-      main.inert = false;
+      main.inert = !!q('.ty-shade .st-sheet[open]');
       origin?.focus({preventScroll:true});
     }
     const dialog = studioWindow(shade,main,title,content,wide,dismiss);
     dialog.dismiss = dismiss;
     shade.onclick = e=>{if(e.target===shade)dialog.dismiss()};
     menus.enhance(dialog);
+    const filters=dialog.querySelector('.ty-filter,.sym-tools');
+    if(filters)compactSearch(filters,filters.querySelector('input[type=search]'));
     if(!dialog.open)(dialog.querySelector('[data-start]') || dialog.querySelector('button')).focus({preventScroll:true});
     return dialog;
   }

@@ -1,3 +1,4 @@
+import {compactSearch} from './compact-search.js';
 import {connectCaseTabs} from '../liquid-flow.js';
 import {collage} from './collage.js';
 import {sets} from './collections.js';
@@ -158,10 +159,15 @@ export function mount(stage){
     }else if(focus.disabled&&root.contains(focus))panel.focus({preventScroll:true});
   }
   let disposeDialog,resumePhoto;
+  const parents=[];
+  const topSheet=()=>shade.lastElementChild?.matches('.st-sheet[open]')?shade.lastElementChild:null;
   function cleanDialog(){
     disposeDialog?.();disposeDialog=null;
   }
-  signal.addEventListener('abort',cleanDialog);
+  signal.addEventListener('abort',()=>{
+    cleanDialog();
+    for(const entry of parents)entry.dispose?.();
+  });
   // Channel controls, column indices and the photo sampler refer to the
   // palette with which the editor was opened.
   function discardFolded(){
@@ -172,6 +178,17 @@ export function mount(stage){
   function close(){
     menu.close();if(shade.hidden)return;
     cleanDialog();
+    const sheet=topSheet();
+    if(sheet){
+      sheet.close();sheet.remove();
+      if(parents.length){
+        const previous=parents.pop();
+        disposeDialog=previous.dispose;
+        const parent=topSheet();
+        (previous.focus?.isConnected && parent.contains(previous.focus)?previous.focus:parent.querySelector('.sheet-close')).focus({preventScroll:true});
+        return;
+      }
+    }
     if(resumePhoto){
       const restore=resumePhoto;resumePhoto=null;restore();return;
     }
@@ -180,12 +197,19 @@ export function mount(stage){
   }
   function dialog(title,html,wide=false){
     discardFolded();
-    resumePhoto=null;cleanDialog();menu.close();$('.st-toast').hidden=true;
+    menu.close();$('.st-toast').hidden=true;
+    if(topSheet()){
+      parents.push({dispose:disposeDialog,focus:document.activeElement});
+      disposeDialog=null;
+    }else{
+      resumePhoto=null;
+      cleanDialog();
+    }
     if(shade.hidden)returnTo=document.activeElement;
-    studioWindow(shade,body,title,html,wide,close);
-    menu.enhance(shade);
-    shade.querySelector('button').focus({preventScroll:true});
-    return $('.st-content');
+    const current=studioWindow(shade,body,title,html,wide,close);
+    menu.enhance(current);
+    current.querySelector('button').focus({preventScroll:true});
+    return current.querySelector('.st-content');
   }
   function choose(i){
     const c=items[i].c;
@@ -277,12 +301,13 @@ export function mount(stage){
   }
   function shades(i){
     const c=items[i].c,[h,s,l]=hsl(c);
-    dialog('Оттенки и сочетания',[['Светлота',Array.from({length:11},(_,k)=>fromHSL(h,s,5+k*9))],
+    const tones=dialog('Оттенки и сочетания',[['Светлота',Array.from({length:11},(_,k)=>fromHSL(h,s,5+k*9))],
       ['Насыщенность',Array.from({length:11},(_,k)=>fromHSL(h,k*10,l))],
       ['Цветовой круг',Array.from({length:12},(_,k)=>fromHSL(h+k*30,s||70,l||50))]].map(([label,a])=>
         '<p>'+label+'</p><div class="pal-tones">'+a.map(v=>'<button title="'+v+'" aria-label="'+v+'" style="background:'+v+'" data-tone="'+v+'"></button>').join('')+'</div>').join('')+
-      '<output>'+c+'</output>').onclick=e=>{if(e.target.dataset.tone){close();replace(i,e.target.dataset.tone);}};
-    $('.st-content').onpointerover=e=>{if(e.target.dataset.tone)$('.st-content output').textContent=e.target.dataset.tone;};
+      '<output>'+c+'</output>');
+    tones.onclick=e=>{if(e.target.dataset.tone){close();replace(i,e.target.dataset.tone);}};
+    tones.onpointerover=e=>{if(e.target.dataset.tone)tones.querySelector('output').textContent=e.target.dataset.tone;};
   }
   function adjust(){
     const el=dialog('Настроить палитру',strip(colors())+'<div class="pal-channels">'+['Тон','Насыщенность','Светлота','Контраст','Температура'].map((name,i)=>
@@ -374,12 +399,9 @@ export function mount(stage){
       // Keep the original DOM, including the sampled pixels, picks and selection.
       const photoModal=el.parentElement,top=el.scrollTop;
       collage(dialog,canvas,picks,colors());
+      if(photoModal.matches('.st-sheet'))return;
       resumePhoto=()=>{
         shade.replaceChildren(photoModal);
-        if(photoModal instanceof HTMLDialogElement){
-          photoModal.removeAttribute('open');
-          photoModal.showModal();
-        }
         acceptPaste();el.scrollTop=top;
         compose.focus({preventScroll:true});
       };
@@ -434,7 +456,12 @@ export function mount(stage){
       const item={name:name.value.trim(),tags:tags.value,project:project.value.trim(),collection:collection.value.trim(),colors:a};
       const next=entry?saved.map((v,k)=>k===index?item:v):[item,...saved];
       if(!write('saved',next))return toast('Не удалось сохранить в браузере');
-      saved=next;close();if(entry)library(0);toast('Сохранено в «Моих»');
+      saved=next;close();
+      if(entry){
+        const mine=topSheet()?.querySelector('#pal-tab-0');
+        if(mine)mine.click();else library(0);
+      }
+      toast('Сохранено в «Моих»');
     };
   }
   function library(initial=saved.length?0:favorites.length?3:4){
@@ -475,6 +502,7 @@ export function mount(stage){
       '<div class="pal-results"><div class="pal-library"></div><div class="pal-more"></div></div>';
     menu.enhance(el);
     const input=el.querySelector('input'),grid=$('.pal-library'),more=$('.pal-more');
+    compactSearch(el.querySelector('.pal-filter'),input);
     if(tab===3)input.placeholder='Название или HEX';
     const [color,style,sort]=el.querySelectorAll('select');
     let list=[],limit=24,rows=[],loading=false;
@@ -649,6 +677,8 @@ export function mount(stage){
   const extras=()=>workshop({items,method,dialog,change,close,copy,check,toast,replace,menu,librarySets});
   async function run(cmd,i){
     if(cmd==='close'){close();return;}
+    // The pair inspector can link back to its own matrix.
+    if(cmd==='matrix' && topSheet()?.previousElementSibling?.querySelector('.pal-matrix')){close();return;}
     if(cmd==='generate'){
       menu.close();
       if(items.every(x=>x.lock))return toast('Разблокируйте хотя бы один цвет');
@@ -669,10 +699,13 @@ export function mount(stage){
       recent:()=>library(2),zen:()=>{root.classList.add('pal-zen');panel.focus({preventScroll:true});},
       reverse:()=>change(items.slice().reverse()),sort:()=>change(items.slice().sort((a,b)=>lch(a.c)[0]-lch(b.c)[0])),
       add:()=>change([...items,...pack([generate([...items.map(v=>({...v,lock:true})),{}],method,librarySets).at(-1)])])};
-    if(Object.hasOwn(actions,cmd)){close();actions[cmd]();return;}
+    if(Object.hasOwn(actions,cmd)){
+      if(!topSheet() || ['zen','reverse','sort','add','undo','redo'].includes(cmd))close();
+      actions[cmd]();return;
+    }
     if(!items[i])return;
     const c=items[i].c;
-    close();
+    if(!topSheet() || !['edit','shades'].includes(cmd))close();
     switch(cmd){
       case 'lock':change(items.map((v,j)=>i===j?{...v,lock:!v.lock}:v));break;
       case 'remove':change(items.filter((v,j)=>i!==j));break;

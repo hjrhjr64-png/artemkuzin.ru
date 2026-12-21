@@ -59,6 +59,31 @@ const formats = {
 const lengthOf = value => Array.from(value).length.toLocaleString('ru');
 const spaces = {'\u00a0':'°','\u2009':'·','\u202f':'∘'};
 
+// Keep one set of commands and the full accessible names at every width.
+function compactTools(bar,cmd) {
+  const short={standard:'Стандарт',publishing:'Публикация',ru:'Рус',en:'Eng'};
+  function label(select) {
+    const trigger=select.nextElementSibling;
+    const text=select.selectedOptions[0].textContent;
+    trigger.dataset.short=short[select.value] || text;
+    trigger.title=select.title+' · '+text;
+  }
+  bar.querySelectorAll('select').forEach(label);
+  for(const name of ['change','input'])bar.addEventListener(name,e=>label(e.target));
+
+  const icons={clear:'broom',example:'notes',retry:'reload'};
+  for(const [name,key] of Object.entries(icons)){
+    const svg=toolbarIcon(key);
+    svg.classList.add('ty-compact');
+    cmd(name).prepend(svg);
+  }
+  const paste='M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h6';
+  const changes='m3 7 2 2 3-4m4 2h9M3 16l2 2 3-4m4 2h9';
+  for(const [name,path] of Object.entries({paste,changes})){
+    cmd(name).insertAdjacentHTML('afterbegin','<svg class="toolbar-icon ty-compact" aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>');
+  }
+}
+
 export function mount(stage) {
   const ui = application(stage,'ty-writer',
     '<div class="ty-bar ty-writer-bar">'+
@@ -81,6 +106,7 @@ export function mount(stage) {
     '</div>');
   const {q,modal,toast} = ui;
   const cmd = name => q('[data-cmd="'+name+'"]');
+  compactTools(q('.ty-writer-bar'),cmd);
   const input = q('#ty-original'), output = q('.ty-output'), total = q('.ty-total');
   const profile = q('[name=profile]'), language = q('[name=language]');
   let revision=0, catalog, worker, delay, busy=false, pending=false, previous=null, result=null, visible=false;
@@ -176,7 +202,11 @@ export function mount(stage) {
             result=data;
             paint();
             status(data.text===input.value?'Без изменений':'Знаков · '+lengthOf(data.text));
-            cmd('changes').textContent='Правила · '+data.changes.length;
+            const log=cmd('changes'),count=data.changes.length;
+            log.querySelector('span').textContent='Правила · '+count;
+            log.dataset.count=count;
+            log.title='Применённые правила · '+count;
+            log.setAttribute('aria-label',log.title);
           }else if(!pending && data.error)status(data.error,true);
         }
         processNext();

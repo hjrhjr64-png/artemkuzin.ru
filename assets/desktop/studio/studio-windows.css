@@ -56,7 +56,6 @@
 
 /* Application dialogs and select menus share the mobile shell's sheet. */
 .st-app .st-shade:has(> .st-sheet) { background:none; padding:0; }
-.st-app:has(> .st-sheet[open]) .st-shade > .st-sheet { visibility:hidden; }
 .st-app .st-sheet {
   width:min(100%,560px); max-height:min(86dvh,calc(var(--sheet-height,100dvh) - 12px));
   padding-bottom:env(safe-area-inset-bottom); overscroll-behavior:contain;
@@ -104,5 +103,9 @@
 .st-sheet[data-low] .ft-face-tools { display:none; }
 .st-sheet[data-low] .ft-face-empty img { display:none; }
 .st-sheet[data-low] .ft-face-empty { height:auto; padding:8px; }
+.st-app .st-sheet.sheet-child[open] {
+  max-height:min(var(--stack-limit,82dvh),calc(var(--sheet-height,100dvh) - 6px));
+  background:var(--dashboard-wash),var(--desk-surface);
+}
 .st-app .st-sheet[data-low] { overflow:auto; }
 .st-app .st-sheet[data-low] .ty-inside { flex:none; overflow:visible; }

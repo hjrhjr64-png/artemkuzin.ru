@@ -1,4 +1,5 @@
 import {button,escapeText} from './ui.js';
+import {select} from './type-ui.js';
 import {toolbarIcon} from '../toolbar-icons.js';
 import {family,loadFamily} from './font-library.js';
 import {library,forFace} from './font-pairs.js';
@@ -24,6 +25,7 @@ const origin=pair=>pair.url?'Из подборки':pair.local?'Стартова
 export function pairRack(){
   return '<section class="ft-rack" aria-label="Готовые шрифтовые пары">'+
     '<div class="ty-row ft-rack-head"><strong>Готовые пары</strong><span class="ft-count"></span>'+
+    select('collection','Отбор пар',[['all','Все пары'],['ru','С кириллицей'],['published','Из подборок'],['offline','Доступны офлайн']],'all')+
     button('allPairs','Показать все пары',null,'Все пары')+'<span class="st-gap"></span>'+
     '<div class="search-field">'+toolbarIcon('search').outerHTML+
     '<input type="search" aria-label="Поиск по шрифтам и назначению" placeholder="Шрифт или задача" autocomplete="off">'+
@@ -36,6 +38,8 @@ export function pairTray(ui,choose,showAll){
   const {q}=ui, tray=q('.ft-tray'), rack=q('.ft-rack');
   const field=rack.querySelector('input'), clear=rack.querySelector('.clear-search');
   const btn=id=>rack.querySelector('[data-cmd="'+id+'"]');
+  const collection=rack.querySelector('[name=collection]');
+  let sheet=null,scrollTop=0;
   let all=[],results=[],faces=[],compare=false,slot=null;
   let delay,active=0;
   const waiting=new Map();
@@ -96,15 +100,27 @@ export function pairTray(ui,choose,showAll){
   function filter(){
     const term=searchKey(field.value);
     results=term?all.filter(p=>searchKey([...p.faces,p.use,origin(p)].join(' ')).includes(term)):all;
+    if(sheet){
+      const mode=collection.value;
+      if(mode!=='all')results=results.filter(p=>mode==='ru'?p.cyrillic:mode==='published'?p.url:p.local);
+      sheet.querySelector('h3').textContent=(slot===null?'Каталог пар':'Пары с '+faces[slot])+' · '+results.length.toLocaleString('ru');
+    }
     clear.hidden=!field.value;
     q('.ft-count').textContent=results.length.toLocaleString('ru');
     observer.disconnect();waiting.clear();tray.replaceChildren();
-    tray.scrollLeft=0;
+    tray.scrollLeft=tray.scrollTop=0;
     append(12);
     if(!results.length){
       tray.innerHTML='<div class="ft-no-pairs" role="status"><img alt="" src="/assets/desktop/icons/glass-search.svg">'+
         '<span>Таких пар нет</span><button type="button">Сбросить поиск</button></div>';
-      tray.querySelector('button').onclick=()=>clear.click();
+      tray.querySelector('button').onclick=()=>{
+        if(sheet){
+          field.value='';
+          collection.value='all';
+          collection.dispatchEvent(new Event('change',{bubbles:true}));
+          rack.querySelector('.st-search-open .st-search-dismiss')?.click();
+        }else clear.click();
+      };
     }
     updateArrows();
   }
@@ -116,7 +132,11 @@ export function pairTray(ui,choose,showAll){
     q('.ft-rack-head strong').title=slot===null?'Готовые пары':faces[slot];
     btn('allPairs').hidden=slot===null;
     field.value='';
-    filter();
+    scrollTop=0;
+    rack.querySelector('.st-search-open .st-search-dismiss')?.click();
+    collection.options[0].textContent=slot===null?'Все пары':'С этим шрифтом';
+    collection.value='all';
+    collection.dispatchEvent(new Event('change',{bubbles:true}));
   }
   function sync(nextFaces){
     if(faces.every((name,i)=>name===nextFaces[i]))return;
@@ -128,24 +148,26 @@ export function pairTray(ui,choose,showAll){
   function reveal(i){
     const node=tray.children[i];
     if(!node)return;
+    if(sheet){node.scrollIntoView({block:'nearest'});return}
     if(node.offsetLeft<tray.scrollLeft || node.offsetLeft+node.offsetWidth>tray.scrollLeft+tray.clientWidth){
       tray.scrollLeft=node.offsetLeft-(tray.clientWidth-node.offsetWidth)/2;
     }
   }
   function activate(i){
     const pair=results[i];
-    if(pair){choose(pair,slot);reveal(i)}
+    if(pair){reveal(i);choose(pair,slot)}
   }
   function scroll(direction){
     const step=tray.firstElementChild?.offsetWidth+10;
     tray.scrollBy({left:direction*step*Math.max(1,Math.floor(tray.clientWidth/step)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
   tray.onscroll=()=>{
-    if(tray.scrollWidth-tray.scrollLeft-tray.clientWidth<420 && tray.children.length<results.length)append(tray.children.length+12);
+    const remaining=sheet?tray.scrollHeight-tray.scrollTop-tray.clientHeight:tray.scrollWidth-tray.scrollLeft-tray.clientWidth;
+    if(remaining<420 && tray.children.length<results.length)append(tray.children.length+12);
     updateArrows();
   };
   tray.addEventListener('wheel',e=>{
-    if(e.ctrlKey||e.shiftKey||e.deltaX || !e.deltaY || (e.deltaY<0?btn('back'):btn('next')).disabled)return;
+    if(sheet||e.ctrlKey||e.shiftKey||e.deltaX || !e.deltaY || (e.deltaY<0?btn('back'):btn('next')).disabled)return;
     e.preventDefault();
     tray.scrollLeft+=e.deltaY*(e.deltaMode===1?20:1);
   },{passive:false});
@@ -162,21 +184,37 @@ export function pairTray(ui,choose,showAll){
   tray.onkeydown=e=>{
     if(!e.target.matches('[data-pair]'))return;
     const index=+e.target.dataset.pair;
-    const next={ArrowLeft:index-1,ArrowRight:index+1,Home:0}[e.key];
+    const keys={ArrowLeft:index-1,ArrowRight:index+1,Home:0};
+    if(sheet){
+      const columns=tray.children[1]?.offsetTop===tray.children[0]?.offsetTop?2:1;
+      keys.ArrowUp=index-columns;
+      keys.ArrowDown=index+columns;
+    }
+    const next=keys[e.key];
     if(next===undefined || next<0 || next>=results.length)return;
     e.preventDefault();
     if(next>=tray.children.length)append(next+12);
     tray.children[next].focus({preventScroll:true});
     reveal(next);
   };
-  field.oninput=filter;
+  function openCatalog(panel){
+    sheet=panel;
+    sheet.querySelector('h3').textContent=(slot===null?'Каталог пар':'Пары с '+faces[slot])+' · '+q('.ft-count').textContent;
+    tray.scrollTop=scrollTop;
+    // Read the scroll position before openPanel returns the rack to its hidden slot.
+    sheet.addEventListener('st-dismiss',()=>{
+      scrollTop=tray.scrollTop;
+      sheet=null;
+    },{once:true,capture:true});
+  }
+  collection.onchange=field.oninput=filter;
   field.onkeydown=e=>{
     if(e.key==='Escape' && field.value){e.preventDefault();e.stopPropagation();clear.click()}
     if(e.key==='Enter' && results.length){e.preventDefault();activate(0)}
     if(e.key==='ArrowDown' && results.length){e.preventDefault();tray.children[0].focus()}
   };
   clear.onclick=()=>{field.value='';filter();field.focus()};
-  btn('allPairs').onclick=()=>{showAll();reset(faces,compare);field.focus({preventScroll:true})};
+  btn('allPairs').onclick=()=>{showAll();reset(faces,compare);(sheet?collection.nextElementSibling:field).focus({preventScroll:true})};
   btn('back').onclick=()=>scroll(-1);
   btn('next').onclick=()=>scroll(1);
   const sizes=new ResizeObserver(updateArrows);
@@ -189,5 +227,5 @@ export function pairTray(ui,choose,showAll){
       observer.observe(node);
     }
   }
-  return {reset,sync,retry,destroy(){sizes.disconnect();observer.disconnect();waiting.clear();clearTimeout(delay)}};
+  return {reset,sync,retry,openCatalog,destroy(){sizes.disconnect();observer.disconnect();waiting.clear();clearTimeout(delay)}};
 }

@@ -1,3 +1,4 @@
+import {compactSearch} from './compact-search.js';
 import {studioSheet} from './studio-windows.js';
 import {toolbarIcon} from '../toolbar-icons.js';
 import {catalog,family,loadFamily,weightFor} from './font-library.js';
@@ -84,7 +85,11 @@ export function fontChooser(root,choose) {
     trigger.setAttribute('aria-expanded','true');
     const sheet=studioSheet(root,'Выбор шрифта',menu,()=>close(true));
     active.sheet=sheet;
-    if(!sheet)root.append(menu);
+    if(sheet){
+      const tools=menu.querySelector('.ft-face-tools');
+      tools.append(menu.querySelector('.ft-face-find'));
+      compactSearch(tools,input);
+    }else root.append(menu);
     function position(){
       const box=root.getBoundingClientRect(),anchor=trigger.getBoundingClientRect();
       const offset=window.visualViewport?.offsetTop||0;
@@ -138,7 +143,7 @@ export function fontChooser(root,choose) {
           sample.textContent=extra;
           label.append(sample);
         }else label.dataset.specimen='';
-        note.textContent=disabled?'Нет кириллицы':font.cyrillic&&!locked?'Кириллица':font.category;
+        note.textContent=font.cyrillic?'Кириллица':'Без кириллицы';
         row.append(label,note);
         if(font.name===selected)row.append(toolbarIcon('check'));
         fragment.append(row);
@@ -232,7 +237,8 @@ export function fontChooser(root,choose) {
     position();
     input.focus({preventScroll:true});
   }
-  root.querySelectorAll('.ft-face-picker').forEach((trigger,i)=>{
+  root.querySelectorAll('.ft-face-picker,.ft-quick').forEach(trigger=>{
+    const i=Number(trigger.dataset.choose ?? trigger.closest('[data-slot]').dataset.slot);
     trigger.append(toolbarIcon('down'));
     trigger.onclick=()=>open(trigger,i);
     trigger.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();open(trigger,i)}};

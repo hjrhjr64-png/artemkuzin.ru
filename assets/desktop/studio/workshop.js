@@ -1,3 +1,4 @@
+import {compactSearch} from './compact-search.js';
 import {contrast,generate,ink,methods,simulate} from './color.js';
 import {lab,lch,blend,dist} from './spaces.js';
 import {swatches} from './names.js';
@@ -62,6 +63,7 @@ export function workshop({items,method,dialog,change,close,copy,check,toast,repl
     const el=dialog('Словарь цветов','<div class="pal-filter"><input type="search" aria-label="Поиск цвета" placeholder="Название или HEX"><label>Заменить '+select('Заменить цвет',colors)+'</label></div>'+
       '<p>Ближайшие к выбранному цвету показаны первыми. Нажмите на образец для замены.</p><div class="pal-words"></div>',true);
     const search=el.querySelector('input'),dest=el.querySelector('select'),list=el.lastElementChild;
+    compactSearch(el.querySelector('.pal-filter'),search);
     function paint(){
       const point=lab(colors[dest.value]),q=search.value.toLowerCase().trim();
       list.innerHTML=swatches.filter(s=>(s.c+' '+s.name).toLowerCase().includes(q))

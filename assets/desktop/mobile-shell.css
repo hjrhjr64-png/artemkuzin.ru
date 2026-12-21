@@ -299,8 +299,10 @@
     .mobile-sheet { background:color-mix(in srgb,var(--desk-surface) 95%,transparent); }
   }
   .mobile-sheet.sheet-child::backdrop { background:rgb(25 20 35 / 15%); }
-  /* Nested sheets share one glass surface, including in WebKit. */
-  .mobile-sheet[open]:has(~ .sheet-child[open]:not([data-leaving])) { visibility:hidden; }
+  .mobile-sheet.sheet-child {
+    max-height:min(82dvh,var(--stack-limit,100dvh),calc(var(--sheet-height,100dvh) - 12px));
+    background:var(--dashboard-wash),var(--desk-surface);
+  }
 }
 @media screen and (max-width:680px), screen and (pointer:coarse) and (max-height:540px) and (max-width:1024px) {
   .mobile-sheet .sheet-body:has(.works-footer) { display:flex; flex-direction:column; overflow:hidden; }
