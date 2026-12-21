@@ -122,6 +122,7 @@
   @media (orientation:landscape) and (min-width:620px) {
     .desktop .objects[data-layout=grouped] { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:6px; }
     .desktop .objects[data-layout=grouped] > .object { padding-block:1px; }
+    .desktop .objects[data-layout=grouped] > :is([data-file=lab],[data-file=palette]) { order:1; }
     .desktop .objects[data-layout=grouped] > [data-folder=goodies] { order:1; grid-column:4; }
   }
   .desktop .desk-footer {

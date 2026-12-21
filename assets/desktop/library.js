@@ -152,6 +152,9 @@ export async function loadLibrary() {
     description:'Бас — единственный из всей троицы, кого мы завели специально. Ездили за ним очень далеко. Привезли домой, а он оказался тот ещё дурачина) Добрейший, очень душевный пёс. Котов обожает. Мы-то думали, что заводим собаку себе, а получилось, что Эйве и Жоре. Вот так и живут втроём.',
     image:basPhotos[0].src,gallery:basPhotos});
   const icons='/assets/desktop/icons/';
+  // The catalog controls visibility on the desktop, in Finder and in search.
+  add({id:'palette',title:'Палитра',description:'Подбор цветов, контраст, палитры из фотографий и экспорт',
+    group:'goodies',kind:'tool',href:'/cases-desktop#file=palette',icon:icons+'glass-palette.webp'});
   add({id:'pet-game',title:'Лови мяч!',group:'apps',kind:'game',href:'/cases-desktop#file=pet-game',
     icon:icons+'glass-game.svg',description:'Игра с Эйвой, Жорой и Басом. Сколько точных передач получится за 45 секунд?'});
   add({id:'paper-toss',title:'В корзину!',group:'apps',kind:'game',href:'/cases-desktop#file=paper-toss',

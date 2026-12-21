@@ -7,7 +7,7 @@ export function publicationPlatform(item) {
 export function fileType(item) {
   return publicationPlatform(item) || ({
     image:'Изображение', video:'Видео', browser:'Сайт', link:'Ссылка', pdf:'PDF',
-    album:'Фотоальбом', profile:'Профиль', article:'Кейс', publication:'Кейс', game:'Игра'
+    album:'Фотоальбом', profile:'Профиль', article:'Кейс', publication:'Кейс', game:'Игра', tool:'Приложение'
   })[item.kind];
 }
 

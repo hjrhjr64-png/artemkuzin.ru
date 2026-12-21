@@ -206,19 +206,20 @@ const desktopItems = [
   ['showreel-2025',2,'bottom'], ['showreel-2023',3,'bottom'],
   ['dribbble',2,0], ['behance',3,0], ['music',3,2], ['channel',0,4],
   ['hh',3,1], ['linkedin',2,1], ['goodies',3,'middle'],
-  ['pet-game',4,'bottom'], ['design-games',0,'bottom'], ['paper-toss',1,'bottom']
+  ['pet-game',4,'bottom'], ['design-games',0,'bottom'], ['paper-toss',1,'bottom'],
+  ['palette',2,'middle'], ['lab',5,'middle']
 ];
 const mobileGroups = [
   ['cases','profile','archive-browser'],
   ['cv','channel','music'],
   ['dribbble','behance','linkedin'],
   ['hh','showreel-2025','showreel-2023'],
-  ['goodies'],
+  ['goodies','palette','lab'],
   ['design-games','paper-toss','pet-game']
 ].flat();
 const mobileOrder = new Map(mobileGroups.map((key,index) => [key,index]));
 const freePositions=[[12,12],[12,30],[12,48],[12,66],[28,47],[37,20],
-  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84]];
+  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84],[58,18],[64,72]];
 const defaultShortcuts = new Set(desktopItems.map(([key])=>key));
 const shortcutKey = node => node.dataset.file || node.dataset.folder;
 const shortcutStorage = 'desktop-shortcuts';
@@ -410,7 +411,7 @@ function arrangeDesktop() {
   const rowsPerSide = Math.ceil(entries.length/4);
   stage.dataset.layout=deskView;
   stage.classList.toggle('many-shortcuts',byName && rowsPerSide>5);
-  const columns = ['var(--edge)','calc(var(--edge) + var(--step))','calc(100% - var(--edge) - var(--step))','calc(100% - var(--edge))','calc(var(--edge) + 2 * var(--step))'];
+  const columns = ['var(--edge)','calc(var(--edge) + var(--step))','calc(100% - var(--edge) - var(--step))','calc(100% - var(--edge))','calc(var(--edge) + 2 * var(--step))','calc(100% - var(--edge) - 2 * var(--step))'];
   for (const [index,{node,column,row,key}] of entries.entries()) {
     if(row!==undefined && deskView==='grouped')node.style.setProperty('--short-slot',key);
     const point = positions.get(key);
@@ -991,12 +992,18 @@ function setNext(){
 const gameWindow=document.querySelector('#game-window');
 let destroyArcade;
 const exercises=new Map();
-function openGameWindow(item,origin){
+function openAppWindow(item,origin){
   const id=item.id+'-window';
   const existing=document.getElementById(id);
-  if(existing)return present(existing,origin);
+  if(existing){
+    present(existing,origin);
+    exercises.get(existing)?.readAddress?.(origin);
+    return;
+  }
   const panel=document.querySelector('#practice-template').content.firstElementChild.cloneNode(true);
   panel.id=id;
+  const tool=item.kind==='tool';
+  if(tool)panel.classList.add('studio-window');
   panel.dataset.fileId=item.id;
   panel.setAttribute('aria-label',item.title);
   panel.querySelector('h2').append(item.title);
@@ -1014,13 +1021,15 @@ function openGameWindow(item,origin){
   exercises.set(panel,{destroy(){}});
   stage.setAttribute('aria-busy','true');
   const paper=item.id==='paper-toss';
-  const game=paper ? import('./paper-toss.js') : import('./design-practice.js');
-  Promise.all([game,gameStyles(paper ? 'paper' : 'practice')]).then(([module])=>{
+  const app=tool ? import('./studio/palette.js')
+    : paper ? import('./paper-toss.js') : import('./design-practice.js');
+  Promise.all([app,gameStyles(tool ? 'studio' : paper ? 'paper' : 'practice')]).then(([module])=>{
     if(!exercises.has(panel))return;
-    exercises.set(panel,paper ? module.mountPaper(stage) : module.mountPractice(stage,item.id));
+    exercises.set(panel,tool ? module.mount(stage) : paper ? module.mountPaper(stage) : module.mountPractice(stage,item.id));
     if(paper && panel===document.activeElement)stage.querySelector('.pt-field')?.focus({preventScroll:true});
-  }).catch(()=>{
-    if(exercises.has(panel))stage.textContent='Не удалось открыть игру. Закройте окно и попробуйте ещё раз.';
+  }).catch(error=>{
+    console.error(error);
+    if(exercises.has(panel))stage.textContent='Не удалось открыть окно. Закройте его и попробуйте ещё раз.';
   }).finally(()=>stage.removeAttribute('aria-busy'));
 }
 const parkedDocuments = new Map();
@@ -1038,9 +1047,9 @@ async function openFile(id, series, push=true,origin,preview=false){
     origin = document.querySelector('.finder.front .files [data-file="' + CSS.escape(id) + '"]') ||
       [...stage.children].find(node => node.dataset.file === id);
   }
-  if(item.kind==='game'){
+  if(item.kind==='game' || item.kind==='tool'){
     if(push && location.hash!==uri(id))history.pushState(null,'',uri(id));
-    if(item.id!=='pet-game')return openGameWindow(item,origin);
+    if(item.id!=='pet-game')return openAppWindow(item,origin);
     present(gameWindow,origin);
     destroyArcade ??= mountPetGame(gameWindow.querySelector('.pet-arcade'),{arcade:true});
     return;
@@ -1206,7 +1215,7 @@ function closeWindow(panel,{restoreArchiveAddress=true}={}){
       paper.replaceWith(element('article','paper'));
     }
   });
-  if(panel.matches('.game-window') && location.hash===uri(panel.dataset.fileId)){
+  if(panel.matches('.game-window') && new URLSearchParams(location.hash.slice(1)).get('file')===panel.dataset.fileId){
     const next=foremost();
     const id=next===reader?current?.id:next?.dataset.fileId;
     history.replaceState(null,'',next?.dataset.previewUrl || location.pathname+location.search+(id?uri(id):''));
