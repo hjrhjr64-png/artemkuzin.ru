@@ -23,13 +23,21 @@ export function projectSection(item) {
   return publicationPlatform(item) || 'article';
 }
 
-export function orderedProjects(items) {
-  return projectSections.flatMap(([section]) => items.filter(item => projectSection(item) === section));
+function featuredFirst(items, getId) {
+  const index = items.findIndex(item => getId(item) === 'gpb');
+  if (index > 0) items.unshift(...items.splice(index, 1));
+  return items;
 }
 
-export function sorted(entries, mode) {
+export function orderedProjects(items) {
+  const projects = projectSections.flatMap(([section]) => items.filter(item => projectSection(item) === section));
+  return featuredFirst(projects, item => item.id);
+}
+
+export function sorted(entries, mode, projects = false) {
   if (mode === 'original') return entries;
-  return entries.sort((a,b) => (mode === 'type' && compareNames(a.type,b.type)) || compareNames(a.name,b.name));
+  entries.sort((a,b) => (mode === 'type' && compareNames(a.type,b.type)) || compareNames(a.name,b.name));
+  return projects ? featuredFirst(entries, entry => entry.node.dataset.file) : entries;
 }
 
 export function folderTable(entries) {

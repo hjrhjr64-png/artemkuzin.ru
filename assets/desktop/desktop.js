@@ -546,6 +546,13 @@ function connectSearch(input,render,scope,results,afterClear) {
     }else if(options.includes(event.target))moveOption(event,options);
   });
 }
+function emptyState(title = 'Ничего не найдено', icon = 'glass-search.svg') {
+  const state = element('div','folder-empty');
+  const heading = element('strong','',title);
+  heading.setAttribute('role','status');
+  state.append(art(icon),heading);
+  return state;
+}
 function createFinder(){
   let dialog=mainFinder;
   if(finders.has(mainFinder)){
@@ -651,12 +658,11 @@ function createFinder(){
     return true;
   }
   function emptyFolder(message) {
-    if (!search.value) return element('p','empty',message);
-    const state = element('div','folder-empty');
+    if (!search.value) return emptyState(message,'glass-resources.webp');
+    const state = emptyState();
     const reset = element('button','','Сбросить поиск');
     reset.onclick = () => searchClear(search).click();
-    state.append(toolbarIcon('search'),element('strong','','Ничего не найдено'),
-      element('p','','По запросу «' + search.value + '» в этой папке нет совпадений.'),reset);
+    state.append(element('p','','По запросу «' + search.value + '» в этой папке нет совпадений.'),reset);
     return state;
   }
   function binEntry(key){
@@ -775,7 +781,7 @@ function createFinder(){
         }
         return {node,name:catalogTitle(item),type:fileType(item),group:groups.get(item.group) || 'Видео'};
       })
-    ],preferences.sort);
+    ],preferences.sort,caseCategories.includes(folder));
     for(const {node} of entries)node.draggable=true;
     if(albumView() && entries.length){
       const summary=(items.length===1?'1 альбом':items.length+' альбома')+' · '+items.reduce((sum,item)=>sum+item.gallery.length,0)+' фото';
@@ -1069,7 +1075,7 @@ async function openFile(id, series, push=true,origin,preview=false){
   }
   if(item.kind==='browser'){
     if(push && location.hash!==uri(id))history.pushState(null,'',uri(id));
-    openArchive(origin,item.tabs?'tilda':item.id);return;
+    openArchive(origin,item.tabs ? undefined : item.id);return;
   }
   const parked = parkedDocuments.get(id);
   parkedDocuments.delete(id);
@@ -1290,7 +1296,7 @@ function renderCaseOptions(){
     }
     caseOptions.append(heading,list);
   }
-  if(!matches.length)caseOptions.append(element('p','empty','Ничего не найдено'));
+  if(!matches.length)caseOptions.append(emptyState());
   caseOptions.scrollTop=0;
   searchClear(caseQuery).hidden=!caseQuery.value;
   caseSwitcher.querySelector('[role=status]').textContent='Найдено: '+matches.length;
@@ -1588,13 +1594,11 @@ function showHits(){
     if(isProjectListed(item.id) && matchesSearch(item,q))hits.append(fileLink(item));
   }
   if(!hits.childElementCount){
-    const empty=element('div','folder-empty');
+    const empty=emptyState();
     const action=element('button','','Все работы');
     action.dataset.folder='cases';
     action.prepend(toolbarIcon('grid'));
-    const title=element('strong','','Ничего не найдено');
-    title.setAttribute('role','status');
-    empty.append(toolbarIcon('search'),title,element('p','','Попробуйте другое название или откройте все работы.'),action);
+    empty.append(element('p','','Попробуйте другое название или откройте все работы.'),action);
     hits.append(empty);
   }
 }
@@ -1796,7 +1800,7 @@ function openWorksSheet(origin) {
         link.append(element('small','work-type',fileType(item)));
         results.append(link);
       }
-      if (!results.childElementCount) results.append(element('p','empty','Ничего не найдено'));
+      if (!results.childElementCount) results.append(emptyState());
       results.scrollTop = 0;
     }
     body.append(field,results,footer);

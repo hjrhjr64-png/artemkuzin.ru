@@ -24,7 +24,6 @@ export function inGroup(item, key) {
   if (!isProjectListed(item.id)) return false;
   if (key==='all') return item.project && item.group!=='goodies';
   if (key==='goodies' && (item.id==='svyaz-call' || item.id==='tekstom')) return true;
-  if (key==='resources' && item.id==='tekstom') return true;
   if (key==='web') return item.group==='web' || item.group==='interface';
   if (key==='dribbble-folder' || key==='behance-folder') {
     const service=key.split('-')[0];

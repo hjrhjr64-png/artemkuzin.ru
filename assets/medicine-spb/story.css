@@ -12,7 +12,7 @@
   isolation: isolate;
   overflow: hidden;
   container-type: inline-size;
-  margin-top: var(--case-media-gap);
+  margin-top: clamp(32px, 6.25cqw, 40px);
   border-radius: 16px;
   color: #142e52;
   text-decoration: none;

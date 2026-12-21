@@ -323,10 +323,9 @@ function initBrowser(panel){
   const browser={
     createTab,
     browse(pages,origin,selected){
-      const previous=active;
       present(panel,origin);fitPage();
       // Refill closed archive tabs on launch without discarding history or user-created tabs.
-      const roots=(compact.matches?[...pages].reverse():pages).map(entry=>{
+      const roots=pages.map(entry=>{
         const url=new URL(entry.href,location.href).href;
         return tabs.find(tab=>tab.item.id===entry.id && tab.history[tab.index]===url)
           || tabs.find(tab=>tab.item.id===entry.id && tab.history[0]===url)
@@ -337,7 +336,7 @@ function initBrowser(panel){
         tabs.splice(0,tabs.length,...ordered);
         strip.append(...tabs.map(tab=>tab.node));
       }
-      select(roots.find(tab=>tab.item.id===selected) || previous || roots[0]);
+      select(roots.find(tab=>tab.item.id===selected) || roots[0]);
     },
     close(){
       dismiss(panel,false,()=>{
