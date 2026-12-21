@@ -23,7 +23,8 @@ export function isProjectListed(id) {
 export function inGroup(item, key) {
   if (!isProjectListed(item.id)) return false;
   if (key==='all') return item.project && item.group!=='goodies';
-  if (key==='goodies' && (item.id==='tekstom' || item.id==='svyaz-call')) return true;
+  if (key==='goodies' && (item.id==='svyaz-call' || item.id==='tekstom')) return true;
+  if (key==='resources' && item.id==='tekstom') return true;
   if (key==='web') return item.group==='web' || item.group==='interface';
   if (key==='dribbble-folder' || key==='behance-folder') {
     const service=key.split('-')[0];
@@ -90,7 +91,7 @@ export async function loadProjects() {
     const id = card.dataset.fileId || (external ? new URL(href).pathname.split('/').filter(Boolean).pop() + '-' + title : pathId);
     if (items.has(id)) continue;
     const cover=['smm','defender','ds','house'].includes(id) ? '/assets/desktop/media/case-figma/'+id+'.png' : null;
-    items.set(id, {id, title, catalogTitle:catalogTitles.get(id), href, project:true, group:category(textOf(card.querySelector('.card__tag-left-wrapper')),id),
+    items.set(id, {id, title, shortcutIcon:card.dataset.shortcutIcon, catalogTitle:catalogTitles.get(id), href, project:true, group:category(textOf(card.querySelector('.card__tag-left-wrapper')),id),
       kind:external ? 'publication' : href.startsWith('/d/') ? 'image' : 'article',
       description:textOf(card.querySelector('.case__card-description')), image:cover || photo.getAttribute('srcset')?.split(' ')[0] || photo.getAttribute('src'),
       previewSources:cover || photo.getAttribute('srcset'), original:cover || photo.getAttribute('data-origin-src') || photo.getAttribute('src')});
@@ -156,8 +157,6 @@ export async function loadLibrary() {
     icon:icons+'glass-game.svg',description:'Игра с Эйвой, Жорой и Басом. Сколько точных передач получится за 45 секунд?'});
   add({id:'paper-toss',title:'В корзину!',group:'apps',kind:'game',href:'/cases-desktop#file=paper-toss',
     icon:icons+'paper-toss.svg',description:'Рогатка из карандашей, башни из линеек и 18 уровней. Сбей все стикеры бумажным шариком.'});
-  add({id:'tekstom',title:'Текстом',group:'resources',kind:'link',href:'https://t.me/habar_designer/474',
-    icon:icons+'glass-tekstom.svg',description:'Голосовой ввод для Mac. Скачать приложение в комментариях к посту в Telegram'});
   // The desktop shortcut opens the service. The article remains in «Работы».
   add({id:'svyaz-call',title:'Связь',group:'apps',kind:'link',href:'https://svyaz-call.vercel.app/',
     icon:icons+'cases/svyaz.png',description:'Открыть сервис видеозвонков'});

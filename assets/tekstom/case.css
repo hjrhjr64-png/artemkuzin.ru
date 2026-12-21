@@ -1,0 +1,137 @@
+/* The standalone document and the desktop reader share the same examples. */
+.tk-demo {
+  --tk-blue: #005bbd;
+  --tk-panel: #fff;
+  padding: clamp(12px, 3cqw, 22px);
+  margin-block: var(--case-media-gap);
+  border: 1px solid var(--case-line);
+  border-radius: 12px;
+  color: var(--case-ink);
+  background: var(--case-surface);
+}
+html[data-theme=dark] .tk-demo {
+  --tk-blue: #83c4ff;
+  --tk-panel: #363942;
+}
+.case-document .tk-demo .case-tabs { margin: 0 0 20px; }
+.case-document .tk-demo .case-tabs [role=tab]:focus-visible { outline-offset: -2px; }
+.tk-examples p {
+  padding: 10px 4px;
+  font-size: clamp(1.05rem, 3.65cqw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.tk-examples p + p { border-top: 1px solid var(--case-line); }
+.tk-examples .tk-size { display: inline-block; }
+.tk-examples mark { color: var(--tk-blue); background: transparent; font-weight: 550; }
+.tk-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.tk-keys > div {
+  padding: 8px 0 12px;
+  background: var(--tk-panel);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 var(--case-line);
+  text-align: center;
+}
+.tk-keys dt { font: 500 .875rem/1.5 var(--ui-font); color: var(--case-copy); }
+.tk-keys dd { font: 500 2rem/1.2 var(--ui-font); color: var(--tk-blue); }
+.tk-layers figure {
+  margin-top: 20px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 8px;
+}
+.case-document .tk-layers figure > a { border-radius: 3px; }
+.tk-meeting [role=tabpanel] {
+  padding: 0 4px;
+  color: var(--case-copy);
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+.tk-meeting :is(strong, dt) { color: var(--tk-blue); font-weight: 600; }
+.tk-meeting p + p, .tk-meeting dd + dt { margin-top: 12px; }
+.tk-meeting small { display: block; margin-top: 16px; }
+.tk-meeting #tk-tasks p { font-size: 1.125rem; color: var(--case-ink); }
+@container (max-width: 500px) {
+  .case-document .tk-demo .case-tabs [role=tab] {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding-inline: 3px;
+    font-size: clamp(.6875rem, 3.2cqw, .875rem);
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+}
+.case-standalone > .tk-footer { margin-top: 56px; }
+
+.tk-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  margin-top: 32px;
+  border-radius: 20px;
+  color: #fff;
+  background: radial-gradient(ellipse at 98% 90%, #6addff 0, transparent 53%),
+    linear-gradient(115deg, #003a9d, #005bd6 54%, #299dff);
+}
+.tk-offer { position: relative; z-index: 1; padding: 5.25cqw; width: 61%; }
+.case-document .tk-offer h3 {
+  color: inherit;
+  font-size: clamp(1.375rem, 5.1cqw, 2.125rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.tk-offer p { margin: 14px 0 24px; font-size: .9375rem; line-height: 1.48; }
+.tk-banner .snapa-site-link {
+  background: #fff;
+  color: #072663;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.tk-banner .snapa-site-link:hover { background: #def1ff; }
+html .case-document .tk-banner .snapa-site-link:focus-visible { outline-color: #fff; }
+.tk-board {
+  position: absolute;
+  top: 50%;
+  left: 61%;
+  display: grid;
+  grid-template-columns: repeat(3, 14cqw);
+  gap: 1.25cqw;
+  padding: 2.4cqw;
+  border-radius: 5.25cqw;
+  background: linear-gradient(128deg, #eff4fc, #919caa 42%, #cbd2df);
+  box-shadow: inset 0 0 0 .22cqw #fff9, -.22cqw .38cqw .04cqw #8792a4,
+    -.6cqw .8cqw #677389, -1cqw 1.3cqw #394567, -2.2cqw 3cqw 4cqw #00275a78;
+  transform: translateY(-50%) perspective(100cqw) rotateZ(-16deg) rotateX(21deg) rotateY(-12deg);
+  pointer-events: none;
+  user-select: none;
+}
+.tk-board span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 2.1cqw;
+  font: 400 6.7cqw/1 var(--ui-font);
+  color: #fafbff;
+  background: linear-gradient(145deg, #393d47, #181a21 76%);
+  box-shadow: inset .14cqw .21cqw .15cqw #ffffff4d, 0 0 0 .21cqw #0d111c,
+    0 .48cqw .1cqw .18cqw #0f1219, 0 .55cqw .35cqw .3cqw #1d273990;
+}
+.tk-board .tk-app-key {
+  background: #057af8 url('/assets/desktop/icons/glass-tekstom.svg') center / 108% no-repeat;
+  border-radius: 3cqw;
+}
+@container (max-width: 500px) {
+  .tk-offer { width: 100%; padding: 24px 20px; }
+  .tk-offer p { max-width: 61%; font-size: .875rem; margin-block: 12px 20px; }
+  .tk-board { left: 65%; top: 47%; }
+}
+@container (max-width: 355px) {
+  .tk-board { top: 46%; left: 66%; }
+  .tk-banner .snapa-site-link { padding-inline: 12px; font-size: .8125rem; }
+}
+@media (forced-colors: active) {
+  .tk-board { display: none; }
+  .tk-banner, .tk-banner .snapa-site-link { border: 1px solid currentColor; }
+}

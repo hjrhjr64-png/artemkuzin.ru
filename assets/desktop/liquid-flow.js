@@ -55,5 +55,21 @@ export function connectTabs(host, target='[role=tab][aria-selected=true]') {
     reduced.removeEventListener('change',refresh); solid.removeEventListener('change',refresh);
   };
 }
-const tabList=document.querySelector('.case-tabs');
-if(tabList)connectTabs(tabList);
+
+// Shared by the Works folder and tabbed examples in the case reader.
+export function connectCaseTabs(tabs, select) {
+  const events=new AbortController();
+  const disconnect=connectTabs(tabs);
+  tabs.addEventListener('click',event=>{
+    const tab=event.target.closest('[role=tab]');
+    if (!tab) return;
+    select(tab);
+    tab.focus({preventScroll:true});
+  },{signal:events.signal});
+  tabs.addEventListener('keydown',event=>{
+    const buttons=[...tabs.querySelectorAll('[role=tab]')],i=buttons.indexOf(event.target);
+    const at={ArrowLeft:(i+buttons.length-1)%buttons.length,ArrowRight:(i+1)%buttons.length,Home:0,End:buttons.length-1}[event.key];
+    if(at!==undefined){event.preventDefault();buttons[at].click();}
+  },{signal:events.signal});
+  return ()=>{ events.abort(); disconnect(); };
+}

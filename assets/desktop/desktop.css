@@ -975,8 +975,8 @@ html[data-theme=dark] .desktop .objects .object .filename {
     grid-template-columns:repeat(3,98px) 1fr repeat(3,98px); column-gap:0; padding-bottom:76px;
     grid-template-areas:
       "cases           channel     .        . dribbble behance       goodies"
-      "profile         cv          .        . linkedin hh            tekstom"
-      "archive-browser .           .        . .        music         svyaz-call"
+      "profile         cv          .        . linkedin hh            ."
+      "archive-browser .           .        . .        music         ."
       "design-games    paper-toss  pet-game . .        showreel-2025 showreel-2023";
   }
   .objects[data-layout=grouped] > .object { grid-area:var(--short-slot,auto); padding-block:2px; gap:4px; }
@@ -987,7 +987,7 @@ html[data-theme=dark] .desktop .objects .object .filename {
     grid-template-columns:repeat(9,minmax(0,1fr));
     grid-template-areas:
       "cases         profile    archive-browser cv    channel dribbble behance    linkedin      hh"
-      "design-games  paper-toss pet-game        music goodies tekstom  svyaz-call showreel-2025 showreel-2023";
+      "design-games  paper-toss pet-game        music goodies .        .          showreel-2025 showreel-2023";
   }
 }
 @media (min-width:681px) and (max-width:825px) and (max-height:520px) and (pointer:fine) {

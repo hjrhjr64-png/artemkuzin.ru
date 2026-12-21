@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="Как дизайнер интерфейсов Артём Кузин сделал для себя «Текстом» — приложение для Mac с диктовкой, словарём, типографом и типографской раскладкой.">
+    <title>Текстом — голосовой ввод и типограф для Mac · Артём Кузин</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/_remote/fonts.googleapis.com/343401950dbe46d6fc.css">
+    <link rel="stylesheet" href="/assets/desktop/case-document.css">
+    <script type="module" src="/assets/desktop/case-entry.js"></script>
+  </head>
+  <body class="case-standalone">
+    <header class="case-page-header">
+      <a class="case-page-brand" href="/"><img src="/favicon.svg" alt="">Артём Кузин</a>
+      <nav aria-label="Портфолио"><a href="/cases-desktop">Рабочий стол</a><a href="/about">Обо мне</a></nav>
+    </header>
+    <main class="case-document" data-discipline="Продуктовый дизайн">
+      <section class="work-cover work-overview" data-chapter="Обзор">
+        <link rel="stylesheet" href="/assets/tekstom/case.css">
+        <a class="case-page-back" rel="up" href="/cases-desktop">← На рабочий стол</a>
+        <div class="case-byline">
+          <span class="case-mark" aria-hidden="true"><img src="/assets/desktop/icons/glass-tekstom.svg" alt="" width="28" height="28" data-preview-ignore></span>
+          <strong>Текстом</strong>
+        </div>
+        <h1 class="paper-title">Я устал печатать промпты и сделал «Текстом»</h1>
+        <p class="case-intro">Я дизайнер интерфейсов, а в этом проекте ещё и заказчик. Сначала мне нужна была «всего одна кнопочка». Нажал, наговорил, получил текст. В итоге я сам навайбкодил для Mac приложение с диктовкой, типографом и своей раскладкой.</p>
+        <dl class="case-facts">
+          <div><dt>Роль</dt><dd>Дизайнер и разработчик</dd></div>
+          <div><dt>Фокус</dt><dd>Диктовка и типографика</dd></div>
+          <div><dt>Платформа</dt><dd>macOS · Apple Silicon</dd></div>
+        </dl>
+        <figure class="case-hero">
+          <a class="work-cover-image case-cover-screenshot" href="/assets/tekstom/cover.webp">
+            <img class="case-cover" src="/assets/tekstom/cover.webp" width="1920" height="1080" alt="Текстом. Под логотипом — капсула с записью и тремя способами скопировать текст" decoding="async">
+          </a>
+        </figure>
+      </section>
+      <section class="work-row" data-chapter="Вкратце">
+        <h2 class="work-label">Вкратце</h2>
+        <div class="work-body">
+          <dl class="case-rows case-summary">
+            <div><dt>Задача</dt><dd>Надиктовывать длинные запросы к ИИ и готовить текст для макетов прямо там, где я работаю.</dd></div>
+            <div><dt>Что я сделал</dt><dd>Спроектировал интерфейс, описал для ИИ-моделей сценарии и вместе с ними написал код. Сборки проверял на своих текстах и диктовках.</dd></div>
+            <div><dt>Решение</dt><dd>Длинные фразы можно наговорить прямо в поле. Готовый абзац оформляет типограф. Один нужный знак я набираю с клавиатуры.</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Диктовка">
+        <h2 class="work-label">Куда попадёт то, что я скажу?</h2>
+        <div class="work-body">
+          <p>«На мобильном оставь кнопку внизу. Когда откроется клавиатура, подними кнопку над ней. А если места совсем мало…» Пока объясняю модели поведение одного экрана, набегает целый абзац. Вслух я успеваю ещё и передумать на полпути.</p>
+          <p>Поэтому сделал два режима. Если знаю, что сказать, ставлю курсор в поле и диктую. Могу выделить неудачную фразу и наговорить новую поверх неё. Если мысль ещё складывается, записываю её в капсулу — маленькую плавающую панель поверх окон.</p>
+          <figure>
+            <a href="/assets/tekstom/speech.webp"><img src="/assets/tekstom/speech.webp" width="2304" height="1190" loading="lazy" decoding="async" alt="Голосовой ввод в демоверсии «Текстом». Слева выбор между полем и капсулой, справа текст, который можно отредактировать"></a>
+          </figure>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Словарь">
+        <h2 class="work-label">Как научить диктовку языку дизайнера</h2>
+        <div class="work-body">
+          <p>Я говорю «проверь авто лэйаут в компоненте боттом шит». В комментарии к макету хочу увидеть «Проверь Auto Layout в компоненте Bottom Sheet». Переключать язык посреди такой фразы было бы странно.</p>
+          <p>Я добавил словарь, который подсказывает термины модели и заменяет их после распознавания. Например, «фиг ма» и «фигма» дают Figma, «ю икс» — UX. Можно добавить название своего продукта или целую фразу.</p>
+          <figure>
+            <a href="/assets/tekstom/terms.webp"><img src="/assets/tekstom/terms.webp" width="2304" height="1724" loading="lazy" decoding="async" alt="Личный словарь с двумя вариантами произношения Bottom Sheet и примерами замен для Figma, TypeScript, API и UX"></a>
+          </figure>
+          <p>В наборе «Дизайн» 400 терминов. Всего я собрал восемь тематических словарей на 2 500 терминов. Их можно подключать по отдельности.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Типограф">
+        <h2 class="work-label">Один дефис, три разных знака</h2>
+        <div class="work-body">
+          <p>В подписи к обложке мне нужно длинное тире, в часах работы — короткое, а перед температурой — минус. Все три случая можно описать правилами. Поэтому типограф в «Текстом» работает прямо на Mac без обращения к нейросети.</p>
+          <p>Переключите профиль и посмотрите, как меняются одни и те же строки.</p>
+          <div class="tk-demo" data-no-typography>
+            <div class="case-tabs" data-case-tabs role="tablist" aria-label="Сравнить оформление текста">
+              <button type="button" role="tab" value="source" id="tk-tab-source" aria-controls="tk-source" aria-selected="false" tabindex="-1">Исходник</button>
+              <button type="button" role="tab" value="basic" id="tk-tab-basic" aria-controls="tk-basic" aria-selected="false" tabindex="-1">Базовый</button>
+              <button type="button" role="tab" value="publishing" id="tk-tab-publishing" aria-controls="tk-publishing" aria-selected="true">Для публикации</button>
+            </div>
+            <div class="tk-examples" aria-live="polite" aria-atomic="true">
+              <div data-tk="source" id="tk-source" role="tabpanel" aria-labelledby="tk-tab-source" hidden>
+                <p>Обложка "Лето" - <span class="tk-size">1920x1080px</span></p>
+                <p>Цена - 1500руб.</p>
+                <p>09:00-18:00</p>
+                <p>-5°C</p>
+                <p>"Он сказал "привет""</p>
+              </div>
+              <div data-tk="basic" id="tk-basic" role="tabpanel" aria-labelledby="tk-tab-basic" hidden>
+                <p>Обложка <mark>«</mark>Лето<mark>» —</mark> <span class="tk-size">1920x1080px</span></p>
+                <p>Цена <mark>—</mark> 1500руб.</p>
+                <p>09:00-18:00</p>
+                <p>-5°C</p>
+                <p><mark>«</mark>Он сказал <mark>„</mark>привет<mark>“»</mark></p>
+              </div>
+              <div data-tk="publishing" id="tk-publishing" role="tabpanel" aria-labelledby="tk-tab-publishing">
+                <p>Обложка <mark>«</mark>Лето<mark>»&nbsp;—</mark> <span class="tk-size">1920 <mark>×</mark> 1080&nbsp;px</span></p>
+                <p>Цена&nbsp;<mark>—</mark> <mark>1&nbsp;500&nbsp;руб.</mark></p>
+                <p>09:00<mark>–</mark>18:00</p>
+                <p><mark>−</mark>5&nbsp;°C</p>
+                <p><mark>«</mark>Он сказал <mark>„</mark>привет<mark>“»</mark></p>
+              </div>
+            </div>
+          </div>
+          <p>Одна из самых полезных правок почти невидима. Когда сужаю карточку товара, «руб.» может съехать на следующую строку. Неразрывные пробелы удерживают всю цену вместе. Они сохраняются и при копировании.</p>
+          <p>При этом в <code>Retina@2x</code> буква x должна остаться буквой. В <code>calc(100% - 16px)</code> замена дефиса на красивое тире сломает CSS. Такие примеры я использовал для проверки типографа.</p>
+          <figure>
+            <a href="/assets/tekstom/typograph.webp"><img src="/assets/tekstom/typograph.webp" width="2304" height="1724" loading="lazy" decoding="async" alt="Типограф применил восемь правил к тексту макета «Каталог». Размеры, цена и время изменились, Retina@2x и выражение CSS остались как в исходнике"></a>
+          </figure>
+          <p>В редакторе исходник и результат стоят рядом. Под ними можно раскрыть список сработавших правил. Если текст уже набран в другом приложении, в совместимом поле достаточно выделить фрагмент и нажать <kbd>⌘&nbsp;⇧&nbsp;T</kbd>.</p>
+          <p>В каталоге 108 правил для русского и 116 для английского. Я разделил их на профили «Базовый», «Стандартный» и «Для публикации». Для английского можно выбрать американское или британское оформление. В профиле «Свой» я могу отключить отдельные правила, добавить исключения и сохранить настройки в файл.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Раскладка">
+        <h2 class="work-label">Типографская раскладка</h2>
+        <div class="work-body">
+          <p>Иногда весь текст в макете — это «−5 °C». Запускать типограф ради одного минуса мне лень. Я отвёл под такие знаки правый Option. Левый по-прежнему работает как обычно.</p>
+          <p>Удерживаю правый Option и нажимаю клавишу с запятой — получаю открывающую «ёлочку». Соседняя клавиша с точкой её закрывает. Добавляю Shift, и та же пара клавиш печатает внутренние кавычки. Попробуйте переключить слой на схеме.</p>
+          <div class="tk-demo" data-no-typography>
+            <div class="case-tabs" data-case-tabs role="tablist" aria-label="Слой типографской раскладки">
+              <button type="button" role="tab" value="low" id="tk-tab-low" aria-controls="tk-low" aria-selected="true">Правый ⌥ Option</button>
+              <button type="button" role="tab" value="high" id="tk-tab-high" aria-controls="tk-high" aria-selected="false" tabindex="-1">⌥ Option + ⇧ Shift</button>
+            </div>
+            <div class="tk-layers">
+              <div data-tk="low" id="tk-low" role="tabpanel" aria-labelledby="tk-tab-low">
+                <dl class="tk-keys">
+                  <div><dt>,</dt><dd>«</dd></div><div><dt>.</dt><dd>»</dd></div><div><dt>-</dt><dd>—</dd></div><div><dt>M</dt><dd>−</dd></div><div><dt>X</dt><dd>×</dd></div>
+                </dl>
+                <figure>
+                  <a href="/assets/tekstom/board.webp"><img src="/assets/tekstom/board.webp" width="1648" height="550" loading="lazy" decoding="async" alt="Нижний слой раскладки в «Текстом». Правый Option с запятой и точкой даёт «ёлочки», с X — знак умножения"></a>
+                </figure>
+              </div>
+              <div data-tk="high" id="tk-high" role="tabpanel" aria-labelledby="tk-tab-high" hidden>
+                <dl class="tk-keys">
+                  <div><dt>,</dt><dd>„</dd></div><div><dt>.</dt><dd>“</dd></div><div><dt>-</dt><dd>–</dd></div><div><dt>M</dt><dd>•</dd></div><div><dt>X</dt><dd>·</dd></div>
+                </dl>
+                <figure>
+                  <a href="/assets/tekstom/board-shift.webp"><img src="/assets/tekstom/board-shift.webp" width="1648" height="550" loading="lazy" decoding="async" alt="Верхний слой раскладки. Правый Option и Shift меняют кавычки на „лапки“, а длинное тире на короткое"></a>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <p>Раскладку можно включить в настройках и сразу проверить в пробном поле. Она действует, пока запущен «Текстом». Правый Option с M даёт минус, с H&nbsp;—&nbsp;₽, с пробелом — неразрывный пробел.</p>
+          <p>Для редких знаков есть палитра из 173 символов с поиском по названию и коду Unicode. А когда готовлю названия для разработки, переключаю регистр. Из <code>primary button</code> можно получить <code>primaryButton</code>, <code>primary_button</code> или <code>primary-button</code>. Всего вариантов десять.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Работа с моделями">
+        <h2 class="work-label">Как модель переписала мои цифры</h2>
+        <div class="work-body">
+          <p>После диктовки я сам решаю, сколько правок разрешить. В капсуле для этого три кнопки. Первая копирует текст как есть, вторая пропускает его через типограф, третья сначала отдаёт на вычитку ИИ.</p>
+          <figure>
+            <a href="/assets/tekstom/capsule.webp"><img src="/assets/tekstom/capsule.webp" width="1760" height="600" loading="lazy" decoding="async" alt="Кнопки капсулы слева направо — скопировать как есть, применить типограф, вычитать с ИИ и применить типограф"></a>
+          </figure>
+          <p>Однажды третья кнопка отправила меня проверять настройки модели. С подключением всё было в порядке. Оказалось, при вычитке модель записала цифры словами, и «Текстом» отклонил ответ. Представьте комментарий к макету, где вместо «16 px» написано «шестнадцать пикселей».</p>
+          <p>Вот так у меня и шёл вайбкодинг. Я брал конкретный сбой, разбирал его вместе с моделью и проверял правку на том же примере. В этот раз уточнил в инструкции, что все цифры должны сохраниться. Повторный ответ прошёл проверку чисел, ссылок и объёма текста.</p>
+          <p>Заодно переделал сообщения об ошибках. Теперь, если модель меняет число или ссылку, я вижу причину отказа. Моя диктовка остаётся на месте, содержимое буфера обмена тоже.</p>
+          <p>Речь можно распознавать локально с помощью Whisper, GigaAM v3 для русского языка или Parakeet v3. Для вычитки и конспектов я подключил локальные модели Qwen3.5. Если выбрать Codex, OpenAI API или Claude API, текст отправится выбранному сервису.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Встречи и заметки">
+        <h2 class="work-label">Что остаётся после дизайн-ревью</h2>
+        <div class="work-body">
+          <p>На созвоне я обычно показываю макет. Пока двигаю кнопку и примеряю к ней разные подписи, мне ещё нужно запомнить, на какой из них мы остановились. Так в «Текстом» появился диктофон с режимом «Встреча».</p>
+          <p>Он пишет мой микрофон в один канал, звук компьютера — в другой. По двум индикаторам я вижу, слышно ли обе стороны. Для записи системного звука нужна macOS 14.2 или новее. Если включить «Расшифровать после завершения», приложение само переведёт разговор в текст, как только я остановлю запись.</p>
+          <figure>
+            <a href="/assets/tekstom/recorder.webp"><img src="/assets/tekstom/recorder.webp" width="2304" height="1724" loading="lazy" decoding="async" alt="Диктофон с режимом встречи, выбором микрофона и настройкой «Расшифровать после завершения». Ниже примеры записей"></a>
+          </figure>
+          <p>Когда я выбираю «Итоги встречи», модель получает расшифровку вместе с моей инструкцией. Ей нужно отделить решения от предложений, выписать задачи и отметить, о чём так и не договорились. Исполнителя и срок можно указать, только если они прозвучали в разговоре.</p>
+          <p>Для примера я придумал созвон про запись к врачу и дал расшифровку локальной модели Qwen3.5 4B. Сравните два варианта саммари с исходным разговором.</p>
+          <div class="tk-demo tk-meeting" data-no-typography>
+            <div class="case-tabs" data-case-tabs role="tablist" aria-label="Пример обработки встречи">
+              <button type="button" role="tab" value="transcript" id="tk-tab-transcript" aria-controls="tk-transcript" aria-selected="true">Расшифровка</button>
+              <button type="button" role="tab" value="meeting" id="tk-tab-meeting" aria-controls="tk-meeting" aria-selected="false" tabindex="-1">Итоги встречи</button>
+              <button type="button" role="tab" value="tasks" id="tk-tab-tasks" aria-controls="tk-tasks" aria-selected="false" tabindex="-1">Задачи</button>
+            </div>
+            <div id="tk-transcript" role="tabpanel" aria-labelledby="tk-tab-transcript" tabindex="0">
+              <p>Алло, меня слышно? У меня тут кот на клавиатуре. Так, я шарю экран… Ой, это вчерашний макет. Секунду.</p>
+              <p>Вот, смотрите, тут у нас запись к врачу. Давайте на кнопке напишем «Готово». Хотя стоп, после неё же ещё выбор времени. Тогда «Выбрать время». Да, договорились, на кнопке оставляем <strong>«Выбрать время»</strong>.</p>
+              <p><strong>Лена, поменяешь текст в макете до пятницы?</strong> Да, поменяю до пятницы.</p>
+              <p>А если свободных мест нет, мы что показываем? Лист ожидания? Не знаю, давайте пока не решать. Ой, а я всё ещё экран показываю?</p>
+            </div>
+            <div id="tk-meeting" role="tabpanel" aria-labelledby="tk-tab-meeting" tabindex="0" hidden>
+              <dl>
+                <dt>Что решили</dt>
+                <dd>На кнопке оставляем «Выбрать время».</dd>
+                <dt>Задачи</dt>
+                <dd>Лена поменяет подпись на кнопке в макете до пятницы.</dd>
+                <dt>Открытые вопросы</dt>
+                <dd>Что показать, если свободных мест нет? Один из вариантов — лист ожидания.</dd>
+              </dl>
+              <small>Формулировки модели я немного сократил.</small>
+            </div>
+            <div id="tk-tasks" role="tabpanel" aria-labelledby="tk-tab-tasks" tabindex="0" hidden>
+              <p>Лена изменит текст в макете на «Выбрать время» до пятницы.</p>
+            </div>
+          </div>
+          <p>Если через неделю меня спросят, договорились ли мы добавить лист ожидания, я открою «Итоги встречи». Мы только обсудили эту идею, поэтому она осталась в открытых вопросах. А в «Задачах» ровно один пункт — до пятницы Лена изменит подпись на кнопке в макете.</p>
+          <p>Помимо итогов и задач, можно получить короткое резюме, конспект или список решений и вопросов. Для готовой записи достаточно перетащить в приложение аудио или видео до двух часов и 2 ГБ, а для ролика с YouTube — вставить ссылку.</p>
+          <p>Результат сохраняется в «Заметках» в папке «Саммари». Там я могу найти нужную фразу, собрать чек-лист и выгрузить его в Markdown.</p>
+        </div>
+      </section>
+      <section class="work-row" data-chapter="Результат">
+        <h2 class="work-label">Теперь я могу и помолчать</h2>
+        <div class="work-body">
+          <p>Я пользуюсь «Текстом» каждый день, даже когда микрофон выключен. Для короткой подписи беру знаки с клавиатуры. Готовый абзац выделяю и оформляю одним сочетанием клавиш. А длинный промпт для следующей доработки приложения теперь могу надиктовать в нём же.</p>
+          <div class="tk-banner">
+            <div class="tk-offer">
+              <h3>«Текстом» для Mac</h3>
+              <p>Бесплатная сборка для Apple&nbsp;Silicon&nbsp;— в комментариях к посту в моём канале «Хабар дизайнера».</p>
+              <a class="snapa-site-link" href="https://t.me/habar_designer/474" target="_blank" rel="noopener">Открыть в Telegram</a>
+            </div>
+            <div class="tk-board" aria-hidden="true" data-no-typography>
+              <span>«</span><span>»</span><span>—</span>
+              <span>⌥</span><span class="tk-app-key"></span><span>×</span>
+              <span>⇧</span><span>₽</span><span>…</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="tk-footer"><a href="/cases-desktop/hartens-tv">Ещё из «Ништяков» · Новый экран ТВ →</a></footer>
+  </body>
+</html>

@@ -1,3 +1,4 @@
+import {connectCaseTabs} from './liquid-flow.js';
 import {connectPrototype} from './prototype-preview.js';
 import {connectImagePreviews} from './image-preview.js';
 import {connectCaseLoop,connectCaseMotion} from './case-motion.js';
@@ -339,6 +340,18 @@ export function connectCaseDocument(root, signal, currentId) {
     if (!isProjectListed(id)) link.hidden = true;
   }
   connectCover(root,reduced,signal);
+  for (const list of root.querySelectorAll('[data-case-tabs]')) {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const panels = list.parentElement.querySelectorAll('[role=tabpanel]');
+    const disconnect = connectCaseTabs(list, active => {
+      for (const tab of tabs) {
+        tab.setAttribute('aria-selected', String(tab === active));
+        tab.tabIndex = tab === active ? 0 : -1;
+      }
+      for (const panel of panels) panel.hidden = panel.id !== active.getAttribute('aria-controls');
+    });
+    signal?.addEventListener('abort', disconnect, {once:true});
+  }
   root.querySelectorAll('[data-copy-prompt]').forEach(button => connectPrompt(button, signal));
   root.querySelectorAll('[data-prototype-launch]').forEach(launch => connectPrototype(launch, signal));
   root.querySelectorAll('.snapa-choose').forEach(figure => connectChoose(figure, signal));

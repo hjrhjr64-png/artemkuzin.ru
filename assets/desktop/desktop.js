@@ -2,7 +2,7 @@ import {compact, openSheet, actionSheet, closeSheet} from './mobile-shell.js';
 import {openChannel} from './channel-widget.js';
 import {showSurface} from './panel-motion.js';
 import './optics.js?v=2';
-import {connectTabs} from './liquid-flow.js';
+import {connectCaseTabs} from './liquid-flow.js';
 import {publicationPlatform,fileType,compareNames,orderedProjects,projectSections,projectSection,sorted,folderTable} from './finder.js';
 import {enableDesktopSelection} from './desktop-selection.js';
 import {iconPositions,revealIcons} from './shell-motion.js';
@@ -132,7 +132,8 @@ function fileLink(item, desktop=false, huge=false, shelf=false){
   }
   const icon=element('span','file-icon');
   icon.setAttribute('aria-hidden','true');
-  const src=(huge && item.preview) || item.icon || item.thumbnail || item.image;
+  const iconSrc=item.icon || ((desktop || shelf) && item.shortcutIcon);
+  const src=(huge && item.preview) || iconSrc || item.thumbnail || item.image;
   const illustrated=item.kind==='pdf' && !huge
     ? placeShortcutArt(icon,'cv')
     : (desktop || shelf || item.kind==='link') && placeShortcutArt(icon,item.id,desktop);
@@ -140,13 +141,13 @@ function fileLink(item, desktop=false, huge=false, shelf=false){
     const photo=shortcutImage(desktop);
     if(huge && item.previewSources){photo.sizes='(max-width:560px) 85vw, 360px';photo.srcset=item.previewSources;}
     photo.src=huge && !item.previewSources && item.kind==='image'?item.href:src;photo.alt='';photo.draggable=false;photo.loading=desktop?'eager':'lazy';
-    if(item.icon){
+    if(iconSrc){
       const tile=element('span','brand-tile');tile.append(photo);icon.append(tile);
     }else if(item.thumbnail){
       const frame=element('span','archive-cover');frame.append(photo);icon.append(frame);
     }else icon.append(photo);
   }else if(!illustrated)icon.append(element('span','resource-icon',item.mark || '•'));
-  if (!desktop && ((item.project && !item.icon) || (item.kind==='image' && item.id!=='desktop-sketch') || item.thumbnail)) {
+  if (!desktop && ((item.project && !iconSrc) || (item.kind==='image' && item.id!=='desktop-sketch') || item.thumbnail)) {
     const type=fileType(item);
     const badge=element('span','type-badge');
     badge.dataset.type=platform || item.kind;
@@ -204,20 +205,20 @@ const desktopItems = [
   ['cases',0,0], ['profile',0,1], ['archive-browser',0,2], ['cv',0,3],
   ['showreel-2025',2,'bottom'], ['showreel-2023',3,'bottom'],
   ['dribbble',2,0], ['behance',3,0], ['music',3,2], ['channel',0,4],
-  ['hh',3,1], ['linkedin',2,1], ['goodies',3,'upper'], ['svyaz-call',3,'lower'],
-  ['tekstom',3,'middle'], ['pet-game',4,'bottom'], ['design-games',0,'bottom'], ['paper-toss',1,'bottom']
+  ['hh',3,1], ['linkedin',2,1], ['goodies',3,'middle'],
+  ['pet-game',4,'bottom'], ['design-games',0,'bottom'], ['paper-toss',1,'bottom']
 ];
 const mobileGroups = [
   ['cases','profile','archive-browser'],
   ['cv','channel','music'],
   ['dribbble','behance','linkedin'],
   ['hh','showreel-2025','showreel-2023'],
-  ['goodies','tekstom','svyaz-call'],
+  ['goodies'],
   ['design-games','paper-toss','pet-game']
 ].flat();
 const mobileOrder = new Map(mobileGroups.map((key,index) => [key,index]));
 const freePositions=[[12,12],[12,30],[12,48],[12,66],[28,47],[37,20],
-  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[30,79],[54,18],[73,49],[12,84],[46,84]];
+  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84]];
 const defaultShortcuts = new Set(desktopItems.map(([key])=>key));
 const shortcutKey = node => node.dataset.file || node.dataset.folder;
 const shortcutStorage = 'desktop-shortcuts';
@@ -425,9 +426,7 @@ function arrangeDesktop() {
     } else {
       node.style.setProperty('--x',columns[column] || '50%');
       const top = row==='bottom' ? 'calc(100% - 44px)'
-        : row==='upper' ? 'calc(var(--utility-center) - var(--row-step))'
         : row==='middle' ? 'var(--utility-center)'
-        : row==='lower' ? 'calc(var(--utility-center) + var(--row-step))'
         : 'calc(var(--first-row) + '+(row ?? 3)+' * var(--row-step))';
       node.style.setProperty('--y',top);
     }
@@ -559,7 +558,6 @@ function createFinder(){
     document.querySelector('[data-restore="finder"]').after(restore);
     mainFinder.after(dialog);registerWindow(dialog);
   }
-  const disconnectTabs=dialog===mainFinder?null:connectTabs(dialog.querySelector('.case-tabs'));
   const search=dialog.querySelector('input');
   const files=dialog.querySelector('.files');
   const title=dialog.querySelector('.folder-title');
@@ -606,7 +604,10 @@ function createFinder(){
   }
   function itemsInFolder(){
     const query=searchText(search.value);
-    return [...library.values()].filter(item=>inGroup(item,folder) && matchesSearch(item,query));
+    const items=[...library.values()].filter(item=>inGroup(item,folder) && matchesSearch(item,query));
+    // Keep the folder's own articles ahead of cross-listed shortcuts.
+    if(folder==='goodies')items.sort((a,b)=>Number(b.group===folder)-Number(a.group===folder));
+    return items;
   }
   function optionMenu(option){
     if(albumView() && option==='view')return [];
@@ -766,7 +767,7 @@ function createFinder(){
       ...items.map(item=>{
         const file=useShowcase && item.id==='about'
           ? {...item,image:'/assets/desktop/media/avatars/first-frame.webp'} : item;
-        const useIcon=folder==='resources' || (item.id==='about' && !useShowcase);
+        const useIcon=folder==='resources' || folder==='goodies' || (item.id==='about' && !useShowcase);
         const node=fileLink(file,false,preferences.view==='huge',useIcon);
         if(folder==='design-games'){
           node.title=item.title;
@@ -860,14 +861,9 @@ function createFinder(){
     const tab=element('button','',groups.get(key));
     tab.type='button';tab.dataset.category=key;tab.id=dialog.id+'-tab-'+key;
     tab.setAttribute('role','tab');tab.setAttribute('aria-controls',files.id);
-    tab.onclick=()=>{open(key,tab);tab.focus({preventScroll:true});};
     tabs.append(tab);
   }
-  tabs.addEventListener('keydown',event=>{
-    const buttons=[...tabs.querySelectorAll('[role=tab]')],i=buttons.indexOf(event.target);
-    const at={ArrowLeft:(i+buttons.length-1)%buttons.length,ArrowRight:(i+1)%buttons.length,Home:0,End:buttons.length-1}[event.key];
-    if(at!==undefined){event.preventDefault();buttons[at].click();}
-  });
+  const disconnectTabs=connectCaseTabs(tabs,tab=>open(tab.dataset.category,tab));
   const sidebar=dialog.querySelector('.sidebar');
   for(const key of ['cases','profile','goodies','design-games','resources'])sidebar.append(folderButton(key));
   const bin=folderButton('trash');
@@ -921,7 +917,7 @@ function createFinder(){
     if (compact.matches && dialog.hasAttribute('data-searching')) finishSearch();
   });
   return {dialog,open,renderFiles,optionMenu,get backToAlbums(){return backToAlbums;},
-    dispose(){stopGame?.();stopGame=null;backToAlbums=null;disconnectTabs?.();}};
+    dispose(){stopGame?.();stopGame=null;backToAlbums=null;if(dialog!==mainFinder)disconnectTabs();}};
 }
 
 function openFolder(key,origin){
