@@ -207,19 +207,19 @@ const desktopItems = [
   ['dribbble',2,0], ['behance',3,0], ['music',3,2], ['channel',0,4],
   ['hh',3,1], ['linkedin',2,1], ['goodies',3,'middle'],
   ['pet-game',4,'bottom'], ['design-games',0,'bottom'], ['paper-toss',1,'bottom'],
-  ['palette',2,'middle'], ['lab',5,'middle']
+  ['palette',2,'middle'], ['lab',5,'middle'], ['typograph',2,'tools'], ['fonts',3,'tools']
 ];
 const mobileGroups = [
   ['cases','profile','archive-browser'],
   ['cv','channel','music'],
   ['dribbble','behance','linkedin'],
   ['hh','showreel-2025','showreel-2023'],
-  ['goodies','palette','lab'],
+  ['goodies','palette','typograph','fonts','lab'],
   ['design-games','paper-toss','pet-game']
 ].flat();
 const mobileOrder = new Map(mobileGroups.map((key,index) => [key,index]));
 const freePositions=[[12,12],[12,30],[12,48],[12,66],[28,47],[37,20],
-  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84],[58,18],[64,72]];
+  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84],[58,18],[64,72],[46,27],[63,88]];
 const defaultShortcuts = new Set(desktopItems.map(([key])=>key));
 const shortcutKey = node => node.dataset.file || node.dataset.folder;
 const shortcutStorage = 'desktop-shortcuts';
@@ -428,6 +428,7 @@ function arrangeDesktop() {
       node.style.setProperty('--x',columns[column] || '50%');
       const top = row==='bottom' ? 'calc(100% - 44px)'
         : row==='middle' ? 'var(--utility-center)'
+        : row==='tools' ? 'calc(var(--utility-center) + var(--row-step))'
         : 'calc(var(--first-row) + '+(row ?? 3)+' * var(--row-step))';
       node.style.setProperty('--y',top);
     }
@@ -997,8 +998,9 @@ function openAppWindow(item,origin){
   const existing=document.getElementById(id);
   if(existing){
     present(existing,origin);
-    exercises.get(existing)?.readAddress?.(origin);
-    return;
+    const instance=exercises.get(existing);
+    instance?.readAddress?.(origin);
+    return instance?.ready || instance;
   }
   const panel=document.querySelector('#practice-template').content.firstElementChild.cloneNode(true);
   panel.id=id;
@@ -1021,16 +1023,23 @@ function openAppWindow(item,origin){
   exercises.set(panel,{destroy(){}});
   stage.setAttribute('aria-busy','true');
   const paper=item.id==='paper-toss';
-  const app=tool ? import('./studio/palette.js')
+  const typeTool=item.id==='typograph' || item.id==='fonts';
+  const app=item.id==='typograph' ? import('./studio/typograph.js')
+    : item.id==='fonts' ? import('./studio/fonts.js')
+    : tool ? import('./studio/palette.js')
     : paper ? import('./paper-toss.js') : import('./design-practice.js');
-  Promise.all([app,gameStyles(tool ? 'studio' : paper ? 'paper' : 'practice')]).then(([module])=>{
+  const ready=Promise.all([app,gameStyles(typeTool ? 'type' : tool ? 'studio' : paper ? 'paper' : 'practice')]).then(([module])=>{
     if(!exercises.has(panel))return;
-    exercises.set(panel,tool ? module.mount(stage) : paper ? module.mountPaper(stage) : module.mountPractice(stage,item.id));
+    const instance=tool ? module.mount(stage) : paper ? module.mountPaper(stage) : module.mountPractice(stage,item.id);
+    exercises.set(panel,instance);
     if(paper && panel===document.activeElement)stage.querySelector('.pt-field')?.focus({preventScroll:true});
+    return instance;
   }).catch(error=>{
     console.error(error);
     if(exercises.has(panel))stage.textContent='Не удалось открыть окно. Закройте его и попробуйте ещё раз.';
   }).finally(()=>stage.removeAttribute('aria-busy'));
+  exercises.get(panel).ready=ready;
+  return ready;
 }
 const parkedDocuments = new Map();
 function parkDocument() {

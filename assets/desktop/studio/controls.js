@@ -1,3 +1,4 @@
+import {studioSheet} from './studio-windows.js';
 import {toolbarIcon} from '../toolbar-icons.js';
 import {families} from './harmony.js';
 import {escapeText,strip} from './ui.js';
@@ -17,11 +18,12 @@ const previews=[
 ].map(s=>s.split(' ').map(c=>'#'+c));
 
 export function pickers(root,signal){
-  let active,list,trigger,anchorY,buffer='',timer;
+  let active,list,trigger,sheet,anchorY,buffer='',timer;
   const panel=root.closest('.os-window');
   function close(focus=false){
     if(!list)return;
     const target=trigger;
+    if(sheet){sheet.close();sheet.remove();sheet=null}
     list.remove();list=null;
     target.setAttribute('aria-expanded','false');
     active=trigger=null;buffer='';clearTimeout(timer);
@@ -33,7 +35,7 @@ export function pickers(root,signal){
     const text=select.selectedOptions[0]?.textContent||'';
     const name=select.getAttribute('aria-label')||select.closest('label')?.firstChild?.textContent?.trim()||'Выбор';
     button.setAttribute('aria-label',name+' · '+text);
-    button.title=name+' · '+text;
+    if(!select.closest('.ty-select'))button.title=name+' · '+text;
     button.disabled=select.disabled;
     button.innerHTML=(/^#[\dA-F]{6}$/i.test(text)?'<i style="background:'+text+'"></i>':'')+'<span>'+escapeText(text)+'</span>'+svg('down');
   }
@@ -44,23 +46,30 @@ export function pickers(root,signal){
     list=document.createElement('div');list.className='pal-dropdown';
     list.setAttribute('role','listbox');list.setAttribute('aria-label',select.getAttribute('aria-label')||'Выбор');
     const scheme=select.hasAttribute('data-method');
+    list.classList.toggle('has-descriptions',!!select.querySelector('[data-description]'));
     const row=i=>{
       const option=select.options[i],name=option.textContent;
+      const help=option.dataset.description;
+      const description=help?'<small>'+escapeText(help)+'</small>':'';
       const swatch=/^#[\dA-F]{6}$/i.test(name)?'<i style="background:'+name+'"></i>':'';
       return '<button type="button" role="option" aria-selected="'+option.selected+'" tabindex="-1" data-index="'+i+'">'+
-        swatch+'<span>'+escapeText(name)+'</span>'+(scheme?strip(previews[i]):'')+svg('check')+'</button>';
+        swatch+'<span>'+escapeText(name)+description+'</span>'+(scheme?strip(previews[i]):'')+svg('check')+'</button>';
     };
     list.innerHTML=scheme?families.map(([label,...ids])=>'<p>'+label+'</p>'+ids.map(row).join('')).join(''):
       [...select.options].map((o,i)=>row(i)).join('');
-    root.append(list);
-    const rect=button.getBoundingClientRect(),frame=root.getBoundingClientRect();
-    anchorY=rect.top-frame.top;
-    const below=frame.bottom-rect.bottom-12,above=rect.top-frame.top-12;
-    const down=below>=Math.min(324,list.scrollHeight)||below>=above;
-    list.style.minWidth=Math.min(root.clientWidth-16,Math.max(rect.width,scheme?296:162))+'px';
-    list.style.maxHeight=Math.min(445,Math.max(92,down?below:above))+'px';
-    list.style.left=Math.max(8,Math.min(frame.width-list.offsetWidth-8,rect.left-frame.left))+'px';
-    list.style[down?'top':'bottom']=Math.max(4,down?rect.bottom-frame.top+5:frame.bottom-rect.top+5)+'px';
+    sheet=studioSheet(root,button.getAttribute('aria-label').split(' · ')[0],list,()=>close(true));
+    if(!sheet)position();
+    function position(){
+      root.append(list);
+      const rect=button.getBoundingClientRect(),frame=root.getBoundingClientRect();
+      anchorY=rect.top-frame.top;
+      const below=frame.bottom-rect.bottom-12,above=rect.top-frame.top-12;
+      const down=below>=Math.min(324,list.scrollHeight)||below>=above;
+      list.style.minWidth=Math.min(root.clientWidth-16,Math.max(rect.width,scheme?296:162))+'px';
+      list.style.maxHeight=Math.min(445,Math.max(92,down?below:above))+'px';
+      list.style.left=Math.max(8,Math.min(frame.width-list.offsetWidth-8,rect.left-frame.left))+'px';
+      list.style[down?'top':'bottom']=Math.max(4,down?rect.bottom-frame.top+5:frame.bottom-rect.top+5)+'px';
+    }
     const rows=[...list.querySelectorAll('button')];
     const focus=node=>{
       node.focus({preventScroll:true});
@@ -105,17 +114,17 @@ export function pickers(root,signal){
     }
   }
   document.addEventListener('pointerdown',e=>{
-    if(list&&!list.contains(e.target)&&!trigger.contains(e.target))close();
+    if(list&&!sheet&&!list.contains(e.target)&&!trigger.contains(e.target))close();
   },{capture:true,signal});
   panel.addEventListener('windowfrontchange',()=>close(),{signal});
   root.addEventListener('scroll',e=>{
-    if(!list||!e.target.contains(trigger))return;
+    if(!list||sheet||!e.target.contains(trigger))return;
     const top=trigger.getBoundingClientRect().top-root.getBoundingClientRect().top;
     if(Math.abs(top-anchorY)>1)close();
   },{capture:true,signal});
-  const ro=new ResizeObserver(()=>close());ro.observe(root);
+  const ro=new ResizeObserver(()=>{if(!sheet)close()});ro.observe(root);
   signal.addEventListener('abort',()=>{ro.disconnect();close();});
-  return {enhance,close};
+  return {enhance,close,sync};
 }
 
 export const paletteScale=c=>[.976,.944,.886,.815,.739,.646,.553,.474,.403,.334,.242].map((L,i)=>{

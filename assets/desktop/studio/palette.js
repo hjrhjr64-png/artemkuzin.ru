@@ -4,6 +4,7 @@ import {sets} from './collections.js';
 import {workshop} from './workshop.js';
 import {fetchPalettes,describe,similar,filters,styles,sourceLink} from './catalog.js';
 import {pickers} from './controls.js';
+import {studioWindow} from './studio-windows.js';
 import {namesFor} from './names.js';
 import {lch,gamut,cie,fromCie,hsb,fromHSB,blend} from './spaces.js';
 import {current,read,write,valid,normalize,clamp,format,rgb,hex,hsl,fromHSL,cmyk,contrast,fixContrast,ink,mix,methods,generate,extract} from './color.js';
@@ -65,6 +66,7 @@ export function mount(stage){
     '<div class="st-shade" hidden></div><div role="status" class="st-toast" hidden></div></div>';
   const root=stage.firstElementChild,$=s=>root.querySelector(s),board=$('.pal-board'),body=$('.pal-body'),shade=$('.st-shade');
   const menu=pickers(root,signal);
+  body.addEventListener('click',e=>e.target.closest('button')?.focus({preventScroll:true}),true);
   const [scheme,formatSelect]=root.querySelectorAll('select');
   scheme.value=method;formatSelect.value=space;menu.enhance(body);
   let onlineIndex,librarySets;
@@ -108,6 +110,7 @@ export function mount(stage){
   }
   function change(next){
     if(!valid(columns(next))||JSON.stringify(items)===JSON.stringify(next))return;
+    discardFolded();
     undo.push(items);if(undo.length>100)undo.shift();redo=[];items=next;
     render();persist();
   }
@@ -118,6 +121,7 @@ export function mount(stage){
   }
   function historyStep(from,to){
     if(!from.length)return;
+    discardFolded();
     to.push(items);items=from.pop();render();persist();
   }
   function readAddress(){
@@ -158,6 +162,13 @@ export function mount(stage){
     disposeDialog?.();disposeDialog=null;
   }
   signal.addEventListener('abort',cleanDialog);
+  // Channel controls, column indices and the photo sampler refer to the
+  // palette with which the editor was opened.
+  function discardFolded(){
+    if(!shade.hidden||!shade.firstChild)return;
+    cleanDialog();resumePhoto=null;
+    shade.replaceChildren();$('.st-return')?.remove();
+  }
   function close(){
     menu.close();if(shade.hidden)return;
     cleanDialog();
@@ -168,10 +179,10 @@ export function mount(stage){
     (returnTo?.isConnected?returnTo:panel).focus({preventScroll:true});
   }
   function dialog(title,html,wide=false){
+    discardFolded();
     resumePhoto=null;cleanDialog();menu.close();$('.st-toast').hidden=true;
     if(shade.hidden)returnTo=document.activeElement;
-    shade.hidden=false;body.inert=true;
-    shade.innerHTML='<section role="dialog" aria-label="'+title+'" class="st-modal'+(wide?' st-wide':'')+'"><div class="st-head"><h3>'+title+'</h3>'+btn('close','Закрыть','close')+'</div><div class="st-content">'+html+'</div></section>';
+    studioWindow(shade,body,title,html,wide,close);
     menu.enhance(shade);
     shade.querySelector('button').focus({preventScroll:true});
     return $('.st-content');
@@ -364,7 +375,12 @@ export function mount(stage){
       const photoModal=el.parentElement,top=el.scrollTop;
       collage(dialog,canvas,picks,colors());
       resumePhoto=()=>{
-        shade.replaceChildren(photoModal);acceptPaste();el.scrollTop=top;
+        shade.replaceChildren(photoModal);
+        if(photoModal instanceof HTMLDialogElement){
+          photoModal.removeAttribute('open');
+          photoModal.showModal();
+        }
+        acceptPaste();el.scrollTop=top;
         compose.focus({preventScroll:true});
       };
     };
@@ -411,7 +427,7 @@ export function mount(stage){
       dialogActions('<button type="submit" class="st-btn st-primary">Сохранить</button>')+'</form>');
     const [name,project,collection,tags]=el.querySelectorAll('input');
     name.value=entry?.name||'Палитра '+(saved.length+1);project.value=entry?.project||'';collection.value=entry?.collection||'';tags.value=entry?.tags||'';
-    name.focus();name.select();
+    if(!name.closest('.st-sheet')){name.focus();name.select()}
     el.querySelector('form').onsubmit=e=>{
       e.preventDefault();
       if(!name.value.trim())return toast('Введите название');
@@ -568,7 +584,7 @@ export function mount(stage){
       el.querySelector('.pal-parsed').innerHTML=!area.value.trim()?'':apply.disabled?
         '<p>'+(next.length>10?'Максимум 10 цветов. Сейчас найдено '+next.length+'.':'Укажите минимум два цвета, например #123 и #FFEEDD.')+'</p>':strip(next);
     }
-    area.oninput=preview;preview();area.focus();
+    area.oninput=preview;preview();if(!area.closest('.st-sheet'))area.focus();
     area.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();apply.click();}};
     apply.onclick=()=>{close();change(pack(next));};
   }
@@ -730,13 +746,7 @@ export function mount(stage){
     if(e.key==='Escape'&&(!shade.hidden||root.classList.contains('pal-zen')||drag)){
       e.preventDefault();e.stopPropagation();endDrag(false);close();root.classList.remove('pal-zen');return;
     }
-    if(!shade.hidden){
-      if(e.key==='Tab'){
-        const all=[...shade.querySelectorAll('button:enabled,input:enabled,select:enabled,textarea,a[href],[tabindex="0"]')].filter(n=>n.tabIndex>=0&&n.getClientRects().length);
-        if(e.target===(e.shiftKey?all[0]:all.at(-1))){e.preventDefault();(e.shiftKey?all.at(-1):all[0]).focus();}
-      }
-      return;
-    }
+    if(!shade.hidden||e.target.closest('.st-return'))return;
     if(e.target.closest('input,textarea,select,.pal-dropdown'))return;
     if(e.target.closest('[data-cmd=move]')&&e.key.startsWith('Arrow')){
       e.preventDefault();const i=+e.target.closest('[data-index]').dataset.index;

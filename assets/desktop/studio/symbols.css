@@ -1,0 +1,67 @@
+/* Only the results scroll. A search never changes the window or its controls. */
+.ty-shade .ty-symbol-library { height:min(610px,100%); }
+.ty-app .ty-symbol-library .ty-inside {
+  display:flex; flex:1; flex-direction:column; padding-block:0; overflow:hidden;
+}
+.sym-tools { display:flex; align-items:center; gap:9px; padding:2px 0 12px; }
+.sym-tools .ty-select { width:32%; }
+.sym-tools .search-field { flex:1; }
+.sym-list {
+  flex:1; min-height:0; overflow:auto; overscroll-behavior:contain;
+  margin-inline:-10px; padding-inline:10px; scroll-padding-block:8px;
+}
+.sym-list:has(.folder-empty) { display:flex; }
+.sym-list .folder-empty strong,.ty-app .sym-list .folder-empty button { font-weight:500; }
+.sym-list h3 { margin:14px 0 9px; font:400 14px/1.35 var(--ui-font); letter-spacing:normal; }
+.sym-list section:first-child h3 { margin-top:2px; }
+.sym-list h3 span { color:var(--sub); font-size:12px; font-weight:400; margin-left:4px; }
+.sym-row {
+  display:grid; grid-template-columns:minmax(0,1fr) 34px;
+  align-items:center; gap:8px; border-bottom:1px solid var(--line); padding-block:4px;
+}
+.sym-row:last-child { border-bottom:0; }
+.ty-app .sym-row button { font-weight:400; }
+.ty-app .sym-insert {
+  display:flex; align-items:center; min-width:0; gap:12px; margin-left:-6px; padding:7px 6px;
+  border-radius:12px; text-align:left; overflow-wrap:anywhere; line-height:1.35;
+}
+.sym-glyph {
+  flex:none; display:grid; place-items:center; width:53px; min-height:42px;
+  background:var(--desk-field); border:1px solid var(--dashboard-line); border-radius:13px; font-size:20px; letter-spacing:-.03em;
+}
+.sym-info small { display:inline-block; margin-left:4px; color:var(--sub); font-size:11px; }
+.sym-info > span { display:block; margin-top:3px; font-size:12px; color:var(--sub); }
+.ty-app .sym-row .sym-copy {
+  display:grid; place-items:center; min-height:34px; border-radius:var(--desk-pill);
+  color:var(--sub); font-size:12px; overflow-wrap:anywhere;
+}
+.sym-copy .toolbar-icon { width:17px; height:17px; }
+.sym-status { padding:12px 0; border-top:1px solid var(--line); font-size:12px; color:var(--sub); }
+@media (hover:hover) {
+  .ty-app .sym-row button:hover { color:var(--fg); background:var(--desk-row-hover); box-shadow:var(--desk-row-stroke); }
+}
+@media (pointer:coarse),(max-width:680px) {
+  .ty-app .sym-row .sym-copy { min-height:44px; }
+  .sym-row { grid-template-columns:minmax(0,1fr) 44px; }
+  .sym-tools .search-field { height:42px; }
+}
+@container practice (max-width:620px) {
+  .sym-tools { padding:2px 0 8px; }
+  .sym-row { grid-template-columns:minmax(0,1fr) 44px; gap:2px 6px; padding-bottom:8px; }
+  .sym-glyph { font-size:18px; }
+  .sym-info small { display:block; margin:2px 0; }
+  .sym-status { padding:8px 0; }
+}
+@container practice (max-width:460px) {
+  .sym-tools { flex-direction:column; align-items:stretch; gap:6px; }
+  .sym-tools .ty-select { width:100%; }
+  .sym-tools .search-field { flex:none; }
+}
+@container practice (max-height:430px) {
+  .sym-tools { flex-direction:row; padding:5px 0; }
+  .sym-tools .ty-select { width:32%; }
+  .sym-tools .search-field { flex:1; }
+  .sym-status { padding:4px 0; }
+  .sym-list .folder-empty { padding:4px; gap:4px; }
+  .sym-list .folder-empty img { display:none; }
+}

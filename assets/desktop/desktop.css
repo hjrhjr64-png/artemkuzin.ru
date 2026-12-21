@@ -467,7 +467,7 @@ html[data-theme=dark] .wallpaper {
 .object [data-kind^=portfolio-] + .filename,.object [data-kind=tilda] + .filename {max-width:100%;word-break:normal;overflow-wrap:anywhere;}
 .brand-tile {display:grid;place-items:center;overflow:hidden;width:54px;height:54px;border-radius:13px;background:white;box-shadow:0 2px 5px #23163223,inset 0 0 0 1px #00000009;}
 .file-icon .brand-tile img {width:100%;height:100%;border:0;background:none;box-shadow:none;border-radius:0;object-fit:contain;}
-:is([data-kind=email],[data-kind=archive-browser],[data-kind=desktop-sketch],[data-kind=lab],[data-kind=palette]) .brand-tile {background:transparent;box-shadow:none;border-radius:0;}
+:is([data-kind=email],[data-kind=archive-browser],[data-kind=desktop-sketch],[data-kind=lab],[data-kind=palette],[data-kind=typograph],[data-kind=fonts]) .brand-tile {background:transparent;box-shadow:none;border-radius:0;}
 [data-kind=dribbble] .brand-tile {background:#df377e;}
 [data-kind=behance] .brand-tile {background:#145df8;}
 [data-kind=linkedin] .brand-tile {background:white;}
@@ -754,7 +754,7 @@ html[data-theme=dark] .wallpaper {
 /* All measurements are relative to the window, including in its maximised state. */
 .desktop .game-window .practice-stage {container:practice / size;overflow:auto;overscroll-behavior:contain}
 .game-thumb { background:var(--desk-surface) url('icons/glass-game.svg') center / contain no-repeat; }
-.restore:is([data-restore^="practice-"],[data-restore="palette-window"],[data-restore="lab-window"]) .game-thumb { background-image:var(--thumb-app); }
+.restore:is([data-restore^="practice-"],[data-restore="palette-window"],[data-restore="lab-window"],[data-restore="typograph-window"],[data-restore="fonts-window"]) .game-thumb { background-image:var(--thumb-app); }
 .desktop .toolbar-action {
   display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px;
   padding:0 10px; white-space:nowrap; border-radius:var(--desk-pill); color:var(--desk-ink);
@@ -977,7 +977,7 @@ html[data-theme=dark] .desktop .objects .object .filename {
     grid-template-areas:
       "cases           channel     .        . dribbble behance       goodies"
       "profile         cv          .        . linkedin hh            palette"
-      "archive-browser .           .        . .        music         lab"
+      "archive-browser .           .        . music    typograph     fonts"
       "design-games    paper-toss  pet-game . .        showreel-2025 showreel-2023";
   }
   .objects[data-layout=grouped] > .object { grid-area:var(--short-slot,auto); padding-block:2px; gap:4px; }
@@ -985,10 +985,10 @@ html[data-theme=dark] .desktop .objects .object .filename {
 }
 @media (min-width:681px) and (max-height:520px) {
   .objects[data-layout=grouped] {
-    grid-template-columns:repeat(9,minmax(0,1fr));
+    grid-template-columns:repeat(10,minmax(0,1fr));
     grid-template-areas:
-      "cases         profile    archive-browser cv    channel dribbble behance    linkedin      hh"
-      "design-games  paper-toss pet-game        music goodies palette  lab        showreel-2025 showreel-2023";
+      "cases         profile    archive-browser cv    channel dribbble behance    linkedin      hh            music"
+      "design-games  paper-toss pet-game        .     goodies palette  typograph  fonts         showreel-2025 showreel-2023";
   }
 }
 @media (min-width:681px) and (max-width:825px) and (max-height:520px) and (pointer:fine) {

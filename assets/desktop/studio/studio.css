@@ -194,7 +194,7 @@
 .pal .pal-group { display:flex; gap:3px; align-items:center; min-width:0; }
 .pal .pal-main { gap:7px; }
 .pal button { font-weight:450; }
-.pal .st-btn,.pal .pal-select { border-radius:999px; font-size:13px; font-weight:450; min-height:34px; min-width:34px; padding:0 9px; gap:6px; }
+.pal .st-btn,.st-app .pal-select { border-radius:999px; font-size:13px; font-weight:450; min-height:34px; min-width:34px; padding:0 9px; gap:6px; }
 .pal .st-btn svg { width:18px; height:18px; stroke-width:1.6; }
 .pal .pal-actions svg { width:20px; height:20px; }
 .pal .st-toast { color:var(--desk-ink); background:var(--desk-menu); border:1px solid var(--dashboard-line); border-radius:var(--desk-pill); box-shadow:var(--desk-popover-shadow); backdrop-filter:var(--desk-blur); }
@@ -205,31 +205,31 @@
 .pal .pal-top .st-primary svg { width:17px; }
 .pal .st-btn.st-primary:disabled { opacity:.45; }
 .pal .st-div { height:17px; margin-inline:5px; }
-.pal .pal-select,.pal .pal-main [data-cmd=add],.pal .pal-top [data-cmd=library] {
+.st-app .pal-select,.pal .pal-main [data-cmd=add],.pal .pal-top [data-cmd=library] {
   display:inline-flex; align-items:center; justify-content:space-between; color:var(--desk-ink); background:var(--desk-field);
   box-shadow:inset 0 0 0 1px var(--dashboard-line),0 1px 3px #20112e0b; padding-inline:13px 10px;
 }
 .pal .pal-main [data-cmd=add] { padding:0; min-width:34px; justify-content:center; }
 .pal .pal-top [data-cmd=library] { padding-inline:12px; }
-.pal .pal-select { flex:none; gap:11px; }
-.pal .pal-select svg { height:14px; width:14px; stroke-width:2; }
-.pal .pal-select span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.st-app .pal-select { flex:none; gap:11px; }
+.st-app .pal-select svg { height:14px; width:14px; stroke-width:2; }
+.st-app .pal-select span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .pal [data-method]+button { max-width:192px; }
-.pal .pal-select[aria-expanded=true] {
+.st-app .pal-select[aria-expanded=true] {
   background:var(--desk-row-hover); box-shadow:var(--desk-row-stroke);
 }
-.pal .pal-dropdown,.pal .st-modal {
+.st-app .pal-dropdown,.pal .st-modal {
   background:var(--dashboard-wash),color-mix(in srgb,var(--desk-menu) 52%,var(--desk-surface));
   -webkit-backdrop-filter:var(--desk-blur); backdrop-filter:var(--desk-blur);
   box-shadow:var(--dashboard-shadow),var(--desk-popover-shadow); border:1px solid var(--dashboard-line);
 }
 /* Nested backdrop filters may lose their blur in a composited WebKit window. */
 @supports (-webkit-backdrop-filter:blur(1px)) {
-  .pal .pal-dropdown,.pal .st-modal,.pal .st-toast {
+  .st-app .pal-dropdown,.pal .st-modal,.pal .st-toast {
     background:var(--dashboard-wash),var(--desk-surface);
   }
 }
-.pal .pal-dropdown {
+.st-app .pal-dropdown {
   position:absolute; z-index:21; max-width:calc(100% - 16px); min-width:160px; max-height:430px; overflow:auto;
   padding:7px; border-radius:18px; overscroll-behavior:contain; scrollbar-width:thin;
 }
@@ -243,7 +243,7 @@
 .pal-dropdown button .st-strip { flex:none; width:64px; height:15px; min-height:15px; border-radius:5px; }
 .pal :is(.pal-select,.pal-dropdown button)>i { display:block; flex:none; width:15px; height:15px; border-radius:50%; box-shadow:inset 0 0 0 1px #0001; }
 .pal-dropdown button svg { width:14px; height:14px; visibility:hidden; }
-.pal-dropdown button[aria-selected=true] { font-weight:600; }
+.pal-dropdown button[aria-selected=true] { font-weight:500; }
 .pal-dropdown button[aria-selected=true] svg { visibility:visible; }
 .pal-dropdown button:is(:focus-visible,[aria-selected=true]) { background:var(--desk-row-hover); box-shadow:var(--desk-row-stroke); }
 .pal .pal-value { margin-bottom:clamp(20px,7cqh,64px); }
@@ -484,8 +484,8 @@
     border-color:color-mix(in srgb,var(--desk-input-line) 45%,var(--dashboard-line));
   }
   .pal .st-content .pal-card-actions .st-btn:hover:not(:disabled) { background:var(--desk-surface); }
-  .pal :is(.pal-select,.pal-main [data-cmd=add],[data-cmd=library]):hover:not(:disabled),
-  .pal .pal-dropdown button:hover,.pal .pal-words button:hover {
+  .st-app .pal-select:hover:not(:disabled), .pal :is(.pal-main [data-cmd=add],[data-cmd=library]):hover:not(:disabled),
+  .st-app .pal-dropdown button:hover,.pal .pal-words button:hover {
     background:var(--desk-row-hover); box-shadow:var(--desk-row-stroke);
   }
   .pal .st-content :is(input:not([type=range],[type=file]),textarea):hover:not(:focus,:disabled),

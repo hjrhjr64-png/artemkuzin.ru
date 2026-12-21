@@ -155,6 +155,10 @@ export async function loadLibrary() {
   // The catalog controls visibility on the desktop, in Finder and in search.
   add({id:'palette',title:'Палитра',description:'Подбор цветов, контраст, палитры из фотографий и экспорт',
     group:'goodies',kind:'tool',href:'/cases-desktop#file=palette',icon:icons+'glass-palette.webp'});
+  add({id:'typograph',title:'Типограф',description:'Оформление текста, кавычки, тире и пробелы по правилам «Текстом»',
+    group:'goodies',kind:'tool',href:'/cases-desktop#file=typograph',icon:icons+'glass-typograph.svg'});
+  add({id:'fonts',title:'Шрифты',description:'Шрифтовые пары, примерка своего текста и сравнение кириллицы',
+    group:'goodies',kind:'tool',href:'/cases-desktop#file=fonts',icon:icons+'glass-fonts.svg'});
   add({id:'pet-game',title:'Лови мяч!',group:'apps',kind:'game',href:'/cases-desktop#file=pet-game',
     icon:icons+'glass-game.svg',description:'Игра с Эйвой, Жорой и Басом. Сколько точных передач получится за 45 секунд?'});
   add({id:'paper-toss',title:'В корзину!',group:'apps',kind:'game',href:'/cases-desktop#file=paper-toss',

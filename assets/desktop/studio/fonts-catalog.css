@@ -1,0 +1,78 @@
+/* Font chooser. Its control, search field and menu use the same materials as Finder. */
+.ty-fonts .ft-face { min-width:0; }
+.ty-fonts .ft-face-picker {
+  margin-top:6px; width:100%; min-height:34px; padding:0 10px 0 13px;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  font-size:13px; font-weight:450; border-radius:var(--desk-pill); background:var(--desk-field);
+  box-shadow:inset 0 0 0 1px var(--dashboard-line),0 1px 3px #20112e0b;
+}
+.ft-face-picker span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.ty-fonts .ft-face-picker svg { width:14px; height:14px; stroke-width:2; }
+.ft-face-note { margin:6px 0 0; color:var(--sub); font-size:12px; }
+.ft-face-note:empty { display:none; }
+.ft-face-note span { float:left; margin-right:8px; line-height:1.3; }
+.ty-fonts .ft-face-note button { margin-left:4px; color:inherit; font-weight:450; text-decoration:underline; text-underline-offset:2px; }
+.ft-face .ft-range:has(input:disabled) input { opacity:.45; cursor:default; }
+.ft-sample .ft-unsupported { font:400 15px/1.45 var(--desk-font,system-ui); letter-spacing:0; }
+.ft-favorites .ty-row button:first-child { overflow-wrap:anywhere; }
+.ft-face-menu {
+  position:absolute; z-index:21; width:min(340px,100% - 16px); height:min(410px,100% - 16px);
+  display:flex; flex-direction:column; padding:7px; border-radius:18px;
+  color:var(--desk-ink); background:var(--dashboard-wash),color-mix(in srgb,var(--desk-menu) 52%,var(--desk-surface));
+  backdrop-filter:var(--desk-blur); -webkit-backdrop-filter:var(--desk-blur);
+  box-shadow:var(--dashboard-shadow),var(--desk-popover-shadow); border:1px solid var(--dashboard-line);
+}
+@supports (-webkit-backdrop-filter:blur(1px)) {
+  .ft-face-menu { background:var(--dashboard-wash),var(--desk-surface); }
+}
+.ft-face-find {
+  flex:none; display:flex; align-items:center; gap:6px; padding:0 6px 0 10px; height:34px;
+  border-radius:var(--desk-pill); background:var(--desk-field); box-shadow:inset 0 0 0 1px var(--dashboard-line);
+}
+.ft-face-find:focus-within { background:var(--desk-row-hover); box-shadow:var(--desk-row-stroke); }
+.ty-fonts .ft-face-find input[type=search] {
+  flex:1; margin:0; padding:0; height:100%; background:none; outline:none; appearance:none; border:0;
+  box-shadow:none; border-radius:0; font-weight:400;
+}
+.ft-face-find input::-webkit-search-cancel-button { display:none; }
+.ft-face-find svg { width:16px; height:16px; }
+.ft-face-find button { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; }
+.ft-face-find button[hidden] { display:none; }
+.ft-face-tools {
+  display:flex; align-items:center; justify-content:space-between; flex:none; padding:5px 8px;
+  border-bottom:1px solid var(--desk-border); margin-bottom:4px; color:var(--desk-muted); font-size:12px;
+}
+.ty-fonts .ft-face-tools label.ty-rule { font-size:12px; padding:0 6px; margin-right:-6px; display:flex; align-items:center; min-height:28px; gap:6px; color:var(--desk-ink); cursor:pointer; }
+.ty-fonts .ft-face-tools label.ty-rule input { margin-top:0; }
+.ty-fonts .ft-face-tools label.ty-rule:has(:disabled),
+.ty-fonts .ft-face-tools label.ty-rule input:disabled { cursor:default; background-color:transparent; box-shadow:none; }
+.ty-fonts .ft-face-tools label.ty-rule input:disabled { background-color:var(--ui-accent); opacity:.65; }
+.ft-face-list { flex:1; overflow:auto; min-height:0; overscroll-behavior:contain; scrollbar-width:thin; }
+.ft-face-list [role=option] {
+  display:flex; align-items:center; gap:8px; min-height:42px; padding:6px 10px;
+  border-radius:13px; cursor:pointer; overflow-wrap:anywhere; font-size:13px;
+}
+.ft-face-list [role=option] > span { flex:1; min-width:0; }
+.ft-face-list [data-specimen] { font-size:17px; line-height:1.35; font-synthesis:none; }
+.ft-face-list [aria-hidden][data-specimen] { display:inline-block; margin-left:8px; vertical-align:middle; }
+.ft-face-list [data-preview=missing] [data-specimen] { font-size:13px; }
+.ft-face-list [role=option]:not([data-preview=ready]) [aria-hidden][data-specimen] { visibility:hidden; }
+.ft-face-list [role=option][aria-disabled=true] { cursor:not-allowed; color:var(--sub); opacity:.72; }
+.ft-face-list [role=option] small { font-size:11px; color:var(--sub); white-space:nowrap; }
+.ft-face-list [role=option] svg { width:14px; height:14px; }
+.ft-face-empty { height:100%; display:grid; align-content:center; text-align:center; gap:6px; }
+.ft-face-empty img { margin:0 auto 4px; width:54px; height:54px; }
+.ft-face-empty span { font-weight:500; font-size:15px; }
+.ft-face-empty small { color:var(--sub); font-size:12px; }
+.ft-face-list [data-current],.ty-fonts .ft-face-picker[aria-expanded=true] { background:var(--desk-row-hover); box-shadow:var(--desk-row-stroke); }
+@media (hover:hover) and (pointer:fine) {
+  .ft-face-list [role=option],.ft-face-find button,.ty-fonts .ft-face-picker { transition:background-color .2s,box-shadow .2s; }
+  .ft-face-list [role=option]:not([aria-disabled=true]):hover,.ft-face-find button:hover,.ty-fonts .ft-face-picker:hover { background:var(--desk-row-hover); box-shadow:var(--desk-row-stroke); }
+}
+@media (pointer:coarse),(max-width:680px) {
+  .ty-fonts .ft-face-picker,.ft-face-find,.ft-face-list [role=option],.ty-fonts .ft-face-tools label.ty-rule { min-height:42px; }
+  .ty-fonts .ft-face-find input[type=search] { font-size:16px; }
+}
+@media (prefers-contrast:more), (forced-colors:active) {
+  .ft-face-list [data-current],.ft-face-find:focus-within { outline:2px solid currentColor; outline-offset:-2px; }
+}
