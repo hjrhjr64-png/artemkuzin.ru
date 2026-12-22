@@ -1,4 +1,3 @@
-import {stackSheet} from '../mobile-shell.js';
 import {toolbarIcon} from '../toolbar-icons.js';
 
 export const touchLayout=matchMedia('(pointer:coarse), (max-width:680px)');
@@ -22,28 +21,48 @@ window.visualViewport?.addEventListener('scroll',fitSheets);
 
 export function studioSheet(parent,title,content,dismiss){
   if(!touchLayout.matches)return null;
-  const current=[...parent.closest('.st-app').querySelectorAll('dialog.st-sheet[open]')].at(-1);
   const sheet=document.createElement('dialog');
   sheet.className='mobile-sheet st-sheet';
+  // The dialog top layer handles overlap. Leave the underlying sheet at its natural size.
+  if(parent.closest('.st-app').querySelector('.st-sheet[open]'))sheet.classList.add('sheet-child');
   sheet.setAttribute('aria-label',title);
   sheet.innerHTML='<header class="st-head"><h3></h3><button type="button" class="sheet-close" aria-label="Закрыть"></button></header>';
   const header=sheet.firstElementChild, close=header.querySelector('button');
   header.firstElementChild.textContent=title;
   close.append(toolbarIcon('close'));
-  close.onclick=dismiss;
-  sheet.oncancel=event=>{event.preventDefault();dismiss()};
+  let motion;
+  const hidden='translateY(100%)';
+  function slide(from,to,duration){
+    motion?.cancel();
+    motion=sheet.animate([{transform:from},{transform:to}],{
+      duration,easing:'cubic-bezier(.22,.72,.22,1)'
+    });
+    return motion;
+  }
+  // Direct commands still run in the original tap (clipboard, file picker).
+  // Only a request to dismiss waits for the sheet to finish sliding out.
+  function leave(){
+    if(sheet.hasAttribute('data-leaving'))return;
+    if(reduce.matches)return dismiss();
+    sheet.dataset.leaving='';
+    const exit=slide(getComputedStyle(sheet).transform,hidden,190);
+    exit.onfinish=()=>{if(sheet.open && sheet.isConnected)dismiss()};
+  }
+  close.onclick=leave;
+  sheet.oncancel=event=>{event.preventDefault();leave()};
   sheet.onkeydown=event=>{
     event.stopPropagation();
     if(event.defaultPrevented || event.isComposing)return;
+    if(sheet.hasAttribute('data-leaving')){event.preventDefault();return}
     if(event.key==='Tab')cycleFocus(event);
-    if(event.key==='Escape'){event.preventDefault();dismiss()}
+    if(event.key==='Escape'){event.preventDefault();leave()}
   };
   let outside=false,start;
   sheet.onpointerdown=e=>{outside=e.target===sheet};
   sheet.onclick=e=>{
     if(!outside || e.target!==sheet)return;
     const r=sheet.getBoundingClientRect();
-    if(e.clientY<r.top || e.clientY>r.bottom || e.clientX<r.left || e.clientX>r.right)dismiss();
+    if(e.clientY<r.top || e.clientY>r.bottom || e.clientX<r.left || e.clientX>r.right)leave();
   };
   // Only the handle and title drag. Inputs and long lists keep native scrolling.
   header.onpointerdown=e=>{
@@ -59,16 +78,26 @@ export function studioSheet(parent,title,content,dismiss){
     if(start===undefined)return;
     const distance=e.clientY-start;
     start=undefined;
+    if(e.type==='pointerup' && distance>Math.min(95,sheet.clientHeight*.32)){
+      leave();
+    }else if(!reduce.matches && distance>0){
+      slide(getComputedStyle(sheet).transform,'translateY(0)',165);
+    }
     sheet.style.removeProperty('transform');
-    if(e.type==='pointerup' && distance>Math.min(95,sheet.clientHeight*.32))dismiss();
   };
   sheet.append(content);
+  // Only the scrollable body changes height when the keyboard appears.
+  const end=content.querySelector(':scope > .ft-end');
+  if(end){
+    end.classList.add('st-sheet-actions');
+    sheet.append(end);
+  }
+  const actions=content.querySelector(':scope > :is(.pal-photo-actions,.pal-collage-actions) > .pal-dialog-actions');
+  if(actions)content.append(actions);
   parent.append(sheet);
   fitSheet(sheet);
   sheet.showModal();
-  stackSheet(current,sheet);
-  if(!reduce.matches)sheet.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],
-    {duration:255,easing:'cubic-bezier(.22,.72,.22,1)'});
+  if(!reduce.matches)slide(hidden,'translateY(0)',255);
   return sheet;
 }
 
@@ -88,6 +117,16 @@ function cycleFocus(event) {
   const fields = [...event.currentTarget.querySelectorAll(
     'button,input,textarea,select,summary,a[href],[tabindex],[contenteditable=true]'
   )].filter(el=>el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') && el.getClientRects().length);
+  // Mobile WebKit can skip every button in an action-only sheet.
+  if(event.currentTarget.matches('.st-sheet')){
+    const visible=fields.filter(el=>getComputedStyle(el).visibility==='visible');
+    const index=visible.indexOf(event.target);
+    if(!visible.length)return;
+    const target=event.shiftKey ? visible[index-1] || visible.at(-1) : visible[index+1] || visible[0];
+    event.preventDefault();
+    target.focus();
+    return;
+  }
   const first = fields[0], last = fields.at(-1);
   if (event.target === event.currentTarget || event.target === (event.shiftKey ? first : last)) {
     event.preventDefault();

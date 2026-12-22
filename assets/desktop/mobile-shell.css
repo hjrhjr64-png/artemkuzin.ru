@@ -114,14 +114,6 @@
   }
   .desktop .objects[data-layout=name]:not(.many-shortcuts) { grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); }
   .desktop .objects[data-layout=grouped] > .object { grid-area:auto; order:0; position:static; transform:none; min-width:0; width:100%; }
-  .desktop .objects[data-layout=grouped] > :is([data-folder=design-games],[data-folder=goodies]) { grid-column:1; }
-  @media (max-width:619px), (orientation:portrait) {
-    .desktop .objects[data-layout=grouped]:has(> [data-file=fonts]):has(> [data-file=typograph]) {
-      grid-template-columns:repeat(12,minmax(0,1fr));
-      & > .object { grid-column:span 4; }
-      & > :is([data-folder=goodies],[data-file=palette],[data-file=fonts],[data-file=typograph]) { grid-column:span 3; }
-    }
-  }
   @media (orientation:landscape) {
     .desktop .objects[data-layout=grouped] { row-gap:10px; padding-top:4px; }
     .desktop .objects[data-layout=grouped] > .object { padding-block:4px; gap:4px; }
@@ -130,6 +122,7 @@
     .desktop .objects[data-layout=grouped] { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:6px; }
     .desktop .objects[data-layout=grouped] > .object { padding-block:1px; }
     .desktop .objects[data-layout=grouped] > :is([data-file=lab],[data-file=palette],[data-file=typograph],[data-file=fonts]) { order:1; }
+    .desktop .objects[data-layout=grouped] > [data-folder=design-games] { grid-column:1; }
     .desktop .objects[data-layout=grouped] > [data-folder=goodies] { order:1; grid-column:3; }
   }
   .desktop .desk-footer {

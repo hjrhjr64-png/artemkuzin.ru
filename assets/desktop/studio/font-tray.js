@@ -1,4 +1,4 @@
-import {button,escapeText} from './ui.js';
+import {button,escapeText,icon} from './ui.js';
 import {select} from './type-ui.js';
 import {toolbarIcon} from '../toolbar-icons.js';
 import {family,loadFamily} from './font-library.js';
@@ -34,7 +34,7 @@ export function pairRack(){
     '<div class="ft-tray" role="group" aria-label="Примеры сочетаний"></div></section>';
 }
 
-export function pairTray(ui,choose,showAll){
+export function pairTray(ui,choose,showAll,favorites){
   const {q}=ui, tray=q('.ft-tray'), rack=q('.ft-rack');
   const field=rack.querySelector('input'), clear=rack.querySelector('.clear-search');
   const btn=id=>rack.querySelector('[data-cmd="'+id+'"]');
@@ -69,6 +69,16 @@ export function pairTray(ui,choose,showAll){
       }).finally(()=>{active--;loadNext()});
     }
   }
+  function syncPin(pin,pair){
+    const active=favorites.has(pair.faces);
+    const action=active?'Убрать из избранного':'Добавить в избранное';
+    pin.setAttribute('aria-pressed',String(active));
+    pin.setAttribute('aria-label',action+' · '+pair.faces.join(' + '));
+    pin.title=action;
+  }
+  function syncFavorites(){
+    for(const pin of tray.querySelectorAll('[data-pin]'))syncPin(pin,results[+pin.dataset.pin]);
+  }
   function card(pair,i){
     const sample=pair.cyrillic?samples:english;
     const [title,copy]=sample[i%sample.length];
@@ -84,14 +94,23 @@ export function pairTray(ui,choose,showAll){
     node.innerHTML='<span class="ft-demo" style="font-weight:'+pair.weights[0]+'">'+title+'</span>'+
       '<span class="ft-demo" style="font-weight:'+pair.weights[1]+'">'+copy+'</span>'+
       '<span class="ft-tile-name">'+escapeText(names)+'</span><span class="ft-tile-use">'+escapeText(pair.use)+'</span>';
-    return node;
+    const card=document.createElement('div'),pin=document.createElement('button');
+    card.className='ft-card';
+    pin.className='ft-pin';
+    pin.type='button';
+    pin.dataset.pin=i;
+    pin.tabIndex=node.tabIndex;
+    pin.innerHTML=icon('heart');
+    syncPin(pin,pair);
+    card.append(node,pin);
+    return card;
   }
   function append(end){
     const start=tray.children.length;
     const nodes=[];
     for(let i=start;i<Math.min(end,results.length);i++)nodes.push(card(results[i],i));
     tray.append(...nodes);
-    for(const node of nodes)observer.observe(node);
+    for(const card of nodes)observer.observe(card.firstElementChild);
   }
   function updateArrows(){
     btn('back').disabled=tray.scrollLeft<2;
@@ -172,18 +191,23 @@ export function pairTray(ui,choose,showAll){
     tray.scrollLeft+=e.deltaY*(e.deltaMode===1?20:1);
   },{passive:false});
   tray.onclick=e=>{
+    const pin=e.target.closest('[data-pin]');
+    if(pin){favorites.toggle(results[+pin.dataset.pin],slot);return}
     const item=e.target.closest('[data-pair]');
     if(item)activate(+item.dataset.pair);
   };
+  // The selected card and its heart are one stop each in the tab order.
   tray.onfocusin=e=>{
-    if(!e.target.matches('[data-pair]'))return;
-    const former=tray.querySelector('[data-pair][tabindex="0"]');
-    if(former)former.tabIndex=-1;
-    e.target.tabIndex=0;
+    const card=e.target.closest('.ft-card');
+    if(!card || e.target.tabIndex===0)return;
+    const former=tray.querySelector('[data-pair][tabindex="0"]')?.parentElement;
+    if(former)for(const button of former.children)button.tabIndex=-1;
+    for(const button of card.children)button.tabIndex=0;
   };
   tray.onkeydown=e=>{
-    if(!e.target.matches('[data-pair]'))return;
-    const index=+e.target.dataset.pair;
+    const card=e.target.closest('.ft-card');
+    if(!card)return;
+    const index=+card.firstElementChild.dataset.pair;
     const keys={ArrowLeft:index-1,ArrowRight:index+1,Home:0};
     if(sheet){
       const columns=tray.children[1]?.offsetTop===tray.children[0]?.offsetTop?2:1;
@@ -194,7 +218,8 @@ export function pairTray(ui,choose,showAll){
     if(next===undefined || next<0 || next>=results.length)return;
     e.preventDefault();
     if(next>=tray.children.length)append(next+12);
-    tray.children[next].focus({preventScroll:true});
+    const target=tray.children[next];
+    (e.target.matches('[data-pin]')?target.lastElementChild:target.firstElementChild).focus({preventScroll:true});
     reveal(next);
   };
   function openCatalog(panel){
@@ -211,7 +236,7 @@ export function pairTray(ui,choose,showAll){
   field.onkeydown=e=>{
     if(e.key==='Escape' && field.value){e.preventDefault();e.stopPropagation();clear.click()}
     if(e.key==='Enter' && results.length){e.preventDefault();activate(0)}
-    if(e.key==='ArrowDown' && results.length){e.preventDefault();tray.children[0].focus()}
+    if(e.key==='ArrowDown' && results.length){e.preventDefault();tray.children[0].firstElementChild.focus()}
   };
   clear.onclick=()=>{field.value='';filter();field.focus()};
   btn('allPairs').onclick=()=>{showAll();reset(faces,compare);(sheet?collection.nextElementSibling:field).focus({preventScroll:true})};
@@ -227,5 +252,5 @@ export function pairTray(ui,choose,showAll){
       observer.observe(node);
     }
   }
-  return {reset,sync,retry,openCatalog,destroy(){sizes.disconnect();observer.disconnect();waiting.clear();clearTimeout(delay)}};
+  return {reset,sync,syncFavorites,retry,openCatalog,destroy(){sizes.disconnect();observer.disconnect();waiting.clear();clearTimeout(delay)}};
 }

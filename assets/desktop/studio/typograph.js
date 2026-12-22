@@ -1,5 +1,6 @@
 import {button, escapeText} from './ui.js';
 import {application, select} from './type-ui.js';
+import {touchLayout} from './studio-windows.js';
 import {openSymbols} from './symbols.js';
 import {toolbarIcon} from '../toolbar-icons.js';
 
@@ -79,9 +80,73 @@ function compactTools(bar,cmd) {
   }
   const paste='M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h6';
   const changes='m3 7 2 2 3-4m4 2h9M3 16l2 2 3-4m4 2h9';
-  for(const [name,path] of Object.entries({paste,changes})){
+  const spaces='M19 4H9.5a5 5 0 0 0 0 10H12m0-10v16m5-16v16';
+  for(const [name,path] of Object.entries({paste,changes,spaces})){
     cmd(name).insertAdjacentHTML('afterbegin','<svg class="toolbar-icon ty-compact" aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>');
   }
+}
+
+// Keep the requested proportion when a smaller window temporarily limits it.
+function connectSplit(pages) {
+  const grip=pages.querySelector('.ty-split');
+  let preferred=50, share=50, min, max, length, stacked, drag;
+  function paint(value) {
+    share=Math.min(max,Math.max(min,value));
+    pages.style.setProperty('--ty-share',share+'%');
+    grip.setAttribute('aria-valuenow',Math.round(share));
+    grip.setAttribute('aria-valuetext','Исходный текст '+Math.round(share)+'%, результат '+(100-Math.round(share))+'%');
+  }
+  function fit() {
+    stacked=getComputedStyle(pages).flexDirection==='column';
+    length=stacked?pages.clientHeight:pages.clientWidth;
+    if(!length)return;
+    const compact=touchLayout.matches;
+    // Leave room for both toolbars and at least two lines in a stacked pane.
+    const first=stacked?154:compact?240:320;
+    const second=stacked?154:compact?240:length<=735?300:358;
+    min=Math.min(50,Math.ceil(first*100/length));
+    max=Math.max(50,100-Math.ceil(second*100/length));
+    grip.setAttribute('aria-orientation',stacked?'horizontal':'vertical');
+    grip.setAttribute('aria-valuemin',min);
+    grip.setAttribute('aria-valuemax',max);
+    paint(preferred);
+  }
+  function change(value) {
+    paint(value);
+    preferred=share;
+  }
+  grip.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0 || drag)return;
+    e.preventDefault();
+    grip.setPointerCapture(e.pointerId);
+    grip.dataset.drag='';
+    drag={id:e.pointerId,start:stacked?e.clientY:e.clientX,share};
+  };
+  grip.onpointermove=e=>{
+    if(drag?.id!==e.pointerId)return;
+    const shift=(stacked?e.clientY:e.clientX)-drag.start;
+    change(drag.share+shift*100/length);
+  };
+  grip.onlostpointercapture=grip.onpointercancel=grip.onpointerup=e=>{
+    if(drag?.id!==e.pointerId)return;
+    drag=null;
+    delete grip.dataset.drag;
+  };
+  grip.ondblclick=()=>change(50);
+  grip.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    const step=e.shiftKey?1:5;
+    const value={Home:min,End:max,Enter:50,
+      [stacked?'ArrowUp':'ArrowLeft']:share-step,
+      [stacked?'ArrowDown':'ArrowRight']:share+step}[e.key];
+    if(value===undefined)return;
+    e.preventDefault();
+    change(value);
+  };
+  const observer=new ResizeObserver(fit);
+  observer.observe(pages);
+  fit();
+  return ()=>observer.disconnect();
 }
 
 export function mount(stage) {
@@ -90,13 +155,16 @@ export function mount(stage) {
       select('profile','Профиль оформления',profiles,'standard')+
       select('language','Язык текста',languages,'auto')+
       button('rules','Настроить правила','tune','Правила')+'<span class="st-gap"></span>'+
-      button('case','Изменить регистр',null,'Аа　Регистр')+button('symbols','Вставить символ',null,'Ω　Символы')+
+      button('case','Изменить регистр',null,'Регистр')+button('symbols','Вставить символ',null,'Символы')+
+      button('tools','Инструменты','tools')+
     '</div><div class="ty-pages">'+
-      '<section class="ty-page"><div class="ty-row"><label for="ty-original">Исходный текст</label><span class="st-gap"></span>'+
+      '<section class="ty-page" id="ty-source"><div class="ty-row"><label for="ty-original">Исходный текст</label><span class="st-gap"></span>'+
         button('undo','Отменить последнее действие','undo')+button('clear','Очистить',null,'Очистить')+
         button('example','Вставить пример',null,'Пример')+'</div>'+
         '<textarea id="ty-original" aria-label="Исходный текст" placeholder="Напишите или вставьте текст" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>'+
         '<div class="ty-row ty-stat"><span title="С учётом пробелов" class="ty-chars"></span><span class="st-gap"></span>'+button('paste','Вставить из буфера обмена',null,'Вставить')+'</div></section>'+
+      '<div class="ty-split" role="separator" aria-controls="ty-source" aria-label="Размер исходного текста" '+
+        'tabindex="0" title="Перетащите границу. Двойной щелчок или Enter — поровну"></div>'+
       '<section class="ty-page ty-right"><div class="ty-row"><strong>Результат</strong><span class="st-gap"></span>'+
         button('spaces','Показать неразрывные пробелы',null,'¶　Пробелы')+
         button('copy','Скопировать результат','copy','Скопировать','st-primary')+'</div>'+
@@ -107,6 +175,36 @@ export function mount(stage) {
   const {q,modal,toast} = ui;
   const cmd = name => q('[data-cmd="'+name+'"]');
   compactTools(q('.ty-writer-bar'),cmd);
+  // Reuse the toolbar commands so selection and the worker's disabled state
+  // stay in sync while a second sheet is open above the tools.
+  let tools;
+  const more=cmd('tools');
+  more.setAttribute('aria-haspopup','dialog');
+  more.setAttribute('aria-expanded','false');
+  more.onclick=()=>{
+    tools=modal('Инструменты','<div class="ty-tools"></div>');
+    more.setAttribute('aria-expanded','true');
+    const list=tools.querySelector('.ty-tools');
+    const restore=['rules','case','symbols'].map(id=>{
+      const control=cmd(id), slot=document.createComment(id);
+      control.replaceWith(slot);
+      control.setAttribute('aria-haspopup','dialog');
+      control.classList.add('sheet-action');
+      list.append(control);
+      return ()=>{
+        control.classList.remove('sheet-action');
+        control.removeAttribute('aria-haspopup');
+        slot.replaceWith(control);
+      };
+    });
+    list.addEventListener('click',event=>event.target.closest('button')?.focus({preventScroll:true}),true);
+    tools.addEventListener('st-dismiss',()=>{
+      restore.forEach(putBack=>putBack());
+      more.setAttribute('aria-expanded','false');
+      tools=null;
+    },{once:true});
+  };
+  const disconnectSplit=connectSplit(q('.ty-pages'));
   const input = q('#ty-original'), output = q('.ty-output'), total = q('.ty-total');
   const profile = q('[name=profile]'), language = q('[name=language]');
   let revision=0, catalog, worker, delay, busy=false, pending=false, previous=null, result=null, visible=false;
@@ -305,9 +403,10 @@ export function mount(stage) {
       worker.addEventListener('message',apply);
       worker.postMessage({op:'case',revision,text:input.value.slice(from,to),mode});
       sheet.dismiss();
+      tools?.dismiss();
     });
   };
-  cmd('symbols').onclick=()=>openSymbols(ui,catalog,insertion);
+  cmd('symbols').onclick=()=>openSymbols(ui,catalog,text=>{tools?.dismiss();insertion(text)});
   profile.onchange=()=>{
     if(profile.value==='custom') {
       if(!catalog){profile.value=settings.profile;return;}
@@ -322,6 +421,7 @@ export function mount(stage) {
   function editRules(initial=settings) {
     if(!catalog)return;
     rulesDialog(ui,catalog,initial,draft=>{
+      tools?.dismiss();
       custom=draft;
       settings=custom;
       profile.value='custom';
@@ -331,7 +431,7 @@ export function mount(stage) {
   }
   cmd('rules').onclick=()=>editRules();
   start();
-  return {destroy(){clearTimeout(delay);worker?.terminate();ui.destroy()}};
+  return {destroy(){disconnectSplit();clearTimeout(delay);worker?.terminate();ui.destroy()}};
 }
 
 function makeCustom(catalog, settings){
@@ -367,8 +467,12 @@ function rulesDialog({modal}, catalog, settings, apply){
   const bar=document.createElement('div');
   bar.className='ty-row ty-actions';
   sheet.append(bar);
-  bar.innerHTML='<span class="ty-enabled"></span><span class="st-gap"></span>'+
-    button('cancel','Отмена',null,'Отмена')+button('apply','Применить',null,'Применить','st-primary');
+  const close=sheet.querySelector('.sheet-close');
+  bar.innerHTML='<span class="ty-enabled"></span>'+
+    (close?'':'<span class="st-gap"></span>'+button('cancel','Отмена',null,'Отмена'))+
+    button('apply','Применить',null,'Применить','st-primary');
+  if(close)close.before(bar.querySelector('.ty-enabled'));
+  else q('[data-cmd=cancel]').onclick=sheet.dismiss;
   function tally(){q('.ty-enabled').textContent='Включено · '+Object.values(draft.rules).filter(Boolean).length}
   const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/\s+/gu,' ').trim();
   function filter(){
@@ -402,7 +506,6 @@ function rulesDialog({modal}, catalog, settings, apply){
     }
   };
   q('.ty-groups').onchange=e=>{draft.rules[e.target.value]=e.target.checked;tally()};
-  q('[data-cmd=cancel]').onclick=sheet.dismiss;
   q('[data-cmd=apply]').onclick=()=>{
     draft.exceptions=notes.value.split('\n').map(s=>s.trim()).filter(Boolean);
     if(draft.exceptions.length>200 || draft.exceptions.some(s=>/\s/.test(s)||[...s].length>60)){

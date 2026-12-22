@@ -5,7 +5,7 @@ import {sets} from './collections.js';
 import {workshop} from './workshop.js';
 import {fetchPalettes,describe,similar,filters,styles,sourceLink} from './catalog.js';
 import {pickers} from './controls.js';
-import {studioWindow} from './studio-windows.js';
+import {studioWindow,touchLayout} from './studio-windows.js';
 import {namesFor} from './names.js';
 import {lch,gamut,cie,fromCie,hsb,fromHSB,blend} from './spaces.js';
 import {current,read,write,valid,normalize,clamp,format,rgb,hex,hsl,fromHSL,cmyk,contrast,fixContrast,ink,mix,methods,generate,extract} from './color.js';
@@ -66,6 +66,27 @@ export function mount(stage){
     btn('library','Библиотека','library','Библиотека')+'</div></div><div class="pal-board"></div></div>'+
     '<div class="st-shade" hidden></div><div role="status" class="st-toast" hidden></div></div>';
   const root=stage.firstElementChild,$=s=>root.querySelector(s),board=$('.pal-board'),body=$('.pal-body'),shade=$('.st-shade');
+  // Keep the actual controls, their disabled states and keyboard order when
+  // changing layout. Only the swatch board scrolls between the two bars.
+  const main=$('.pal-main'),commands=$('.pal-commands');
+  const create=$('[data-cmd=generate]'),back=$('[data-cmd=undo]'),forward=$('[data-cmd=redo]');
+  const more=$('[data-cmd=tools]'),divider=more.nextElementSibling;
+  const bottom=document.createElement('div');
+  bottom.className='st-bar pal-bottom';
+  function arrange(){
+    if(touchLayout.matches){
+      commands.append(more);
+      bottom.append(back,forward,create);
+      body.append(bottom);
+    }else if(bottom.isConnected){
+      main.prepend(create);
+      commands.prepend(back,forward);
+      divider.before(more);
+      bottom.remove();
+    }
+  }
+  arrange();
+  touchLayout.addEventListener('change',arrange,{signal});
   const menu=pickers(root,signal);
   body.addEventListener('click',e=>e.target.closest('button')?.focus({preventScroll:true}),true);
   const [scheme,formatSelect]=root.querySelectorAll('select');
@@ -471,9 +492,6 @@ export function mount(stage){
         (i===3?icon('heart'):'')+labels[i]+'</button>').join('')+'</div><div role="tabpanel" id="pal-results"></div>',true);
     el.parentElement.classList.add('pal-browser');
     const tabs=el.firstElementChild,content=el.lastElementChild;
-    const heading=el.parentElement.querySelector('.st-head h3');
-    heading.insertAdjacentHTML('afterend',btn('source','О каталоге','info'));
-    const source=heading.nextElementSibling;
     function selectTab(tab){
       menu.close();
       for(const button of tabs.querySelectorAll('[role=tab]')){
@@ -485,21 +503,20 @@ export function mount(stage){
           else if(button.offsetLeft+button.offsetWidth>tabs.scrollLeft+tabs.clientWidth)tabs.scrollLeft=button.offsetLeft+button.offsetWidth-tabs.clientWidth+4;
         }
       }
-      source.hidden=tab!==4;source.setAttribute('aria-expanded','false');
-      populate(tab,content,source);
+      populate(tab,content);
     }
     selectTab(initial);
     disposeDialog=connectCaseTabs(tabs,button=>selectTab(+button.dataset.cmd.slice(3)));
   }
-  function populate(tab,el,source){
+  function populate(tab,el){
     const projects=[...new Set(saved.map(i=>i.project).filter(Boolean))],collections=[...new Set(saved.map(i=>i.collection).filter(Boolean))];
     const filter=(label,choices)=>'<select aria-label="'+label+'">'+options(choices.map(escapeText))+'</select>';
-    el.innerHTML=(tab===4?'<div class="pal-source" hidden>'+sourceLink+btn('refresh','Обновить','reset','Обновить')+'</div>':'')+
-      '<div class="pal-filter"><input type="search" aria-label="Поиск по библиотеке" placeholder="Название, тег или HEX">'+
+    const credit=tab===4?'<div class="pal-source">'+sourceLink+btn('refresh','Обновить','reset','Обновить')+'</div>':'';
+    el.innerHTML='<div class="pal-filter"><input type="search" aria-label="Поиск по библиотеке" placeholder="Название, тег или HEX">'+
       filter('Цвет',filters)+filter('Стиль',styles)+filter('Сортировка',['По порядку','Похожие','Светлее','Темнее','По имени'])+
       (!tab&&projects.length?filter('Проект',['Все проекты',...projects]):'')+
       (!tab&&collections.length?filter('Коллекция',['Все коллекции',...collections]):'')+'</div>'+
-      '<div class="pal-results"><div class="pal-library"></div><div class="pal-more"></div></div>';
+      '<div class="pal-results"><div class="pal-library"></div><div class="pal-more"></div>'+credit+'</div>';
     menu.enhance(el);
     const input=el.querySelector('input'),grid=$('.pal-library'),more=$('.pal-more');
     compactSearch(el.querySelector('.pal-filter'),input);
@@ -549,11 +566,7 @@ export function mount(stage){
       if(result.offline)toast(result.colors.length?'Без сети · сохранённая копия':'Нет связи · локальные подборки');
       refresh();
     }
-    if(tab===4){
-      const about=el.querySelector('.pal-source');
-      source.onclick=()=>{about.hidden=!about.hidden;source.setAttribute('aria-expanded',!about.hidden);};
-      about.querySelector('button').onclick=()=>{source.click();online(true);};
-    }else source.onclick=null;
+    if(tab===4)el.querySelector('[data-cmd=refresh]').onclick=()=>online(true);
     more.onclick=e=>{
       if(!e.target.closest('button'))return;
       const first=limit;limit+=24;refresh(false);
@@ -586,7 +599,7 @@ export function mount(stage){
         const remaining=(tab===0?saved:favorites).filter((_,k)=>k!==index);
         if(!write(tab===0?'saved':favoritesKey,remaining))return toast('Не удалось удалить из хранилища');
         if(tab===0)saved=remaining;else{favorites=remaining;render();}
-        populate(tab,el,source);
+        populate(tab,el);
       }
     };
     if(tab===4)online();else local();
@@ -657,6 +670,7 @@ export function mount(stage){
   }
   function tools(){
     const groups=[
+      ['Файл',[['save','Сохранить','save'],['export','Экспорт','export']]],
       ['Подбор',[['variations','Варианты','generate'],['dictionary','Словарь цветов','library'],['transition','Вставить переход','plus'],['scale','Шкала оттенков','shades'],['photo','Фото и коллаж','photo'],['gradient','Градиент','droplet'],['import','Вставить коды','copy']]],
       ['Просмотр и проверка',[['view','Примерить','view'],['adjust','Настройка цветов','tune'],['matrix','Контраст всех пар','grid'],['contrast','Контраст текста','contrast'],['blind','Цветовосприятие','view'],['zen','Только цвета','grid']]],
       ['Палитра',[['sort','По светлоте','shades'],['reverse','Обратный порядок','move'],['recent','История','undo']]]
@@ -665,6 +679,9 @@ export function mount(stage){
     const commands=[...el.querySelectorAll('[data-cmd]')].map(button=>[button,body.querySelector('.pal-top [data-cmd="'+button.dataset.cmd+'"]')]);
     function sync(){
       for(const [button,shortcut] of commands)button.hidden=!!shortcut?.getClientRects().length;
+      for(const list of el.querySelectorAll('.pal-list')){
+        list.hidden=list.previousElementSibling.hidden=!list.querySelector('button:not([hidden])');
+      }
     }
     const ramp=el.querySelector('[data-cmd=transition]');
     if(items.length===10){

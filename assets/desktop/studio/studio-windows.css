@@ -59,6 +59,7 @@
 .st-app .st-sheet {
   width:min(100%,560px); max-height:min(86dvh,calc(var(--sheet-height,100dvh) - 12px));
   padding-bottom:env(safe-area-inset-bottom); overscroll-behavior:contain;
+  outline:none;
 }
 .st-app .st-sheet > header.st-head {
   min-height:62px; padding:12px 10px 6px 20px; gap:6px; touch-action:none;
@@ -68,9 +69,20 @@
 }
 .st-app .st-sheet .sheet-close { flex:none; }
 .st-app .st-sheet .sheet-close:focus-visible { outline:2px solid var(--desk-focus); outline-offset:-4px; }
-/* WebKit cannot reliably blur content behind nested native dialogs. */
-@supports (-webkit-backdrop-filter:blur(1px)) or (font:-apple-system-body) {
-  .st-app .st-sheet { background:var(--dashboard-wash),var(--desk-surface); }
+.desktop[data-pointer-input] .st-app .st-sheet .sheet-close:focus-visible { outline:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .st-app .st-sheet[open]::backdrop { animation:studio-dim 180ms ease-out; }
+  .st-app .st-sheet[data-leaving]::backdrop { animation:studio-undim 190ms ease-in forwards; }
+  @keyframes studio-dim { from { opacity:0; } }
+  @keyframes studio-undim { to { opacity:0; } }
+}
+/* Nested menus use the same material and viewport limits as the first sheet. */
+.st-app dialog.st-sheet[open] {
+  background:linear-gradient(155deg,color-mix(in srgb,var(--desk-surface) 86%,transparent),color-mix(in srgb,var(--desk-chrome) 78%,transparent));
+}
+/* Keep a readable surface when the browser cannot sample the layer below. */
+@supports (not (backdrop-filter:blur(1px))) or (font:-apple-system-body) {
+  .st-app dialog.st-sheet[open] { background:var(--dashboard-wash),var(--desk-surface); }
 }
 .st-sheet .sheet-close svg { height:19px; width:19px; }
 .st-app .st-sheet > .st-content { margin:0; padding:2px 14px 16px; min-height:0; }
@@ -79,13 +91,17 @@
   max-height:none; padding:2px 12px 14px; border:none; border-radius:0; box-shadow:none;
   background:none; -webkit-backdrop-filter:none; backdrop-filter:none;
 }
-.st-app .st-sheet .pal-dropdown button { min-height:46px; font-size:15px; padding:10px 12px; }
+.st-app .st-sheet .pal-dropdown button {
+  min-height:46px; font-size:15px; font-weight:400; padding:10px 12px; border-radius:10px;
+}
+.st-app .st-sheet .pal-dropdown button[aria-selected=true] {
+  background:var(--desk-row-hover); box-shadow:var(--desk-row-stroke); font-weight:500;
+}
 .st-app .st-sheet .pal-dropdown small { font-size:13px; }
 .st-app .st-sheet > .ft-face-menu { height:min(66dvh,640px); }
 .st-app .st-sheet :is(input[type=search],textarea) { font-size:16px; }
 .st-app .st-sheet .ft-face-list [role=option] { min-height:48px; }
 .st-app .st-sheet:is(.ty-rules,.ty-symbol-library,.pal-browser) { height:82dvh; }
-.st-app .st-sheet .ty-actions { padding:8px 12px; }
 .st-app .st-sheet .ty-rule { min-height:44px; }
 .st-sheet .ty-rule-scroll { scroll-padding-block:5px; }
 .st-sheet .ty-rule-scroll .ty-rule { font-size:14px; }
@@ -93,19 +109,91 @@
 .st-app .st-sheet[data-short]:is(.ty-rules,.ty-symbol-library,.pal-browser) { height:calc(var(--sheet-height) - 6px); }
 .st-app .st-sheet[data-short] > header.st-head { min-height:49px; padding-block:5px 0; }
 .st-sheet[data-short] > header::before { top:4px; height:4px; }
-.st-app .st-sheet[data-short] .ty-actions { padding-block:4px; }
 .st-app .st-sheet[data-short] .ty-filter { padding-block:2px 6px; }
 .st-app .st-sheet[data-short] :is(.ty-inside,.st-content) { scroll-padding-block:8px; }
-.st-app .st-sheet[data-short]:is(.ty-rules,.ty-symbol-library) .ty-inside { display:block; overflow:auto; }
-.st-sheet[data-short] :is(.ty-rule-scroll,.sym-list) { overflow:visible; }
+/* On a short screen the whole body scrolls. Empty lists still fill its free space. */
+.st-app .st-sheet[data-short]:is(.ty-rules,.ty-symbol-library) .ty-inside { overflow:auto; }
+.st-sheet[data-short] :is(.ty-rule-scroll,.sym-list) { overflow:visible; flex:1 0 auto; }
 .st-app .st-sheet[data-short] > .ft-face-menu { padding-bottom:4px; }
 .st-sheet[data-short] .ft-face-tools { padding-block:0; }
 .st-sheet[data-low] .ft-face-tools { display:none; }
 .st-sheet[data-low] .ft-face-empty img { display:none; }
 .st-sheet[data-low] .ft-face-empty { height:auto; padding:8px; }
-.st-app .st-sheet.sheet-child[open] {
-  max-height:min(var(--stack-limit,82dvh),calc(var(--sheet-height,100dvh) - 6px));
-  background:var(--dashboard-wash),var(--desk-surface);
+
+/* Use the case menu's secondary heading for groups across the three tools. */
+.st-app :is(dialog.st-sheet,section.st-modal) :is(
+  .st-content > p:has(+ .pal-list,+ .pal-tones),
+  .ty-case-group h4,.ty-log h4,.ty-rule-scroll summary,.sym-list h3
+),
+.st-app .pal-dropdown > p,.st-app .ft-controls strong,.st-app .ft-rack-head > strong {
+  font:400 13px/1.35 var(--ui-font); letter-spacing:normal;
+  color:color-mix(in srgb,var(--desk-ink) 69%,var(--desk-surface));
 }
-.st-app .st-sheet[data-low] { overflow:auto; }
-.st-app .st-sheet[data-low] .ty-inside { flex:none; overflow:visible; }
+
+/* A sheet is already the surface. Keep its commands in a single list. */
+.st-app .st-sheet :is(.pal-list,.ty-tools,.ty-case-list) {
+  display:flex; flex-direction:column; gap:0;
+}
+/* These lists stay flat even when type.css loads after the palette. */
+.st-app dialog.st-sheet :is(.pal-list,.ty-tools,.ty-case-list) > button.st-btn {
+  justify-content:flex-start; text-align:left; gap:10px; min-height:46px; padding:8px 11px;
+  background:transparent; border:0; box-shadow:none; border-radius:10px; font-size:15px; font-weight:400;
+}
+.st-app .st-sheet :is(.pal-list,.ty-tools,.ty-case-list) > button.st-btn:is(:active,:focus-visible) {
+  background:var(--desk-row-hover);
+}
+.st-app .st-sheet .st-content:has(> .pal-list) { gap:0; }
+.st-app .st-sheet :is(.st-content > p:has(+ .pal-list),.ty-case-group h4) {
+  margin:0; padding:0 11px 4px;
+}
+.st-app .st-sheet .pal-list:not([hidden]) + p { margin-top:14px; }
+@media (hover:hover) and (pointer:fine) {
+  .st-app .st-sheet :is(.pal-list,.ty-tools,.ty-case-list) > button.st-btn:not(:disabled):hover {
+    background:var(--desk-row-hover);
+  }
+}
+
+/* Keep the action row visible while the content above it scrolls. */
+.st-app .st-sheet :is(.st-sheet-actions,.ty-actions,.pal-dialog-actions) {
+  display:flex; flex:none; align-items:center; flex-wrap:nowrap; gap:8px;
+  padding:8px 14px 10px; border-top:1px solid var(--desk-border);
+}
+.st-app .st-sheet :is(.st-sheet-actions,.ty-actions,.pal-dialog-actions) > .st-gap { display:none; }
+.st-app .st-sheet :is(.st-sheet-actions,.ty-actions,.pal-dialog-actions) > button.st-btn {
+  min-height:48px; min-width:48px; font-size:14px; padding-inline:14px;
+}
+.st-app .st-sheet :is(.st-sheet-actions,.ty-actions,.pal-dialog-actions) > button.st-primary {
+  flex:1; font-size:15px; font-weight:500;
+}
+.st-app .st-sheet :is(.st-sheet-actions,.pal-dialog-actions) > button:is([data-cmd=default],[data-cmd=reset],[data-cmd=flip],[data-cmd=label]) {
+  flex:0 0 48px; padding:0;
+}
+.st-app .st-sheet :is([data-cmd=default],[data-cmd=reset],[data-cmd=flip],[data-cmd=label]) span { display:none; }
+.st-app .st-sheet .ty-enabled { flex:none; font-size:12px; }
+.st-app .st-sheet .st-head:has(.ty-enabled) h3 { font-size:clamp(14px,4vw,16px); }
+.st-app .st-sheet:has(> .ft-end) > .ty-inside { padding:2px 14px 0; }
+.st-app .st-sheet:has(> .ft-end) label:last-child { margin-bottom:10px; }
+
+/* Palette handlers and form submission stay scoped to the scroll container. */
+.st-app .st-sheet .st-content:has(.pal-dialog-actions) {
+  padding-bottom:0; scroll-padding-bottom:72px;
+}
+.st-sheet .st-content form:has(.pal-dialog-actions) { display:contents; }
+.st-app .st-sheet .pal-dialog-actions {
+  position:sticky; bottom:0; z-index:1; margin-inline:-14px;
+  background:color-mix(in srgb,var(--desk-surface) 93%,transparent);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+}
+.st-app .st-sheet .pal-dialog-actions:not(:has(.st-primary:not([hidden]))) button { flex:1; }
+.st-app .st-sheet .pal-dialog-actions:has([data-cmd=fileCode]) button:not(.st-primary) { padding-inline:10px; }
+.st-app .st-sheet .st-content :is(.pal-select,.pal-formats .st-btn) { min-height:44px; }
+.st-app .st-sheet .st-content :is(input:not([type=checkbox],[type=range]),textarea) { font-size:16px; }
+.st-app .st-sheet:has(.pal-words) { height:82dvh; }
+.st-app .st-sheet .st-content:has(.pal-words) { flex:1; }
+.st-sheet .pal-words { overflow:auto; min-height:0; flex:1; align-content:start; }
+@media (max-width:360px) {
+  .st-app .st-sheet .pal-dialog-actions:has(.st-primary:not([hidden])) [data-cmd=matrix] span { display:none; }
+  .st-app .st-sheet .pal-dialog-actions button.st-btn { padding-inline:8px; }
+}
+.st-app .st-sheet[data-short] :is(.st-sheet-actions,.ty-actions,.pal-dialog-actions) { padding-block:4px; }
+.st-app .st-sheet[data-low] .ty-inside { overflow:auto; }

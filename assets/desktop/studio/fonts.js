@@ -69,11 +69,11 @@ export function mount(stage) {
         '</div></section>'+
       pairRack()+
     '</div><aside class="ft-controls" aria-label="Настройки пары">'+inspector(0)+inspector(1)+
-      '<div class="ft-swatches"><strong>Фон</strong><div class="ty-row">'+papers.map(([title,bg],i)=>
-        '<button style="--swatch:'+bg+'" title="'+title+'" aria-label="'+title+'" data-paper="'+i+'"></button>').join('')+'</div></div>'+
+      '<div class="ft-swatches"><strong>Фон</strong><div class="ty-row">'+papers.map(([title,bg,ink],i)=>
+        '<button style="--swatch:'+bg+';color:'+ink+'" title="'+title+'" aria-label="'+title+'" data-paper="'+i+'">'+icon('check')+'</button>').join('')+'</div></div>'+
       '<div class="ft-actions">'+button('swap','Поменять шрифты местами',null,'Поменять местами')+
-        '<div class="ty-row">'+button('reset','Сбросить настройки','reset','Сбросить')+
-        button('copy','Скопировать названия и параметры','copy','Скопировать')+'</div></div></aside></div>'+mobileActions());
+        button('reset','Сбросить настройки','reset','Сбросить')+
+        button('copy','Скопировать названия и параметры','copy','Скопировать')+'</div></aside></div>'+mobileActions());
   const {root,q,modal,toast}=ui;
   const btn=id=>q('[data-cmd="'+id+'"]'), field=name=>q('[name="'+name+'"]');
   const editors=[q('.ft-edit.ft-style0 textarea'),q('.ft-edit.ft-style1 textarea')];
@@ -91,11 +91,23 @@ export function mount(stage) {
       Number.isInteger(r.paper) && papers[r.paper]);
   }catch{}
 
-  const favorite=()=>saved.findIndex(r=>r.faces.every((name,i)=>name===faces[i]));
+  const favorite=(names=faces)=>saved.findIndex(r=>r.faces.every((name,i)=>name===names[i]));
   function save() {
     try{localStorage.setItem(savedKey,JSON.stringify(saved))}
     catch{toast('Избранное доступно до закрытия окна')}
     syncHeart();
+    tray.syncFavorites();
+  }
+  function toggleFavorite(pair,fixed=null){
+    const idx=favorite(pair.faces);
+    if(idx===-1){
+      // A catalog heart saves that card without changing the open specimen.
+      const current=pair.faces.every((name,i)=>name===faces[i]);
+      const values=pair.weights.map((value,i)=>current||fixed===i?weights[i]:value);
+      saved.unshift({faces:pair.faces.slice(),weights:values,sizes:fontSizes.slice(),paper:page});
+    }else saved.splice(idx,1);
+    if(!q('.ft-catalog-sheet'))toast(idx===-1?'Пара в избранном':'Пара удалена из избранного');
+    save();
   }
   function syncHeart(){
     const active=favorite()!==-1;
@@ -264,7 +276,7 @@ export function mount(stage) {
     anchor=fixed;
     render();
     q('.ft-catalog-sheet')?.dismiss();
-  },()=>{anchor=null});
+  },()=>{anchor=null},{has:names=>favorite(names)!==-1,toggle:toggleFavorite});
   function reset(){
     locks.fill(false);
     faces=[]; weights=[]; fontSizes=sizes();
@@ -357,7 +369,17 @@ export function mount(stage) {
   }
   btn('settings').onclick=()=>{
     const ranges=compare?[...q('.ft-options').querySelectorAll('.ft-range')]:[];
-    openPanel('Настройки шрифтов','ft-settings-sheet',[...ranges,q('.ft-controls')]);
+    const controls=q('.ft-controls'), actions=q('.ft-actions'), copy=btn('copy');
+    const sheet=openPanel('Настройки шрифтов','ft-settings-sheet',[...ranges,controls]);
+    // Keep actions outside the scrolling settings, even on short screens.
+    sheet.append(actions);
+    actions.classList.add('st-sheet-actions');
+    copy.classList.add('st-primary');
+    sheet.addEventListener('st-dismiss',()=>{
+      controls.append(actions);
+      actions.classList.remove('st-sheet-actions');
+      copy.classList.remove('st-primary');
+    },{once:true});
   };
   btn('catalog').onclick=()=>{
     const rack=q('.ft-rack');
@@ -368,8 +390,25 @@ export function mount(stage) {
   };
   const closeChooser=fontChooser(root,changeFace);
   const disconnectTabs=connectCaseTabs(q('.ft-switch'),tab=>switchMode(tab.dataset.cmd==='compare'));
+  // Keep the same picker and its keyboard position when switching layouts.
+  const options=q('.ft-options'), example=field('example');
+  function placeOptions(){
+    q(touchLayout.matches?'.ft-caption':'.ft-comparison').prepend(options);
+  }
+  placeOptions();
+  touchLayout.addEventListener('change',placeOptions);
   field('compareSize').oninput=field('compareWeight').oninput=render;
-  field('example').onchange=()=>{if(compare)renderSample()};
+  let appliedExample=example.value;
+  example.onchange=()=>{
+    if(touchLayout.matches && example.value==='own'){
+      // Keep the current sample until the user applies the edited text.
+      example.value=appliedExample;
+      editText();
+      return;
+    }
+    appliedExample=example.value;
+    if(compare)renderSample();
+  };
   btn('reset').onclick=reset;
   btn('swap').onclick=()=>{
     faces.reverse();
@@ -382,23 +421,18 @@ export function mount(stage) {
     const node=e.target.closest('[data-paper]');
     if(node){page=+node.dataset.paper;render()}
   };
-  btn('like').onclick=()=>{
-    const idx=favorite();
-    if(idx===-1){
-      saved.unshift({faces:faces.slice(),weights:weights.slice(),sizes:fontSizes.slice(),paper:page});
-      toast('Пара в избранном');
-    }else{
-      saved.splice(idx,1);
-      toast('Пара удалена из избранного');
-    }
-    save();
-  };
+  btn('like').onclick=()=>toggleFavorite({faces,weights});
   btn('saved').onclick=()=>{
     const sheet=modal('Избранные пары','<div class="ft-favorites"></div>');
     const list=sheet.querySelector('.ft-favorites');
     function show(){
       list.replaceChildren();
-      if(!saved.length)list.textContent='Нажмите на сердце рядом с образцом, чтобы сохранить пару.';
+      if(!saved.length){
+        list.innerHTML='<div class="folder-empty" role="status">'+
+          '<div class="ft-empty-art" aria-hidden="true"><img src="/assets/desktop/icons/glass-fonts.svg" alt="">'+icon('heart')+'</div>'+
+          '<strong>Пока нет избранных пар</strong><p>Нажмите на сердце у образца или в каталоге, чтобы сохранить пару.</p></div>';
+        return;
+      }
       saved.forEach((r,i)=>{
         const row=document.createElement('div');
         row.className='ty-row';
@@ -423,7 +457,7 @@ export function mount(stage) {
           saved.splice(i,1);save();show();
           // Rebuilding the list removes the focused row. Escape must still
           // reach this panel, even when the last favorite has been deleted.
-          const next=list.children[Math.min(i,saved.length-1)]?.lastElementChild;
+          const next=list.querySelectorAll('[data-cmd=remove]')[Math.min(i,saved.length-1)];
           (next || sheet.querySelector('.sheet-close,.lights .red')).focus({preventScroll:true});
         };
         row.prepend(choose);
@@ -435,11 +469,12 @@ export function mount(stage) {
   btn('copy').onclick=()=>ui.copy(faces.map((face,i)=>
     (compare?'Шрифт '+(i+1):i?'Текст':'Заголовок')+' — '+face+', '+
     (compare?field('compareSize').value:fontSizes[i])+' px, '+(compare?comparisonWeight(i):weights[i])).join('\n'));
-  btn('edit').onclick=()=>{
+  btn('edit').onclick=editText;
+  function editText(){
     const editingCompare=compare;
     const sheet=modal('Свой текст',(editingCompare?'':'<label>Заголовок<textarea rows="2"></textarea></label>')+
       '<label>Текст<textarea rows="6"></textarea></label><div class="ty-row ft-end">'+
-      button('default','Вернуть пример','reset','Пример')+'<span class="st-gap"></span>'+
+      button('default','Сбросить текст к примеру','reset','Пример')+'<span class="st-gap"></span>'+
       button('show','Применить текст',null,'Применить','st-primary')+'</div>',true);
     const fields=[...sheet.querySelectorAll('textarea')];
     const fill=values=>fields.forEach((el,i)=>el.value=values[i]);
@@ -449,8 +484,9 @@ export function mount(stage) {
     sheet.querySelector('[data-cmd=show]').onclick=()=>{
       if(editingCompare){
         compareText=fields[0].value;
-        field('example').value='own';
-        field('example').dispatchEvent(new Event('change',{bubbles:true}));
+        appliedExample=example.value='own';
+        example.dispatchEvent(new Event('input',{bubbles:true}));
+        renderSample();
       }else{
         const values=fields.map(el=>el.value);
         demo=values.every((value,i)=>value===initial[i]);
@@ -459,7 +495,7 @@ export function mount(stage) {
       }
       sheet.dismiss();
     };
-  };
+  }
   reset();
-  return {destroy(){tray.destroy();closeChooser();disconnectTabs();ui.destroy()}};
+  return {destroy(){touchLayout.removeEventListener('change',placeOptions);tray.destroy();closeChooser();disconnectTabs();ui.destroy()}};
 }
