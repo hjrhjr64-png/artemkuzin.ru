@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="glass" x2=".28" y2="1">
+      <stop stop-color="#eadcff"/><stop offset=".14" stop-color="#b08fff"/>
+      <stop offset=".43" stop-color="#8055ff"/><stop offset=".91" stop-color="#4321b2"/>
+      <stop offset="1" stop-color="#9f88ff"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".66" y2=".84">
+      <stop stop-color="#fff"/><stop offset=".42" stop-color="#a4baff" stop-opacity=".04"/>
+      <stop offset=".85" stop-color="#b6a4ff" stop-opacity=".3"/><stop offset="1" stop-color="#f8eeff"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#fefbff"/><stop offset="1" stop-color="#d5cdff"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".1" y2="1">
+      <stop stop-color="#128fff"/><stop offset=".62" stop-color="#80e9ff"/><stop offset="1" stop-color="#fcfdef"/>
+    </linearGradient>
+    <linearGradient id="peak" x2=".12" y2="1">
+      <stop stop-color="#5069ff"/><stop offset="1" stop-color="#142180"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".74" y2=".8">
+      <stop stop-color="#86ffe6"/><stop offset=".62" stop-color="#01d7c6"/><stop offset="1" stop-color="#009499"/>
+    </linearGradient>
+    <filter id="blur" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <clipPath id="frame"><rect x="29" y="23" width="38" height="46" rx="5"/></clipPath>
+    <path id="arrow" d="M12 41h10v-6q0-3 2.5-1.6l12 11.2q2.2 2.4 0 4.8l-12 11.2Q22 62 22 59v-6H12q-2 0-2-2v-8q0-2 2-2Z"/>
+    <g id="pair"><use href="#arrow"/><use href="#arrow" transform="translate(96) scale(-1 1)"/></g>
+  </defs>
+  <rect x="11" y="13" width="74" height="77" rx="20" fill="#29135f" opacity=".36" filter="url(#blur)"/>
+  <rect x="6" y="6" width="84" height="82" rx="21" fill="url(#glass)" stroke="#7457e3"/>
+  <rect x="9" y="9" width="78" height="76" rx="18" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <path d="M11 46V27Q12 11 30 11h37q13 0 17 13Q44 27 11 57" fill="#fff" opacity=".2"/>
+  <rect x="25" y="22" width="46" height="55" rx="9" fill="#1b0c6d" filter="url(#blur)"/>
+  <rect x="25" y="19" width="46" height="55" rx="9" fill="url(#pearl)" stroke="#fff"/>
+  <g clip-path="url(#frame)">
+    <rect x="29" y="23" width="38" height="46" fill="url(#sky)"/>
+    <circle cx="41" cy="34" r="6.4" fill="#fff599"/>
+    <path fill="url(#peak)" d="m27 65 25-27q2-2 4 .5L72 58v16H27Z"/>
+    <path fill="#fff" d="m45 45 7-7q2-2 4 .5l7 8-7-2-3 3-3-4Z"/>
+    <path fill="url(#hill)" d="M22 64 37 50q3-3 6 0L70 74H22Z"/>
+    <path d="M27 41q18-11 43-12V22H27Z" fill="#fff" opacity=".2"/>
+  </g>
+  <use href="#pair" y="3" fill="#1a096e" filter="url(#blur)"/>
+  <use href="#pair" y="1.7" fill="#ad9afa"/>
+  <use href="#pair" fill="url(#pearl)" stroke="#fff" stroke-width="1.2"/>
+  <path d="M13 21q4-11 17-11h25M85 61v8q-1 11-11 14" stroke="#fff" opacity=".86" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+  <circle cx="18" cy="15" r="3" fill="#fff"/>
+</svg>

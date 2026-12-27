@@ -1,0 +1,33 @@
+/* Stack labels independently of the width available to the inspector. */
+.cm-app .cm-options .cm-choice {
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:8px;
+}
+.cm-app .cm-options .cm-choice .pal-select {
+  width:100%; min-height:44px; padding-inline:14px; justify-content:space-between; gap:10px;
+}
+.cm-app .cm-options .cm-dims input { margin-top:8px; width:100%; }
+.cm-app .cm-options .cm-section { gap:16px; }
+.cm-app .cm-range {
+  grid-template-columns:minmax(0,1fr) 58px; gap:6px 10px;
+}
+.cm-app .cm-range > span { grid-column:1/-1; }
+.cm-app .cm-range input[type=range] { grid-column:1; grid-row:2; }
+.cm-app .cm-range input[type=number] { grid-column:2; grid-row:2; }
+.cm-app .cm-format-label { display:block; font-size:13px; margin-bottom:6px; }
+.cm-app .cm-row { align-items:end; }
+.cm-app .cm-side .cm-quality { align-self:center; }
+.cm-app .cm-side:not(.is-original) .cm-quality:has(.cm-range) { align-self:end; }
+.cm-app .cm-side .cm-range input[type=number] { height:36px; }
+@media (pointer:coarse),(max-width:680px) {
+  .cm-app .cm-format-label { font-size:14px; }
+  .cm-app .cm-side .cm-range input[type=number] { height:44px; }
+}
+/* Quality remains in each scrollable inspector on a short portrait screen. */
+@container practice (max-width:679px) and (431px <= height < 575px) {
+  .cm-app .cm-side .cm-quality { display:none; }
+  .cm-app .cm-inspector .cm-section:has(> .cm-quick:only-child),
+  .cm-app .cm-inspector .cm-quick { display:flex; }
+  .cm-app .cm-inspector .cm-section:has(> .cm-quick:only-child) + .cm-section {
+    border-top:1px solid var(--desk-border);
+  }
+}
