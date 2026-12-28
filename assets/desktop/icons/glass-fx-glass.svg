@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+ <defs>
+  <linearGradient id="glass" x2=".28" y2="1"><stop stop-color="#a3ffff"/><stop offset=".36" stop-color="#3399ff"/><stop offset=".91" stop-color="#3e1ed3"/><stop offset="1" stop-color="#3399ff"/></linearGradient>
+  <linearGradient id="rim" x2=".6" y2=".84"><stop stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".04"/><stop offset=".85" stop-color="#a3ffff" stop-opacity=".35"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="pearl" x2=".12" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#a3ffff"/></linearGradient>
+  <filter id="soft" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="2.1"/></filter>
+  <g id="mark"><rect x="19" y="33" width="9" height="28" rx="4.5"/><rect x="31" y="24" width="9" height="46" rx="4.5"/><rect x="43" y="18" width="9" height="58" rx="4.5"/><rect x="55" y="24" width="9" height="46" rx="4.5"/><rect x="67" y="33" width="9" height="28" rx="4.5"/></g>
+ </defs>
+ <rect x="11" y="13" width="74" height="77" rx="20" fill="#3e1ed3" opacity=".39" filter="url(#soft)"/>
+ <rect x="6" y="6" width="84" height="82" rx="21" fill="url(#glass)" stroke="#3e1ed3" stroke-opacity=".62"/>
+ <rect x="9" y="9" width="78" height="76" rx="18" fill="none" stroke="url(#rim)" stroke-width="4"/>
+ <path d="M11 46V27Q12 11 30 11h37q13 0 17 13Q44 27 11 57" fill="#fff" opacity=".19"/>
+ <use href="#mark" y="4" fill="#3e1ed3" filter="url(#soft)"/>
+ <use href="#mark" fill="url(#pearl)"/>
+ <path d="M14 30q0-16 17-16h7M59 83h7q15 0 17-15" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,4 +1,4 @@
-import {studioSheet} from './studio-windows.js';
+import {studioSheet,dismissPopover} from './studio-windows.js';
 import {hsb,fromHSB} from './spaces.js';
 import {hex,rgb,normalize} from './color.js';
 
@@ -68,7 +68,7 @@ export function colorPanels(root,signal){
       events.abort();
       active=null;
       if(sheet){sheet.close();sheet.remove()}
-      body.remove();
+      dismissPopover(body);
       trigger.setAttribute('aria-expanded','false');
       if(!signal.aborted && field.isConnected){
         preview(accept?value:initial);
@@ -128,7 +128,7 @@ export function colorPanels(root,signal){
     apply.onclick=()=>close(true,true);
     body.onkeydown=e=>{
       if(e.isComposing)return;
-      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true)}
+      if(!sheet && e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true)}
       if(e.key==='Enter' && e.target.matches('input')){e.preventDefault();apply.click()}
       if(!sheet && e.key==='Tab' && ((e.shiftKey && e.target===hue) || (!e.shiftKey && e.target===(apply.disabled?cancel:apply)))){
         e.preventDefault();close(true);

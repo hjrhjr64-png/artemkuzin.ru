@@ -1,0 +1,74 @@
+/* Converter fields share Studio's picker and its mobile sheet. */
+.cv-app .cv-field:not([hidden]) {
+  display:grid;
+  min-width:0;
+  gap:8px;
+  text-align:left;
+  font-weight:500;
+  font-size:13px;
+  line-height:18px;
+}
+.cv-app .pal-select,
+.cv-app .cv-opts input:not([type=range]) {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding-inline:14px 12px;
+  border-radius:var(--st-field-radius);
+  font-weight:450;
+  font-size:14px;
+}
+.cv-app .pal-select:disabled {opacity:.55;cursor:default}
+.cv-app .pal-select span {min-width:0}
+.cv-app .cv-opts input:not([type=range]) {background:var(--desk-field)}
+.cv-app .cv-opts input::placeholder {color:var(--desk-muted);opacity:1}
+.cv-app .cv-opts {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));
+  gap:18px 22px;
+  padding:20px;
+  margin-top:18px;
+}
+.cv-app .cv-opts label {min-width:0;gap:8px;line-height:18px}
+.cv-app .cv-opts label:only-child {max-width:320px}
+.cv-app .cv-opts .cv-range {width:auto}
+.cv-app .cv-opts input[type=range] {height:40px}
+.cv-app .cv-home,.cv-app .cv-scroll {overflow-y:auto;scroll-padding-block:16px}
+.cv-app .cv-opts :is(input,button) {scroll-margin-block:8px}
+
+.cv-preset {max-width:100%}
+
+.cv-preset .cv-field {width:clamp(128px,16cqw,170px)}
+.cv-app .cv-preset .pal-select {min-height:44px;font-size:13px}
+.cv-app .cv-preset p {margin-block:14px 22px}
+.cv-preset > div > svg,.cv-output [data-cmd=settings] {align-self:end}
+.cv-preset > div > svg {margin-bottom:12px}
+.cv-app .cv-field {width:100%}
+.cv-app .cv-field .pal-select {border-radius:var(--st-field-radius)}
+.cv-app .cv-output .pal-select:not([aria-expanded=true],:hover) {box-shadow:inset 0 0 0 1px var(--desk-border)}
+.cv-app .cv-field .pal-select,.cv-app .cv-filter .pal-select,.cv-app .cv-batch .pal-select {display:flex;justify-content:space-between}
+.cv-app .cv-field span,.cv-app .pal-select span {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cv-app .cv-preset .cv-field {width:clamp(123px,16cqw,163px)}
+.cv-app .cv-opts label {display:grid;grid-template-rows:auto 1fr;align-self:start;align-items:center}
+.cv-app .cv-opts label:only-child {max-width:340px}
+.cv-app .cv-opts .cv-range {grid-template-columns:minmax(0,1fr) auto}
+.cv-app .cv-opts .pal-select {justify-content:space-between}
+@container practice (width < 720px) {
+  .cv-app .cv-opts {gap:16px;padding:14px}
+  .cv-app .cv-opts label:only-child {max-width:none}
+  .cv-app .cv-preset .cv-field {width:min(36cqw,150px)}
+  .cv-app .cv-preset .pal-select {font-size:14px;padding-inline:11px 9px}
+}
+@media (pointer:coarse),(max-width:680px) {
+  .cv-app .cv-opts input:not([type=range]) {min-height:44px;font-size:16px}
+  .cv-app .cv-opts input[type=range],.cv-app .pal-select {min-height:44px}
+}
+@container practice (max-height:370px) and (min-width:480px) {
+  .cv-app .cv-preset > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .cv-app .cv-preset > div > svg {display:none}
+  .cv-app .cv-preset {width:100%;margin-bottom:10px}
+  .cv-app .cv-preset [data-cmd=reset] {top:0;right:0;min-width:44px;min-height:44px}
+  .cv-app .cv-preset .cv-field {width:100%}
+  .cv-app .cv-preset .pal-select {padding-inline:9px 6px;gap:4px}
+  .cv-app .cv-opts {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}

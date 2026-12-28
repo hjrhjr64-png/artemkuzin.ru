@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="glass" x2=".06" y2=".995">
+      <stop stop-color="#88f8ff"/><stop offset=".18" stop-color="#20cfff"/><stop offset=".4" stop-color="#0f95f6"/>
+      <stop offset=".83" stop-color="#066fe6"/><stop offset=".955" stop-color="#177ffa"/><stop offset="1" stop-color="#9bf9ff"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#c1ffff"/><stop offset=".26" stop-color="#7fefff"/><stop offset=".57" stop-color="#2883f2"/>
+      <stop offset=".89" stop-color="#2abaff"/><stop offset="1" stop-color="#6cfaff"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2=".25" y2="1">
+      <stop stop-color="white"/><stop offset=".54" stop-color="#fbfaff"/><stop offset="1" stop-color="#c9dbf2"/>
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop stop-color="#fff"/><stop offset=".31" stop-color="#aeffff"/><stop offset="1" stop-color="#befcff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <radialGradient id="spark">
+      <stop stop-color="white"/><stop offset=".19" stop-color="#eaffff"/><stop offset=".56" stop-color="#3aefff" stop-opacity=".47"/>
+      <stop offset="1" stop-color="#14ebff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.85"/>
+    </filter>
+    <g id="mark">
+      <g transform="rotate(-45)">
+        <rect x="-6.9" y="-24" width="13.8" height="48" rx="3" fill="url(#pearl)" stroke="#fff" stroke-width=".6"/>
+        <path d="M-6.7-17h5m-5 5.7h3m-3 5.7h5m-5 11.2h5m-5 5.7h3m-3 5.7h5" stroke="#2888d4" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M6-20v40" stroke="#bbc9e3" opacity=".8"/>
+      </g>
+      <g transform="rotate(45)">
+        <path d="M-5.8-14v29l5 9q.8 1.4 1.6 0l5-9v-29zM-5.8-17v-3q0-4 4-4h3.6q4 0 4 4v3z" fill="#bdd8f1" stroke="#1871c4" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M-5.8-14v29l5 9q.8 1.4 1.6 0l5-9v-29zM-5.8-17v-3q0-4 4-4h3.6q4 0 4 4v3z" fill="url(#pearl)"/>
+        <path d="M-4.8 14v-27h3.1v27z" fill="#fff"/>
+        <path d="M2-14h3.9v29L2 13.5z" fill="#a2c2e6" opacity=".65"/>
+        <path d="m-2.5 20 1.7 4q.8 1.4 1.6 0l1.7-4z" fill="#4286cb"/>
+      </g>
+    </g>
+    <path id="folder" d="M5 46Q4 36 14 36h17q5 0 7 3 2 3 6 3h37q11 0 10 10l-5 28q-1 9-11 9H21q-10 0-11-9Z"/>
+    <clipPath id="cut"><use href="#folder"/></clipPath>
+  </defs>
+  <path d="M10 72V20Q10 7 23 7h20q6 0 9 5l3 4Q58 21 63 21h14q9 0 9 10v43Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.6"/>
+  <path d="M12 40V20Q12 10 24 10h19q5 0 8 5m26 9q6 0 6 8v29" fill="none" stroke="#0365cb" stroke-width="2.8" filter="url(#soft)"/>
+  <path d="M15 22q0-10 10-10h18q3 0 4 2H27q-9 0-12 8Z" fill="url(#shine)"/>
+  <path d="m25 54 3-24q.5-6 7-7l37-7q6-1 6 6l-1 31Z" fill="url(#pearl)" stroke="#eaf4ff" stroke-width="1.5"/>
+  <path d="M31 49q0-15 9-16l35-5q7-1 7 6v17Z" fill="#a0a3bc" filter="url(#soft)"/>
+  <path d="m33 50 2-10q1-5 6-5l35-5q6-1 6 5v17Z" fill="url(#pearl)" stroke="#fff"/>
+  <use href="#folder" y="2.3" fill="#0b49a2" opacity=".6" filter="url(#soft)"/>
+  <use href="#folder" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.8"/>
+  <g clip-path="url(#cut)">
+    <use href="#folder" fill="none" stroke="#004dcc" stroke-width="6" filter="url(#soft)"/>
+    <use href="#folder" transform="translate(48 62) scale(.93 .89) translate(-48 -62)" fill="none" stroke="#85ffff" stroke-width="2.7" opacity=".84" filter="url(#soft)"/>
+    <path d="M9 49q0-9 8-9h13q3 0 4 2H19q-7 0-10 7Z" fill="url(#shine)"/>
+    <path d="M8 49l2 14m30-21q2 2 6 2h34q7 0 8 5M15 85q3 2 7 2h52q6 0 8-3" stroke="#acf9ff" stroke-width="1" fill="none"/>
+    <path d="M72 46H81Q86 46 86 52q-3-5-14-6Z" fill="#deffff"/>
+    <path d="M16 81q0 3 6 3h52q4 0 7-4" stroke="white" stroke-width="2" fill="none" filter="url(#soft)"/>
+    <path d="M16 81l3 2m59 0 3-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="18" cy="82" rx="8" ry="6" fill="url(#spark)"/>
+    <ellipse cx="79" cy="82" rx="8" ry="6" fill="url(#spark)"/>
+  </g>
+  <use href="#mark" transform="translate(49.1 67.7) scale(.858)" filter="url(#shadow)" opacity=".4"/>
+  <use href="#mark" transform="translate(48 65) scale(.858)"/>
+</svg>

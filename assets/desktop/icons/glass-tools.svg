@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="glass" x2=".06" y2=".995">
+      <stop stop-color="#88f8ff"/><stop offset=".18" stop-color="#20cfff"/><stop offset=".4" stop-color="#0f95f6"/>
+      <stop offset=".83" stop-color="#066fe6"/><stop offset=".955" stop-color="#177ffa"/><stop offset="1" stop-color="#9bf9ff"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#c1ffff"/><stop offset=".26" stop-color="#7fefff"/><stop offset=".57" stop-color="#2883f2"/>
+      <stop offset=".89" stop-color="#2abaff"/><stop offset="1" stop-color="#6cfaff"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2=".25" y2="1">
+      <stop stop-color="white"/><stop offset=".54" stop-color="#fbfaff"/><stop offset="1" stop-color="#c9dbf2"/>
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop stop-color="#fff"/><stop offset=".31" stop-color="#aeffff"/><stop offset="1" stop-color="#befcff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <radialGradient id="spark">
+      <stop stop-color="white"/><stop offset=".19" stop-color="#eaffff"/><stop offset=".56" stop-color="#3aefff" stop-opacity=".47"/>
+      <stop offset="1" stop-color="#14ebff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.85"/>
+    </filter>
+    <g id="mark">
+      <g transform="rotate(-45)">
+        <rect x="-6.9" y="-24" width="13.8" height="48" rx="3" fill="url(#pearl)" stroke="#fff" stroke-width=".6"/>
+        <path d="M-6.7-17h5m-5 5.7h3m-3 5.7h5m-5 11.2h5m-5 5.7h3m-3 5.7h5" stroke="#2888d4" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M6-20v40" stroke="#bbc9e3" opacity=".8"/>
+      </g>
+      <g transform="rotate(45)">
+        <path d="M-5.8-14v29l5 9q.8 1.4 1.6 0l5-9v-29zM-5.8-17v-3q0-4 4-4h3.6q4 0 4 4v3z" fill="#bdd8f1" stroke="#1871c4" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M-5.8-14v29l5 9q.8 1.4 1.6 0l5-9v-29zM-5.8-17v-3q0-4 4-4h3.6q4 0 4 4v3z" fill="url(#pearl)"/>
+        <path d="M-4.8 14v-27h3.1v27z" fill="#fff"/>
+        <path d="M2-14h3.9v29L2 13.5z" fill="#a2c2e6" opacity=".65"/>
+        <path d="m-2.5 20 1.7 4q.8 1.4 1.6 0l1.7-4z" fill="#4286cb"/>
+      </g>
+    </g>
+    <path id="folder" d="M7.5 30Q7.5 15 21 15h18q4.4 0 7.4 4.4 2.8 4 7 4H77q12 0 12 12v34Q89 82 76 82H20Q7.5 82 7.5 69z"/>
+    <clipPath id="cut"><use href="#folder"/></clipPath>
+  </defs>
+  <use href="#folder" y="2.3" fill="#0b49a2" opacity=".62" filter="url(#soft)"/>
+  <use href="#folder" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.5"/>
+  <g clip-path="url(#cut)">
+    <use href="#folder" fill="none" stroke="#004dcc" stroke-width="7" filter="url(#soft)"/>
+    <use href="#folder" transform="translate(48 48) scale(.93 .9) translate(-48 -48)" fill="none" stroke="#85ffff" stroke-width="2.6" opacity=".72" filter="url(#soft)"/>
+    <path d="M13 30Q13 19 24 19h12q4.4 0 6 3H27q-10 0-14 8Z" fill="url(#shine)"/>
+    <path d="M9 49V33m38-9q2 2 7 2h24q7 0 8 7M14 78q3 2 7 2h53q6 0 9-3" stroke="#a8f8ff" stroke-width="1.1" fill="none"/>
+    <path d="M68 28H79Q84 28 84 34q-3-5-16-6Z" fill="#deffff"/>
+    <path d="M14 74q0 3 6 3h54q6 0 9-5" stroke="white" stroke-width="2" fill="none" filter="url(#soft)"/>
+    <path d="M13 74l4 2m62 0 3-2M9.3 42v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="15" cy="75" rx="8" ry="6" fill="url(#spark)"/>
+    <ellipse cx="81" cy="75" rx="8" ry="6" fill="url(#spark)"/>
+  </g>
+  <use href="#mark" transform="translate(49.1 56.3) scale(.96)" filter="url(#shadow)" opacity=".4"/>
+  <use href="#mark" transform="translate(48 53.6) scale(.96)"/>
+</svg>

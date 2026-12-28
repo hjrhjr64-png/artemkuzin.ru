@@ -1,0 +1,18 @@
+PBM–JBIG standalone file converter, licensed under GPL version 2 or later.
+Includes unmodified JBIG-KIT 2.2 libjbig by Markus Kuhn.
+Original distribution: https://www.cl.cam.ac.uk/~mgk25/jbigkit/
+The terms are in COPYING.txt alongside this notice.
+Complete corresponding source for pbm-jbig.wasm is provided alongside it:
+source/jbig.c.txt
+source/jbig.h.txt
+source/jbig_ar.c.txt
+source/jbig_ar.h.txt
+source/tool.c.txt
+source/stdlib.h.txt
+source/string.h.txt
+source/assert.h.txt
+source/build.sh.txt
+Run sh build.sh.txt inside source using LLVM clang with wasm32 and wasm-ld.
+The standalone worker.js file is itself the source for the browser command.
+It receives a single file as a Blob through postMessage and returns a Blob
+containing the converted file, or null on failure. No private device API.

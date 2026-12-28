@@ -78,7 +78,7 @@ function matchesSearch(item,query){
 // badges keep their own originals from the library.
 const shortcutArt = new Map([
   ['design-games','design-games'], ['about','card'],
-  ['cases','work'], ['profile','profile'], ['goodies','goodies'], ['resources','resources'],
+  ['cases','work'], ['profile','profile'], ['goodies','goodies'], ['tools','tools-open'], ['resources','resources'],
   ['certificates','certificates'], ['letters','letters'], ['thanks','thanks'], ['team','team'],
   ['archive-browser','browser'], ['cv','resume'], ['showreel-2025','showreel-2025'], ['showreel-2023','showreel-2023'],
   ['dribbble','dribbble'], ['behance','behance'], ['music','music'], ['channel','channel'],
@@ -99,7 +99,7 @@ function placeShortcutArt(slot,key,desktop=false) {
   const name=shortcutArt.get(key);
   if(!name)return false;
   const img=shortcutImage(desktop,'shortcut-art');
-  const file='glass-'+name+'.webp';
+  const file='glass-'+name+(key==='tools'?'.svg':'.webp');
   const original='/assets/desktop/icons/'+file;
   if(desktop && smallShortcuts.has(key)){
     img.sizes='64px';
@@ -172,6 +172,7 @@ function fileLink(item, desktop=false, huge=false, shelf=false){
   link.append(icon,label);
   return link;
 }
+const primaryFolders=['cases','profile','goodies','tools','design-games','resources'];
 function folderArtwork(key,opened=true,desktop=false) {
   if(key==='svyaz-call')return art('cases/svyaz.png','folder-art');
   if(key==='trash')return art('glass-trash.webp','folder-art');
@@ -180,7 +181,7 @@ function folderArtwork(key,opened=true,desktop=false) {
   const icon=element('span','folder-art folder-icon '+key);
   icon.setAttribute('aria-hidden','true');
   placeShortcutArt(icon,key,desktop);
-  if(['cases','profile','goodies','design-games','resources'].includes(key)){
+  if(primaryFolders.includes(key)){
     icon.classList.add('foldable');
     icon.toggleAttribute('data-open',opened);
   }
@@ -207,20 +208,19 @@ const desktopItems = [
   ['dribbble',2,0], ['behance',3,0], ['music',3,2], ['channel',0,4],
   ['hh',3,1], ['linkedin',2,1], ['goodies',3,'middle'],
   ['pet-game',4,'bottom'], ['design-games',0,'bottom'], ['paper-toss',1,'bottom'],
-  ['palette',2,'middle'], ['lab',5,'middle'], ['typograph',2,'tools'], ['fonts',3,'tools'],
-  ['compressor',5,'tools']
+  ['tools',2,'middle']
 ];
 const mobileGroups = [
   ['cases','profile','archive-browser'],
   ['cv','channel','music'],
   ['dribbble','behance','linkedin'],
   ['hh','showreel-2025','showreel-2023'],
-  ['goodies','palette','typograph','fonts','compressor','lab'],
+  ['goodies','tools'],
   ['design-games','paper-toss','pet-game']
 ].flat();
 const mobileOrder = new Map(mobileGroups.map((key,index) => [key,index]));
 const freePositions=[[12,12],[12,30],[12,48],[12,66],[28,47],[37,20],
-  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84],[58,18],[64,72],[46,27],[63,88],[29,70]];
+  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84],[58,18]];
 const defaultShortcuts = new Set(desktopItems.map(([key])=>key));
 const shortcutKey = node => node.dataset.file || node.dataset.folder;
 const shortcutStorage = 'desktop-shortcuts';
@@ -429,7 +429,6 @@ function arrangeDesktop() {
       node.style.setProperty('--x',columns[column] || '50%');
       const top = row==='bottom' ? 'calc(100% - 44px)'
         : row==='middle' ? 'var(--utility-center)'
-        : row==='tools' ? 'calc(var(--utility-center) + var(--row-step))'
         : 'calc(var(--first-row) + '+(row ?? 3)+' * var(--row-step))';
       node.style.setProperty('--y',top);
     }
@@ -776,7 +775,7 @@ function createFinder(){
       ...items.map(item=>{
         const file=useShowcase && item.id==='about'
           ? {...item,image:'/assets/desktop/media/avatars/first-frame.webp'} : item;
-        const useIcon=folder==='resources' || folder==='goodies' || (item.id==='about' && !useShowcase);
+        const useIcon=folder==='resources' || folder==='goodies' || folder==='tools' || (item.id==='about' && !useShowcase);
         const node=fileLink(file,false,preferences.view==='huge',useIcon);
         if(folder==='design-games'){
           node.title=item.title;
@@ -874,7 +873,7 @@ function createFinder(){
   }
   const disconnectTabs=connectCaseTabs(tabs,tab=>open(tab.dataset.category,tab));
   const sidebar=dialog.querySelector('.sidebar');
-  for(const key of ['cases','profile','goodies','design-games','resources'])sidebar.append(folderButton(key));
+  for(const key of primaryFolders)sidebar.append(folderButton(key));
   const bin=folderButton('trash');
   const glyph=element('span','bin-art trash-glyph');glyph.setAttribute('aria-hidden','true');
   bin.firstElementChild.replaceWith(glyph);
@@ -1028,11 +1027,14 @@ function openAppWindow(item,origin){
   const app=item.id==='typograph' ? import('./studio/typograph.js')
     : item.id==='fonts' ? import('./studio/fonts.js')
     : item.id==='compressor' ? import('./studio/compressor/compressor.js')
+    : item.id==='converter' ? import('./studio/converter/converter.js')
+    : item.effect ? import('./studio/graphics/graphics.js').then(module=>module.prepare(item.effect))
     : tool ? import('./studio/palette.js')
     : paper ? import('./paper-toss.js') : import('./design-practice.js');
   // Keep the shared studio rules before type.css even when the compressor opens first.
   const styles=gameStyles(typeTool ? 'type' : tool ? 'studio' : paper ? 'paper' : 'practice');
-  const extraStyles=item.id==='compressor' ? gameStyles('compressor') : null;
+  const extraStyles=item.effect ? gameStyles('graphics')
+    : ['compressor','converter'].includes(item.id) ? gameStyles(item.id) : null;
   const ready=Promise.all([app,styles,extraStyles]).then(([module])=>{
     if(!exercises.has(panel))return;
     const instance=tool ? module.mount(stage) : paper ? module.mountPaper(stage) : module.mountPractice(stage,item.id);
@@ -1651,7 +1653,7 @@ const menus={
     ['Обо мне',()=>openFile('about'),null,null,art('glass-card.webp','folder-art')],
     ['Резюме',()=>openFile('cv'),null,null,art('glass-resume.webp','folder-art')],
     folderEntry('certificates'),folderEntry('team'),
-    null,folderEntry('goodies'),folderEntry('resources'),folderEntry('cases'),
+    null,folderEntry('goodies'),folderEntry('tools'),folderEntry('resources'),folderEntry('cases'),
     null,
     ['Написать в Telegram',()=>openFile('telegram'),null,null,art('glass-telegram.webp','folder-art')],
     ['Скопировать почту',()=>copyText(library.get('email').href.slice(7)),null,null,art('glass-mail.webp','folder-art')]
@@ -1737,7 +1739,7 @@ function openDesktopSheet(origin) {
       works:openWorksSheet,
       favorites:control=>actionSheet('Избранное',control,favoriteEntries()),
       folders:control => actionSheet('Все папки', control, [
-        ...['cases','profile','certificates','team','goodies','design-games','resources','trash'].map(folderEntry)
+        ...['cases','profile','certificates','team','goodies','tools','design-games','resources','trash'].map(folderEntry)
       ]),
       view:control => actionSheet(foremost()?.dataset.finderRoot?'Вид папки':'Расположение ярлыков', control, menus.view())
     };
@@ -1910,7 +1912,7 @@ function firstFolderPreviews(){
   const items=[...library.values()];
   const covers=caseProjects.slice(0,8).map(item=>item.icon || item.thumbnail || item.image);
   const games=items.filter(item=>inGroup(item,'design-games')).slice(0,6);
-  const extras=items.filter(item=>item.group==='goodies');
+  const extras=items.filter(item=>inGroup(item,'goodies') || inGroup(item,'tools'));
   return [
     ...covers.filter(src=>src?.endsWith('.webp')),
     ...[...games,...extras].map(item=>item.icon).filter(Boolean),

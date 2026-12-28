@@ -3,6 +3,20 @@ import {toolbarIcon} from '../toolbar-icons.js';
 export const touchLayout=matchMedia('(pointer:coarse), (max-width:680px)');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 
+// Retire floating desktop panels immediately for keyboard and pointer input.
+export function dismissPopover(panel){
+  if (reduce.matches || !panel.isConnected) {panel.remove();return}
+  panel.inert=true;
+  panel.setAttribute('aria-hidden','true');
+  panel.style.pointerEvents='none';
+  const style=getComputedStyle(panel);
+  const exit=panel.animate([
+    {opacity:style.opacity,transform:style.transform},
+    {opacity:0,transform:'translateY(-3px) scale(.99)'}
+  ],{duration:130,easing:'ease-out'});
+  exit.onfinish=exit.oncancel=()=>panel.remove();
+}
+
 // Keep each sheet in its app's DOM for delegated events and inherited tokens.
 // The native top layer escapes window clipping and makes lower layers inert.
 function fitSheet(sheet){

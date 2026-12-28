@@ -7,7 +7,7 @@ const catalogTitles = new Map([
 ]);
 export const groups = new Map([
   ['design-games','Дизайн-игры'],
-  ['cases','Работы'], ['goodies','Ништяки'], ['all','Все проекты'], ['web',webCategory], ['interface',webCategory], ['graphic','Графический дизайн'],
+  ['cases','Работы'], ['goodies','Ништяки'], ['tools','Инструменты'], ['all','Все проекты'], ['web',webCategory], ['interface',webCategory], ['graphic','Графический дизайн'],
   ['profile','Про меня'], ['certificates','Сертификаты'], ['team','Домашняя команда'], ['resources','Мои ресурсы'], ['trash','Корзина'], ['dribbble-folder','Dribbble'], ['behance-folder','Behance'], ['letters','Рекомендательные письма'], ['thanks','Благодарности']
 ]);
 export const caseCategories = ['all','web','graphic'];
@@ -154,13 +154,25 @@ export async function loadLibrary() {
   const icons='/assets/desktop/icons/';
   // The catalog controls visibility on the desktop, in Finder and in search.
   add({id:'palette',title:'Палитра',description:'Подбор цветов, контраст, палитры из фотографий и экспорт',
-    group:'goodies',kind:'tool',href:'/cases-desktop#file=palette',icon:icons+'glass-palette.webp'});
+    group:'tools',kind:'tool',href:'/cases-desktop#file=palette',icon:icons+'glass-palette.webp'});
   add({id:'typograph',title:'Типограф',description:'Оформление текста, кавычки, тире и пробелы по правилам «Текстом»',
-    group:'goodies',kind:'tool',href:'/cases-desktop#file=typograph',icon:icons+'glass-typograph.svg'});
+    group:'tools',kind:'tool',href:'/cases-desktop#file=typograph',icon:icons+'glass-typograph.svg'});
   add({id:'fonts',title:'Шрифты',description:'Шрифтовые пары, примерка своего текста и сравнение кириллицы',
-    group:'goodies',kind:'tool',href:'/cases-desktop#file=fonts',icon:icons+'glass-fonts.svg'});
+    group:'tools',kind:'tool',href:'/cases-desktop#file=fonts',icon:icons+'glass-fonts.svg'});
   add({id:'compressor',title:'Сжиматель',description:'Сжатие изображений, изменение размера и сравнение форматов в браузере',
-    group:'goodies',kind:'tool',href:'/cases-desktop#file=compressor',icon:icons+'glass-compressor.svg'});
+    group:'tools',kind:'tool',href:'/cases-desktop#file=compressor',icon:icons+'glass-compressor.svg'});
+  add({id:'converter',title:'Конвертер',description:'Преобразование PDF, документов, таблиц, изображений, аудио и видео в браузере',
+    group:'tools',kind:'tool',href:'/cases-desktop#file=converter',icon:icons+'glass-converter.svg'});
+  for(const [effect,title,description] of [
+    ['kinetic','Кинетика','Кинетическая типографика, анимация текста и экспорт GIF'],
+    ['inflate','Надувной текст','Объёмные буквы с разными материалами, PNG и 3D-модель GLB'],
+    ['fabric','Фактура','Девять фактур для фото, от вязки и вышивки до бисера и мозаики'],
+    ['glass','Стекло','Девять видов стекла для фото, от рифлёного и матового до линз, капель и льда'],
+    ['dither','Дизеринг','Девять видов растра для фото, двухцветные и четырёхцветные палитры, цвета фото']
+  ]){
+    const id='fx-'+effect;
+    add({id,title,description,effect,group:'tools',kind:'tool',href:'/cases-desktop#file='+id,icon:icons+'glass-'+id+'.svg'});
+  }
   add({id:'pet-game',title:'Лови мяч!',group:'apps',kind:'game',href:'/cases-desktop#file=pet-game',
     icon:icons+'glass-game.svg',description:'Игра с Эйвой, Жорой и Басом. Сколько точных передач получится за 45 секунд?'});
   add({id:'paper-toss',title:'В корзину!',group:'apps',kind:'game',href:'/cases-desktop#file=paper-toss',

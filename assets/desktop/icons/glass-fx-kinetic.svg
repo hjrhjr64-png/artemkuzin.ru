@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+ <defs>
+  <linearGradient id="glass" x2=".28" y2="1"><stop stop-color="#ffcf89"/><stop offset=".36" stop-color="#ff6513"/><stop offset=".91" stop-color="#db2310"/><stop offset="1" stop-color="#ff6513"/></linearGradient>
+  <linearGradient id="rim" x2=".6" y2=".84"><stop stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".04"/><stop offset=".85" stop-color="#ffcf89" stop-opacity=".35"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="pearl" x2=".12" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#ffcf89"/></linearGradient>
+  <filter id="soft" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="2.1"/></filter>
+  <g id="mark"><path d="M25 29Q37 35 48 27T71 25V36Q63 33 55 37V68L42 73V42Q32 44 25 40Z"/>
+   <path d="M28 52Q31 54 36 53M28 62Q31 64 36 63M61 46Q66 44 70 46M61 56Q66 54 70 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+ </defs>
+ <rect x="11" y="13" width="74" height="77" rx="20" fill="#db2310" opacity=".39" filter="url(#soft)"/>
+ <rect x="6" y="6" width="84" height="82" rx="21" fill="url(#glass)" stroke="#db2310" stroke-opacity=".62"/>
+ <rect x="9" y="9" width="78" height="76" rx="18" fill="none" stroke="url(#rim)" stroke-width="4"/>
+ <path d="M11 46V27Q12 11 30 11h37q13 0 17 13Q44 27 11 57" fill="#fff" opacity=".19"/>
+ <use href="#mark" y="4" fill="#db2310" filter="url(#soft)"/>
+ <use href="#mark" fill="url(#pearl)"/>
+ <path d="M14 30q0-16 17-16h7M59 83h7q15 0 17-15" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

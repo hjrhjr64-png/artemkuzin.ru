@@ -86,7 +86,7 @@
 .cm-app .cm-range input[type=range] { width:100%; min-width:0; margin:0; padding:0; accent-color:var(--ui-accent); cursor:pointer; }
 .cm-app :is(.cm-range,.cm-dims) input[type=number] {
   width:100%; min-width:0; padding:5px 6px; height:32px; text-align:center; font-variant-numeric:tabular-nums;
-  border-radius:9px; background:var(--desk-field); border:1px solid var(--desk-border); appearance:textfield;
+  border-radius:var(--st-field-radius); background:var(--desk-field); border:1px solid var(--desk-border); appearance:textfield;
 }
 .cm-app input::-webkit-inner-spin-button { appearance:none; }
 .cm-app :is(input,summary,.cm-presets button):focus-visible { outline:2px solid var(--desk-focus); outline-offset:1px; }
@@ -105,7 +105,7 @@
 .cm-options .cm-other { display:grid; gap:4px; }
 .cm-options .cm-dims .st-btn { flex:none; align-self:flex-end; background:var(--desk-field); box-shadow:inset 0 0 0 1px var(--desk-border); }
 .cm-options .cm-dims [aria-pressed=true] { color:var(--desk-accent-ink); background:var(--desk-row-hover); }
-.cm-app .cm-options :is(.cm-dims,.cm-range) input[type=number] { height:36px; border-radius:12px; }
+.cm-app .cm-options :is(.cm-dims,.cm-range) input[type=number] { height:36px; }
 .cm-app .cm-options .cm-dims .st-btn { min-height:36px; }
 @container practice (max-width:639px) {
   .cm-inspector:not([hidden]) { position:absolute; inset:0 0 0 auto; width:min(300px,100%); z-index:2; box-shadow:var(--desk-popover-shadow); }
@@ -113,14 +113,6 @@
 .cm-toggle,.cm-choice { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:24px; }
 .cm-choice .pal-select { max-width:100%; min-width:0; gap:4px; padding-inline:9px; }
 .cm-toggle { cursor:pointer; }
-.cm-toggle input[type=checkbox] {
-  flex:none; appearance:none; width:34px; height:21px; padding:2px!important; margin:0;
-  border-radius:40px!important; background:color-mix(in srgb,var(--sub) 40%,transparent)!important;
-  border:0!important; cursor:pointer;
-}
-.cm-toggle input[type=checkbox]::before { content:""; display:block; height:17px; width:17px; border-radius:50%; background:white; box-shadow:0 1px 3px #0002; }
-.cm-toggle input[type=checkbox]:checked { background:var(--ui-accent)!important; }
-.cm-toggle input[type=checkbox]:checked::before { transform:translateX(13px); }
 .cm-toggle input[type=color] { padding:0!important; height:28px; width:34px; cursor:pointer; }
 .cm-options .cm-range { grid-template-columns:1fr 60px; gap:0 8px; }
 .cm-options .cm-range input[type=range] { grid-column:1; grid-row:2; height:22px; }
@@ -306,7 +298,7 @@
 }
 @media (pointer:coarse),(hover:none),(max-width:680px) {
   .cm-app .cm-zoom-tools .st-btn { min-width:44px; min-height:44px; }
-  .cm-app .cm-zoom input[type=text] { height:44px; }
+  .cm-app .cm-zoom input[type=text] { min-width:44px; height:44px; }
   .cm-app .cm-zoom input[type=text]:focus { font-size:16px; max-width:54px; }
   .cm-zoom-tools { bottom:8px; }
   .cm-view { margin-bottom:64px; }
@@ -405,7 +397,7 @@
   .cm-app .st-sheet .cm-presets .st-btn { min-height:44px; font-size:13px; }
   .cm-app .cm-other .st-btn { font-size:15px; padding-inline:8px; }
   .cm-app .cm-other svg { width:19px; }
-  .cm-app .cm-options .pal-select { font-size:15px; }
+  .cm-app .cm-options .pal-select { font-size:14px; }
   .cm-app .cm-options .cm-dims .st-btn { min-width:44px; min-height:44px; }
   .cm-app .cm-options :is(.cm-dims,.cm-range) input[type=number] { height:44px; }
   .cm-section summary { font-size:15px; }

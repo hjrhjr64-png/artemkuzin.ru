@@ -5,9 +5,9 @@ import {png} from './exports.js';
 
 export function collage(dialog,photo,picks,colors){
   const el=dialog('Коллаж и фильтры','<canvas class="pal-collage"></canvas><div class="st-row pal-collage-actions">'+
-    '<select aria-label="Цвета коллажа">'+options(['Из снимка','Моя палитра'])+'</select>'+
-    '<select aria-label="Расположение">'+options(['Снизу','Справа','Только фото'])+'</select>'+
-    '<select aria-label="Обработка">'+options(['Оригинал','Дуотон','Карта градиента','Постеризация','Чёрно-белый'])+'</select>'+
+    '<div class="pal-field">Цвета коллажа<select aria-label="Цвета коллажа">'+options(['Из снимка','Моя палитра'])+'</select></div>'+
+    '<div class="pal-field">Расположение<select aria-label="Расположение">'+options(['Снизу','Справа','Только фото'])+'</select></div>'+
+    '<div class="pal-field">Обработка<select aria-label="Обработка">'+options(['Оригинал','Дуотон','Карта градиента','Постеризация','Чёрно-белый'])+'</select></div>'+
     '<i class="st-gap"></i>'+dialogActions(button('collagePNG','Сохранить PNG','export','PNG','st-primary'),
       button('flip','Развернуть палитру','move','Развернуть'),
       button('label','Показать или скрыть коды','grid','Коды','is-on'))+'</div>',true);

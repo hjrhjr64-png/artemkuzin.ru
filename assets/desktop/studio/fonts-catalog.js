@@ -1,5 +1,5 @@
 import {compactSearch} from './compact-search.js';
-import {studioSheet} from './studio-windows.js';
+import {studioSheet,dismissPopover} from './studio-windows.js';
 import {toolbarIcon} from '../toolbar-icons.js';
 import {catalog,family,loadFamily,weightFor} from './font-library.js';
 
@@ -57,7 +57,7 @@ export function fontChooser(root,choose) {
     const {trigger,menu,events}=active;
     events.abort();
     if(active.sheet){active.sheet.close();active.sheet.remove()}
-    menu.remove();
+    dismissPopover(menu);
     trigger.setAttribute('aria-expanded','false');
     active=null;
     if(focus)trigger.focus({preventScroll:true});
@@ -72,7 +72,7 @@ export function fontChooser(root,choose) {
     menu.innerHTML='<div class="ft-face-find"><input type="search" autocomplete="off" spellcheck="false" '+
       'aria-label="Поиск шрифта" placeholder="Поиск шрифта" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="'+id+'">'+
       '<button type="button" aria-label="Очистить поиск" hidden></button></div>'+
-      '<div class="ft-face-tools"><span role="status"></span><label class="ty-rule"><input type="checkbox">Кириллица</label></div>'+
+      '<div class="ft-face-tools"><span role="status"></span><label class="ty-rule"><input type="checkbox" role="switch">Кириллица</label></div>'+
       '<div class="ft-face-list" role="listbox" id="'+id+'" aria-label="Google Fonts"></div>';
     const input=menu.querySelector('input'), clear=menu.querySelector('button');
     const filter=menu.querySelector('[type=checkbox]'),count=menu.querySelector('[role=status]'),list=menu.lastElementChild;
@@ -209,7 +209,7 @@ export function fontChooser(root,choose) {
       if(!sheet && e.key==='Tab' && ((e.shiftKey && e.target===input)||(!e.shiftKey && e.target===last))){
         e.preventDefault();close(true);return;
       }
-      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true);return}
+      if(!sheet && e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true);return}
       if(e.target!==input)return;
       if(e.key==='Enter'){e.preventDefault();commit(cursor);return}
       if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){

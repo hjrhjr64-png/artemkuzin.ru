@@ -2,10 +2,10 @@ import {compactSearch} from './compact-search.js';
 import {contrast,generate,ink,methods,simulate} from './color.js';
 import {lab,lch,blend,dist} from './spaces.js';
 import {swatches} from './names.js';
-import {button as btn,action,dialogActions,strip,options} from './ui.js';
+import {rangeProgress,button as btn,action,dialogActions,strip,options} from './ui.js';
 import {paletteScale} from './controls.js';
 
-const select=(name,colors)=>'<select aria-label="'+name+'">'+options(colors)+'</select>';
+const select=(name,colors)=>'<div class="pal-field">'+name+'<select aria-label="'+name+'">'+options(colors)+'</select></div>';
 const weights=[50,100,200,300,400,500,600,700,800,900,950];
 
 export function workshop({items,method,dialog,change,close,copy,check,toast,replace,menu,librarySets}){
@@ -42,7 +42,7 @@ export function workshop({items,method,dialog,change,close,copy,check,toast,repl
     };
   }
   function scale(){
-    const el=dialog('Шкала оттенков','<div class="st-row">'+select('Исходный цвет',colors)+select('Код шкалы',['CSS','Tailwind','JSON'])+
+    const el=dialog('Шкала оттенков','<div class="st-row pal-setting">'+select('Исходный цвет',colors)+select('Код шкалы',['CSS','Tailwind','JSON'])+
       '</div><div class="pal-scale"></div><p>11 ступеней светлоты в OKLCH. Нажмите на оттенок, чтобы скопировать HEX.</p>'+
       dialogActions(action('copyScale','Скопировать шкалу')));
     const [base,format]=el.querySelectorAll('select');
@@ -60,7 +60,7 @@ export function workshop({items,method,dialog,change,close,copy,check,toast,repl
     };
   }
   function dictionary(){
-    const el=dialog('Словарь цветов','<div class="pal-filter"><input type="search" aria-label="Поиск цвета" placeholder="Название или HEX"><label>Заменить '+select('Заменить цвет',colors)+'</label></div>'+
+    const el=dialog('Словарь цветов','<div class="pal-filter"><input type="search" aria-label="Поиск цвета" placeholder="Название или HEX">'+select('Заменить цвет',colors)+'</div>'+
       '<p>Ближайшие к выбранному цвету показаны первыми. Нажмите на образец для замены.</p><div class="pal-words"></div>',true);
     const search=el.querySelector('input'),dest=el.querySelector('select'),list=el.lastElementChild;
     compactSearch(el.querySelector('.pal-filter'),search);
@@ -75,12 +75,13 @@ export function workshop({items,method,dialog,change,close,copy,check,toast,repl
   function transition(before=1){
     const limit=10-items.length;
     if(limit<=0)return toast('В палитре уже 10 цветов');
-    const el=dialog('Вставить переход','<div class="st-row"><span>Между цветами</span>'+select('Между цветами',colors.slice(1).map((c,i)=>colors[i]+' → '+c))+
-      '</div><div class="pal-ramp"></div><label class="pal-steps">Новые оттенки<input aria-label="Количество промежуточных цветов" type="range" min="1" max="'+limit+'" value="'+Math.min(3,limit)+'"><output></output></label>'+
+    const el=dialog('Вставить переход','<div class="st-row pal-setting">'+select('Между цветами',colors.slice(1).map((c,i)=>colors[i]+' → '+c))+
+      '</div><div class="pal-ramp"></div><label class="pal-range">Новые оттенки<input aria-label="Количество промежуточных цветов" type="range" min="1" max="'+limit+'" value="'+Math.min(3,limit)+'"><output></output></label>'+
       '<div class="pal-ramp-all"></div>'+dialogActions(action('applyRamp','Добавить')));
     const range=el.querySelector('input'),pair=el.querySelector('select'),apply=el.querySelector('[data-cmd=applyRamp]');
     let next;
     function paint(){
+      rangeProgress(range);
       const at=+pair.value+1,n=+range.value;
       const steps=Array.from({length:n},(_,k)=>({c:blend(colors[at-1],colors[at],(k+1)/(n+1)),lock:false}));
       next=[...items.slice(0,at),...steps,...items.slice(at)];

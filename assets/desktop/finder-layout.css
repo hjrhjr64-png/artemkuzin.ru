@@ -5,6 +5,7 @@
 .desktop .folder-icon.foldable:not([data-open]) > img,.desktop .dock .work-art > img { visibility:hidden; }
 .desktop .folder-icon.profile.foldable:not([data-open]) { background-position:97.95% 1.47%; }
 .desktop .folder-icon.goodies.foldable:not([data-open]) { background-position:2.37% 95.83%; }
+.desktop .folder-icon.tools.foldable:not([data-open]) { background:url("icons/glass-tools.svg") center/contain no-repeat; }
 .desktop .folder-icon.resources.foldable:not([data-open]) { background-position:97.95% 95.83%; }
 .desktop .folder-icon.design-games.foldable:not([data-open]) {
   filter:hue-rotate(60deg) brightness(1.05); --folder-mark:url("icons/game-badge.svg");
@@ -66,6 +67,16 @@
   .desktop .finder.maximized .files[data-view=large] .file-icon { width:120px; height:88px; }
   .desktop .finder.maximized .files[data-view=large] .file .filename { font-size:17px; }
   .desktop .finder.maximized .files[data-view=large] .type-badge { width:26px; height:26px; }
+}
+
+/* Keep the utilities and the five visual editors on separate rows at normal window width. */
+@media (min-width:681px) {
+  .desktop .finder:not(.maximized)[data-finder-root=tools] .files[data-view=large] { --file-column:122px; }
+}
+@media (max-width:375px) {
+  .desktop .finder:is([data-finder-root=tools],[data-finder-root=goodies]) .files[data-view=large] {
+    grid-template-columns:repeat(3,minmax(0,1fr)); padding-inline:6px; column-gap:2px;
+  }
 }
 
 .desktop .file-icon[data-kind^=practice-] .brand-tile {

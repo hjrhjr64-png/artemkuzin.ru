@@ -1,7 +1,7 @@
 import {colorPanels} from '../color-panel.js';
 import {pickers} from '../controls.js';
 import {studioSheet, touchLayout} from '../studio-windows.js';
-import {button} from '../ui.js';
+import {button,rangeProgress} from '../ui.js';
 import {markup} from './layout.js';
 import {viewer} from './viewer.js';
 import {hints} from './hints.js';
@@ -121,6 +121,7 @@ export function mount(stage) {
       sheet?.setAttribute('aria-label',heading.textContent);
     }
     menus.enhance(options);
+    options.querySelectorAll('input[type=range]').forEach(rangeProgress);
     colors(options);
     tips.settings(options);
     for (const el of options.querySelectorAll('details')) el.open=expanded.includes(el.dataset.section);
@@ -176,6 +177,7 @@ export function mount(stage) {
     side.edit.title='Настройки '+type+location;
     side.edit.setAttribute('aria-label',side.edit.title);
     side.slider.innerHTML=original?'':quality(state);
+    side.slider.querySelectorAll('input[type=range]').forEach(rangeProgress);
     tips.footer(side);
     if (active===side) paintOptions();
   }
@@ -326,8 +328,12 @@ export function mount(stage) {
       const control=options.querySelector('[name="'+name+'"]');
       focus(type==='select-one'?control?.nextElementSibling:control);
     } else {
-      for (const el of side.node.querySelectorAll('input[name="'+name+'"]')) if (el!==field) el.value=value;
-      if (active===side) for (const el of options.querySelectorAll('input[name="'+name+'"]')) if (el!==field) el.value=value;
+      for (const scope of active===side?[side.node,options]:[side.node]) {
+        for (const el of scope.querySelectorAll('input[name="'+name+'"]')) {
+          if (el!==field) el.value=value;
+          if (el.type==='range') rangeProgress(el);
+        }
+      }
     }
     update(side,type==='range'||type==='number'||type==='color'?220:0);
   }

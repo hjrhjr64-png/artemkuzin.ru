@@ -9,7 +9,7 @@ import {studioWindow,touchLayout} from './studio-windows.js';
 import {namesFor} from './names.js';
 import {lch,gamut,cie,fromCie,hsb,fromHSB,blend} from './spaces.js';
 import {current,read,write,valid,normalize,clamp,format,rgb,hex,hsl,fromHSL,cmyk,contrast,fixContrast,ink,mix,methods,generate,extract} from './color.js';
-import {button as btn,action,dialogActions,strip,options,escapeText,icon} from './ui.js';
+import {rangeProgress,button as btn,action,dialogActions,strip,options,escapeText,icon} from './ui.js';
 import {code,exportFile,png,download} from './exports.js';
 
 const pack=colors=>colors.map(c=>({c,lock:false}));
@@ -229,6 +229,7 @@ export function mount(stage){
     if(shade.hidden)returnTo=document.activeElement;
     const current=studioWindow(shade,body,title,html,wide,close);
     menu.enhance(current);
+    current.querySelectorAll('.pal-range input').forEach(rangeProgress);
     current.querySelector('button').focus({preventScroll:true});
     return current.querySelector('.st-content');
   }
@@ -242,15 +243,23 @@ export function mount(stage){
   }
   function editor(i){
     let c=items[i].c,mode=space==='HEX'?'HSL':space;
-    const el=dialog('Цвет '+(i+1),'<div class="pal-edit"><span class="pal-chip"></span><input aria-label="Код HEX" maxlength="7">'+(window.EyeDropper?btn('dropper','Взять цвет с экрана','droplet'):'')+'</div>'+
-      '<div class="pal-spectrum" role="application" aria-label="Насыщенность и яркость" tabindex="0"><i></i></div><input class="pal-hue" type="range" min="0" max="360" aria-label="Цветовой тон">'+
-      '<div class="st-row"><select aria-label="Модель цвета">'+Object.keys(limits).map(v=>'<option>'+v+'</option>').join('')+'</select><span class="pal-current"></span></div><div class="pal-channels"></div>'+
+    const el=dialog('Цвет '+(i+1),'<div class="pal-edit"><span class="pal-field"><span class="pal-current"></span><span class="pal-chip"></span></span><label class="pal-field">Код HEX<input aria-label="Код HEX" maxlength="7"></label>'+(window.EyeDropper?btn('dropper','Взять цвет с экрана','droplet'):'')+'</div>'+
+      '<div class="pal-field">Насыщенность и яркость<div class="pal-spectrum" role="application" aria-label="Насыщенность и яркость" tabindex="0"><i></i></div></div>'+
+      '<label class="pal-field">Цветовой тон<input class="pal-hue" type="range" min="0" max="360" aria-label="Цветовой тон"></label>'+
+      '<div class="pal-field">Модель цвета<select aria-label="Модель цвета">'+Object.keys(limits).map(v=>'<option>'+v+'</option>').join('')+'</select></div><div class="pal-channels"></div>'+
       '<div class="st-row pal-values"></div>'+dialogActions(action('apply','Готово')));
     const picker=$('.pal-chip'),field=el.querySelector('[aria-label="Код HEX"]'),channels=$('.pal-channels');
     const surface=$('.pal-spectrum'),hue=$('.pal-hue'),model=el.querySelector('select');
     let hueValue=hsb(c)[0],satValue,brightness;
     model.value=mode;menu.enhance(el);
     model.onchange=()=>{mode=model.value;setup();};
+    // Native focus scrolling can leave the last channel under the sticky actions.
+    channels.addEventListener('focusin',({target})=>{
+      if(!target.matches('input:focus-visible'))return;
+      requestAnimationFrame(()=>{
+        if(document.activeElement===target)target.scrollIntoView({block:'nearest'});
+      });
+    });
     function spectrum(){
       const [h,s,b]=hsb(c);
       if(b>0)satValue=s;
@@ -274,12 +283,18 @@ export function mount(stage){
       const minimum=j=>mode==='LAB'&&j>0?-128:0;
       const label=j=>mode==='OKLCH'?['L, %','C × 1000','H°'][j]:mode[j];
       const values=({HSL:hsl,RGB:rgb,CMYK:cmyk,HSB:hsb,LAB:cie,OKLCH:v=>{const [l,C,h]=lch(v);return [l*100,C*1000,h];}})[mode](c).map(Math.round);
-      channels.innerHTML=values.map((v,j)=>'<label>'+label(j)+'<input type="range" min="'+minimum(j)+'" max="'+limits[mode][j]+'" value="'+v+'"><input type="number" aria-label="'+label(j)+'" min="'+minimum(j)+'" max="'+limits[mode][j]+'" value="'+v+'"></label>').join('');
-      channels.querySelectorAll('label').forEach((row,j)=>{
+      channels.innerHTML=values.map((v,j)=>{
+        const bounds=' min="'+minimum(j)+'" max="'+limits[mode][j]+'" value="'+v+'"';
+        return '<div class="pal-channel"><label class="pal-field">'+label(j)+'<input type="range"'+bounds+'></label>'+
+          '<input type="number" aria-label="'+label(j)+'"'+bounds+'></div>';
+      }).join('');
+      channels.querySelectorAll('.pal-channel').forEach((row,j)=>{
         const fields=[...row.querySelectorAll('input')];
+        rangeProgress(fields[0]);
         row.oninput=e=>{
           values[j]=Math.max(minimum(j),Math.min(+e.target.value,limits[mode][j]));
           fields.find(input=>input!==e.target).value=values[j];
+          rangeProgress(fields[0]);
           c=mode==='LAB'?fromCie(...values):mode==='HSB'?fromHSB(...values):
             mode==='OKLCH'?gamut(values[0]/100,values[1]/1000,values[2]):mode==='HSL'?fromHSL(...values):mode==='RGB'?hex(values):hex(values.slice(0,3).map(v=>255*(1-v/100)*(1-values[3]/100)));
           preview();
@@ -332,11 +347,11 @@ export function mount(stage){
   }
   function adjust(){
     const el=dialog('Настроить палитру',strip(colors())+'<div class="pal-channels">'+['Тон','Насыщенность','Светлота','Контраст','Температура'].map((name,i)=>
-      '<label>'+name+'<input type="range" min="'+(i?-100:-180)+'" max="'+(i?100:180)+'" value="0"><output>0</output></label>').join('')+'</div>'+
+      '<label class="pal-range">'+name+'<input type="range" min="'+(i?-100:-180)+'" max="'+(i?100:180)+'" value="0"><output>0</output></label>').join('')+'</div>'+
       dialogActions(action('apply','Применить'),btn('reset','Сбросить','reset','Сбросить')));
     let next=items;
     function update(){
-      const [hue,sat,light,gain,warm]=[...el.querySelectorAll('input')].map(e=>{e.nextElementSibling.value=e.value;return +e.value;});
+      const [hue,sat,light,gain,warm]=[...el.querySelectorAll('input')].map(e=>{rangeProgress(e);e.nextElementSibling.value=e.value;return +e.value;});
       next=items.map(v=>{
         if(v.lock)return v;
         const [h,s,l]=hsl(v.c);
@@ -350,7 +365,7 @@ export function mount(stage){
     $('[data-cmd=apply]').onclick=()=>{close();change(next);};
   }
   function check(first=0,last=items.length-1){
-    const list=options(colors()),el=dialog('Контраст текста','<div class="st-row"><label>Текст <select>'+list+'</select></label><label>Фон <select>'+list+'</select></label>'+btn('swap','Поменять местами','move')+'</div><div class="pal-test"></div><div class="pal-result"></div>'+
+    const list=options(colors()),el=dialog('Контраст текста','<div class="st-row pal-setting pal-contrast"><div class="pal-field">Текст<select aria-label="Текст">'+list+'</select></div><div class="pal-field">Фон<select aria-label="Фон">'+list+'</select></div>'+btn('swap','Поменять местами','move')+'</div><div class="pal-test"></div><div class="pal-result"></div>'+
       dialogActions(btn('fix','Подобрать цвет текста для AA',null,'Подобрать для AA','st-primary'),btn('matrix','Контраст всех пар','grid','Все пары')));
     const [a,b]=el.querySelectorAll('select');
     a.value=String(first);b.value=String(last);
@@ -368,7 +383,7 @@ export function mount(stage){
   }
   function view(){
     const a=colors();
-    const el=dialog('Примерить палитру','<div class="st-row"><select aria-label="Пример">'+options(['Афиша','Приложение','Визитки'])+'</select><i class="st-gap"></i>'+btn('rotate','Сменить роли цветов','generate','Сменить роли')+'</div><div class="pal-samples"></div>',true);
+    const el=dialog('Примерить палитру','<div class="st-row pal-setting"><div class="pal-field">Пример<select aria-label="Пример">'+options(['Афиша','Приложение','Визитки'])+'</select></div>'+btn('rotate','Сменить роли цветов','generate','Сменить роли')+'</div><div class="pal-samples"></div>',true);
     function paint(){
       const [bg,accent]=a,fg=a.reduce((x,y)=>contrast(x,bg)>contrast(y,bg)?x:y);
       const example=el.querySelector('select').selectedIndex;
@@ -405,7 +420,7 @@ export function mount(stage){
     pasteIntoPhoto(image);
   },{signal});
   function photo(){
-    const el=dialog('Палитра из фото','<label class="pal-upload">'+icon('photo')+'Выберите или перетащите фото<small>Вставить из буфера · '+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ V':'Ctrl + V')+'</small><input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif"></label><p>Фото остаётся на устройстве. Нажмите на снимок, чтобы уточнить выбранный цвет.</p><canvas hidden></canvas><div class="pal-picks"></div><div class="st-row pal-photo-actions"><label>Цветов <input type="range" min="2" max="10" value="'+items.length+'"> <output>'+items.length+'</output></label>'+
+    const el=dialog('Палитра из фото','<label class="pal-upload">'+icon('photo')+'Выберите или перетащите фото<small>Вставить из буфера · '+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ V':'Ctrl + V')+'</small><input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif"></label><p>Фото остаётся на устройстве. Нажмите на снимок, чтобы уточнить выбранный цвет.</p><canvas hidden></canvas><div class="pal-picks"></div><div class="st-row pal-photo-actions"><label class="pal-range">Количество цветов<input type="range" min="2" max="10" value="'+items.length+'"> <output>'+items.length+'</output></label>'+
       dialogActions(action('apply','Применить'),btn('collage','Коллаж и фильтры','photo','Коллаж'))+'</div>');
     const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),input=el.querySelector('[type=file]'),range=el.querySelector('[type=range]'),apply=el.querySelector('[data-cmd=apply]');
     let picks=[],index=0,request=0;
@@ -432,6 +447,7 @@ export function mount(stage){
       compose.disabled=apply.disabled=!valid(picks);
     }
     function sample(){
+      rangeProgress(range);
       el.querySelector('output').value=range.value;
       if(canvas.hidden)return;
       const small=document.createElement('canvas'),g=small.getContext('2d');
@@ -605,7 +621,7 @@ export function mount(stage){
     if(tab===4)online();else local();
   }
   function exportPalette(){
-    const el=dialog('Экспорт палитры',strip(colors())+'<div class="pal-formats">'+['PNG','SVG','PDF','ASE'].map(v=>btn('file'+v,v,'export',v)).join('')+'</div><select aria-label="Формат экспорта">'+options(codes)+'</select><textarea readonly aria-label="Код палитры" rows="6"></textarea>'+
+    const el=dialog('Экспорт палитры',strip(colors())+'<div class="pal-formats">'+['PNG','SVG','PDF','ASE'].map(v=>btn('file'+v,v,'export',v)).join('')+'</div><div class="pal-field">Формат экспорта<select aria-label="Формат экспорта">'+options(codes)+'</select></div><label class="pal-field">Код палитры<textarea readonly aria-label="Код палитры" rows="6"></textarea></label>'+
       dialogActions(action('code','Скопировать'),btn('link','Скопировать ссылку',null,'Ссылка'),btn('fileCode','Скачать код','export','Код')));
     const select=el.querySelector('select'),area=el.querySelector('textarea');
     select.onchange=()=>area.value=code(colors(),codes[select.value]);select.onchange();
@@ -616,7 +632,7 @@ export function mount(stage){
   }
   function importText(){
     const el=dialog('Вставить коды','<p>Вставьте от 2 до 10 цветов в HEX, RGB или HSL. Можно вставить CSS или ссылку на палитру.</p>'+
-      '<textarea aria-label="Коды цветов" spellcheck="false" rows="4" placeholder="#14213D, #FCA311, #E5E5E5"></textarea>'+
+      '<label class="pal-field">Коды цветов<textarea aria-label="Коды цветов" spellcheck="false" rows="4" placeholder="#14213D, #FCA311, #E5E5E5"></textarea></label>'+
       '<div class="pal-parsed" aria-live="polite"></div>'+dialogActions(action('apply','Применить')));
     const area=el.querySelector('textarea'),apply=el.querySelector('[data-cmd=apply]');
     let next;
@@ -631,9 +647,9 @@ export function mount(stage){
   }
   function gradient(){
     const a=colors(),stops=a.map((c,i)=>Math.round(i/(a.length-1)*100));
-    const el=dialog('Градиент','<div class="pal-gradient"></div><div class="st-row"><select aria-label="Вид градиента"><option>Линейный</option><option>Радиальный</option></select><label>Угол <input type="range" min="0" max="360" value="90"><output></output></label></div>'+
+    const el=dialog('Градиент','<div class="pal-gradient"></div><div class="st-row pal-setting"><div class="pal-field">Вид градиента<select aria-label="Вид градиента"><option>Линейный</option><option>Радиальный</option></select></div><label class="pal-range">Угол<input type="range" min="0" max="360" value="90"><output></output></label></div>'+
       '<div class="pal-picks">'+a.map((c,i)=>'<button aria-label="'+c+'" style="background:'+c+';color:'+ink(c)+'" data-pos="'+i+'"></button>').join('')+'</div>'+
-      '<label class="st-row">Позиция <input type="range" min="0" max="100"><output></output></label><textarea aria-label="CSS градиента" readonly rows="3"></textarea>'+
+      '<label class="pal-range">Позиция<input type="range" min="0" max="100"><output></output></label><label class="pal-field">CSS градиента<textarea aria-label="CSS градиента" readonly rows="3"></textarea></label>'+
       dialogActions(action('gradientCode','Скопировать CSS'),btn('gradientPNG','Сохранить PNG','export','PNG')));
     const [angle,position]=el.querySelectorAll('input'),[deg,pos]=el.querySelectorAll('output'),type=el.querySelector('select'),area=el.querySelector('textarea');
     let index=0;
@@ -643,6 +659,7 @@ export function mount(stage){
       area.value='background: '+css+';';
       el.firstElementChild.style.background=css;
       angle.parentElement.hidden=!!type.selectedIndex;
+      rangeProgress(angle);rangeProgress(position);
       deg.value=angle.value+'°';pos.value=stops[index]+'%';
     }
     function select(i){

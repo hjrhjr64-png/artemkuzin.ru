@@ -1,7 +1,17 @@
+// Read the browser's constrained value, including negative minima and fractional steps.
+export function rangeProgress(input){
+  const min=Number(input.min),max=Number(input.max || 100);
+  const fraction=max>min?(input.valueAsNumber-min)/(max-min):0;
+  input.classList.toggle('st-range',true);
+  input.style.setProperty('--pos',fraction*100+'%');
+}
+
 const paths={
   info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.6',
   generate:'M3 5h3c6 0 6 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-2 4-4m4-6c1-2 2-4 4-4h3m-4-4 4 4-4 4',
   undo:'M9 5 3 11l6 6M4 11h11a6 6 0 0 1 6 6v2',redo:'m15 5 6 6-6 6m5-6H9a6 6 0 0 0-6 6v2',
+  folder:'M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm0 3h20',
+  minus:'M5 12h14',
   plus:'M4 12h16M12 4v16',close:'M5 5l14 14m0-14L5 19',left:'m14 5-7 7 7 7',right:'m10 5 7 7-7 7',
   lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2',
   unlock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0m-4 8v2',

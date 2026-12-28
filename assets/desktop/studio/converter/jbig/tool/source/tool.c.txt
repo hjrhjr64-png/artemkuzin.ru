@@ -1,0 +1,108 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ * One-shot PBM/JBIG file converter for wasm32. The hosting worker discards
+ * the complete arena after each invocation. No filesystem or WASI imports.
+ */
+#include "stdlib.h"
+#include "string.h"
+#include "jbig.h"
+
+typedef unsigned char byte;
+extern byte __heap_base;
+static unsigned cursor;
+static byte *buffer,*output;
+static unsigned length,written,available;
+
+_Noreturn void abort(void) { __builtin_trap(); }
+void *memcpy(void *dest,const void *src,size_t n) {
+  byte *d=dest; const byte *s=src;
+  while(n--) *d++=*s++;
+  return dest;
+}
+void *memset(void *dest,int value,size_t n) {
+  byte *d=dest;
+  while(n--) *d++=value;
+  return dest;
+}
+void *memchr(const void *src,int value,size_t n) {
+  const byte *p=src;
+  while(n--){if (*p==(byte)value) return (void *)p; p++;}
+  return NULL;
+}
+void *malloc(size_t n) {
+  if(!cursor) cursor=(unsigned)&__heap_base;
+  if(n>64*1024*1024 || cursor>64*1024*1024-n-32) abort();
+  unsigned first=cursor;
+  cursor=(cursor+n+31)&~15u;
+  unsigned need=(cursor+65535)/65536,pages=__builtin_wasm_memory_size(0);
+  if(need>pages && __builtin_wasm_memory_grow(0,need-pages)==(size_t)-1) abort();
+  *(unsigned*)first=n;
+  return (void*)(first+16);
+}
+void free(void *p) {(void)p;}
+void *realloc(void *old,size_t n) {
+  void *p=malloc(n);
+  if(old){unsigned prev=((unsigned*)old)[-4];memcpy(p,old,n<prev?n:prev);}
+  return p;
+}
+byte *input(unsigned size) {
+  if(size>16777216 || buffer) return NULL;
+  length=size;
+  return buffer=malloc(size);
+}
+static unsigned read_num(unsigned *p,int ending) {
+  unsigned n=0;
+  while(*p<length && buffer[*p]!=ending) {
+    unsigned digit=buffer[(*p)++]-'0';
+    if(digit>9 || n>16384) abort();
+    n=10*n+digit;
+  }
+  (*p)++;
+  return n;
+}
+static void emit(byte *s,size_t n,void *unused) {
+  if(n>available-written) abort();
+  memcpy(output+written,s,n);
+  written+=n;
+}
+static void print_num(unsigned n) {
+  if(n>9) print_num(n/10);
+  output[written++]='0'+n%10;
+}
+static unsigned be32(byte *p) {
+  return ((unsigned)p[0]<<24)|((unsigned)p[1]<<16)|(p[2]<<8)|p[3];
+}
+static int valid(unsigned w,unsigned h) {
+  return w && h && w<=16384 && h<=16384 && w*h<=16000000;
+}
+unsigned run(void) {
+  if(!buffer || length<8 || output) return 0;
+  if(buffer[0]=='P' && buffer[1]=='4' && buffer[2]=='\n') {
+    unsigned pos=3,w=read_num(&pos,' '),h=read_num(&pos,'\n');
+    if(!valid(w,h) || pos+((w+7)/8)*h!=length) return 0;
+    byte *plane=buffer+pos;
+    output=malloc(available=8388608);
+    struct jbg_enc_state enc;
+    jbg_enc_init(&enc,w,h,1,&plane,emit,NULL);
+    jbg_enc_layers(&enc,0);
+    jbg_enc_out(&enc);
+    jbg_enc_free(&enc);
+    return written;
+  }
+  if(length<22 || buffer[0] || buffer[1]>8 || buffer[2]!=1 || buffer[3]) return 0;
+  unsigned w=be32(buffer+4),h=be32(buffer+8),stripe=be32(buffer+12);
+  if(!valid(w,h) || !stripe || stripe>0x7fffff) return 0;
+  struct jbg_dec_state dec;
+  size_t used=0;
+  jbg_dec_init(&dec);
+  jbg_dec_maxsize(&dec,16384,16384);
+  if(jbg_dec_in(&dec,buffer,length,&used)!=JBG_EOK || used!=length ||
+     jbg_dec_getwidth(&dec)!=w || jbg_dec_getheight(&dec)!=h ||
+     jbg_dec_getsize(&dec)!=((w+7)/8)*h) return 0;
+  output=malloc(available=jbg_dec_getsize(&dec)+32);
+  output[written++]='P'; output[written++]='4'; output[written++]='\n';
+  print_num(w); output[written++]=' '; print_num(h); output[written++]='\n';
+  emit(jbg_dec_getimage(&dec,0),jbg_dec_getsize(&dec),NULL);
+  jbg_dec_free(&dec);
+  return written;
+}
+byte *result(void) {return output;}

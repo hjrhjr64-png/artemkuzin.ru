@@ -13,7 +13,7 @@
 .cm-app .cm-range > span { grid-column:1/-1; }
 .cm-app .cm-range input[type=range] { grid-column:1; grid-row:2; }
 .cm-app .cm-range input[type=number] { grid-column:2; grid-row:2; }
-.cm-app .cm-format-label { display:block; font-size:13px; margin-bottom:6px; }
+.cm-app .cm-format-label { display:block; font-size:13px; margin-bottom:8px; }
 .cm-app .cm-row { align-items:end; }
 .cm-app .cm-side .cm-quality { align-self:center; }
 .cm-app .cm-side:not(.is-original) .cm-quality:has(.cm-range) { align-self:end; }

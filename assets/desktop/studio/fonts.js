@@ -1,4 +1,4 @@
-import {button, icon} from './ui.js';
+import {button, icon, rangeProgress} from './ui.js';
 import {application,select} from './type-ui.js';
 import {catalog,family,weightFor,registerFaces,loadFamily} from './font-library.js';
 import {fontChooser,specimen} from './fonts-catalog.js';
@@ -198,7 +198,7 @@ export function mount(stage) {
   function scale(input,value,display=value){
     input.value=String(value);
     const unit=input.name.toLowerCase().includes('size')?' px':'';
-    input.style.setProperty('--pos',(input.value-input.min)/(input.max-input.min||1)*100+'%');
+    rangeProgress(input);
     input.nextElementSibling.textContent=display+unit;
     input.setAttribute('aria-valuetext',display+unit);
   }

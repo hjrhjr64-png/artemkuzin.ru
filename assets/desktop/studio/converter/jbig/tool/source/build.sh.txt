@@ -1,0 +1,10 @@
+#!/bin/sh
+# Run in this source directory with LLVM clang and wasm-ld available in PATH.
+set -eu
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+for f in *.h.txt *.c.txt; do cp "$f" "$build/${f%.txt}"; done
+clang --target=wasm32 -O2 -ffreestanding -fno-builtin -nostdlib -I "$build" \
+ "$build/tool.c" "$build/jbig.c" "$build/jbig_ar.c" \
+ -Wl,--no-entry,--export=input,--export=run,--export=result,--export-memory,--max-memory=67108864,--strip-all \
+ -o ../pbm-jbig.wasm

@@ -1,0 +1,16 @@
+raw/index.js, worker.js, libraw.wasm
+libraw-wasm v1.6.0 (ISC), ybouane and contributors
+https://github.com/ybouane/LibRaw-Wasm
+LibRaw, Copyright LibRaw LLC. GNU LGPL v2.1, see raw/LICENSE.txt.
+Source and build files https://github.com/LibRaw/LibRaw and https://github.com/ybouane/LibRaw-Wasm
+
+ps/gs.js, ps/gs.wasm
+@jspawn/ghostscript-wasm v0.0.2 (AGPL v3), Ghostscript by Artifex Software, Inc.
+See ps/LICENSE.txt. This independent worker loads unmodified modules.
+Build sources https://github.com/jsscheller/ghostscript-wasm
+Ghostscript sources https://github.com/ArtifexSoftware/ghostpdl
+
+raster/magick.js, raster/magick.wasm (x86)
+@imagemagick/magick-wasm 0.0.47, Dirk Lemstra and contributors.
+Unmodified JavaScript and WASM. See raster/LICENSE.txt and raster/NOTICE.txt.
+https://github.com/dlemstra/magick-wasm
