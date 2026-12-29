@@ -178,7 +178,7 @@ export async function loadLibrary() {
   add({id:'paper-toss',title:'В корзину!',group:'apps',kind:'game',href:'/cases-desktop#file=paper-toss',
     icon:icons+'paper-toss.svg',description:'Рогатка из карандашей, башни из линеек и 18 уровней. Сбей все стикеры бумажным шариком.'});
   add({id:'drevo',title:'Древо',group:'goodies',kind:'link',href:'/drevo',
-    icon:icons+'glass-drevo.svg',description:'Семейное древо. Вход по паролю в новой вкладке.'});
+    icon:icons+'glass-drevo.svg',description:'Семейный архив. Запросить доступ у Артёма в новой вкладке.'});
   // The desktop shortcut opens the service. The article remains in «Работы».
   add({id:'svyaz-call',title:'Связь',group:'apps',kind:'link',href:'https://svyaz-call.vercel.app/',
     icon:icons+'cases/svyaz.png',description:'Открыть сервис видеозвонков'});
