@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="glass" x2=".28" y2="1">
+      <stop stop-color="#c5ffe1"/><stop offset=".14" stop-color="#3acf8b"/>
+      <stop offset=".53" stop-color="#01965c"/><stop offset=".91" stop-color="#006441"/>
+      <stop offset="1" stop-color="#5becab"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".85" y2=".6">
+      <stop stop-color="#fff"/><stop offset=".28" stop-color="#bfffd9" stop-opacity=".08"/>
+      <stop offset=".64" stop-color="#5efca9" stop-opacity=".3"/><stop offset="1" stop-color="#84ffba"/>
+    </linearGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <g id="sprig" transform="translate(22.5 18) scale(1.5)">
+      <path d="M17 38Q21 27 16 17Q13 11 18 5M18 29Q15 23 8 21M18 24Q22 16 27 13M16 17L9 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M17 12C14 6 18 2 22 1Q24 9 17 12M14 16C6 16 3 12 3 6C11 7 14 12 14 16M21 19C21 12 26 9 32 9C31 15 27 19 21 19M16 27C9 28 3 25 1 19Q13 18 16 27M20 31C20 24 26 21 33 21C31 27 26 31 20 31" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect x="10" y="12" width="76" height="78" rx="20" fill="#00472f" opacity=".32" filter="url(#blur)"/>
+  <rect x="4" y="4" width="88" height="86" rx="23" fill="url(#glass)" stroke="#048654"/>
+  <rect x="7" y="7" width="82" height="80" rx="20" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <path fill="#fff" opacity=".14" d="M9 49V28C9 1 42 10 69 9q16 0 18 16L9 57z"/>
+  <use href="#sprig" y="2" color="#004732" opacity=".8" filter="url(#blur)"/>
+  <use href="#sprig" color="#fffef2"/>
+  <path d="M12 19q4-10 15-10h18M86 63v6q-1 12-13 15" stroke="#fff" opacity=".88" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+</svg>

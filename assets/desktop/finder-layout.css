@@ -49,7 +49,7 @@
 .desktop .menu-shortcuts .folder-art { width:38px; height:38px; margin:0; flex:none; }
 .desktop .menu-rows .folder-art { width:26px; height:26px; margin:0; flex:none; }
 .desktop .object .file-icon[data-kind=svyaz-call] .brand-tile { background:none; box-shadow:none; width:46px; height:46px; }
-.desktop .file-icon:is([data-kind=tekstom],[data-kind=pet-game],[data-kind=paper-toss],[data-kind=hartens-tv],[data-kind=svyaz-call]) .brand-tile { background:none; box-shadow:none; border-radius:0; }
+.desktop .file-icon:is([data-kind=tekstom],[data-kind=pet-game],[data-kind=paper-toss],[data-kind=hartens-tv],[data-kind=drevo],[data-kind=svyaz-call]) .brand-tile { background:none; box-shadow:none; border-radius:0; }
 .desktop .file-table td:nth-child(2) { white-space:nowrap; }
 .desktop [src$="/cases/svyaz.png"]:is(.folder-art,.brand-tile img) {
   scale:1.55; clip-path:inset(18.5% round 16%);
