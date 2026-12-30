@@ -467,7 +467,7 @@ html[data-theme=dark] .wallpaper {
 .object [data-kind^=portfolio-] + .filename,.object [data-kind=tilda] + .filename {max-width:100%;word-break:normal;overflow-wrap:anywhere;}
 .brand-tile {display:grid;place-items:center;overflow:hidden;width:54px;height:54px;border-radius:13px;background:white;box-shadow:0 2px 5px #23163223,inset 0 0 0 1px #00000009;}
 .file-icon .brand-tile img {width:100%;height:100%;border:0;background:none;box-shadow:none;border-radius:0;object-fit:contain;}
-:is([data-kind=email],[data-kind=archive-browser],[data-kind=desktop-sketch],[data-kind=lab],[data-kind=palette],[data-kind=typograph],[data-kind=fonts],[data-kind=compressor],[data-kind=converter],[data-kind^="fx-"]) .brand-tile {background:transparent;box-shadow:none;border-radius:0;}
+:is([data-kind=email],[data-kind=archive-browser],[data-kind=desktop-sketch],[data-kind=lab],[data-kind=avora],[data-kind=palette],[data-kind=typograph],[data-kind=fonts],[data-kind=compressor],[data-kind=converter],[data-kind^="fx-"]) .brand-tile {background:transparent;box-shadow:none;border-radius:0;}
 [data-kind=dribbble] .brand-tile {background:#df377e;}
 [data-kind=behance] .brand-tile {background:#145df8;}
 [data-kind=linkedin] .brand-tile {background:white;}
@@ -977,7 +977,7 @@ html[data-theme=dark] .desktop .objects .object .filename {
     grid-template-areas:
       "cases           channel     .        . . dribbble      behance"
       "profile         cv          .        . . linkedin      hh"
-      "archive-browser .           .        . . tools         goodies"
+      "archive-browser avora       .        . . tools         goodies"
       "design-games    paper-toss  pet-game . music showreel-2025 showreel-2023";
   }
   .objects[data-layout=grouped] > .object { grid-area:var(--short-slot,auto); padding-block:2px; gap:4px; }
@@ -988,7 +988,7 @@ html[data-theme=dark] .desktop .objects .object .filename {
     grid-template-columns:repeat(9,minmax(0,1fr));
     grid-template-areas:
       "cases        profile    archive-browser cv channel dribbble behance linkedin      hh"
-      "design-games paper-toss pet-game        .  music   tools    goodies showreel-2025 showreel-2023";
+      "design-games paper-toss pet-game        avora music   tools    goodies showreel-2025 showreel-2023";
   }
 }
 @media (min-width:681px) and (max-width:960px) and (max-height:520px) {
@@ -997,7 +997,7 @@ html[data-theme=dark] .desktop .objects .object .filename {
     grid-template-areas:
       "cases        profile    archive-browser cv channel music"
       "dribbble     behance    linkedin        hh tools goodies"
-      "design-games paper-toss pet-game        .  showreel-2025 showreel-2023";
+      "design-games paper-toss pet-game        avora showreel-2025 showreel-2023";
     row-gap:0;
   }
 }

@@ -125,7 +125,9 @@ function fileLink(item, desktop=false, huge=false, shelf=false){
   link.dataset.file=item.id;
   link.title=item.description ? item.title+' — '+item.description : item.title;
   const platform=publicationPlatform(item);
-  if(item.kind==='link' || platform){
+  if(desktop && item.id==='avora'){
+    link.setAttribute('aria-haspopup','dialog');
+  }else if(item.kind==='link' || platform){
     link.href=item.href;
     if(item.id==='email')link.setAttribute('aria-haspopup','dialog');
     else if(item.id!=='channel'){link.target='_blank';link.rel='noopener';}
@@ -208,19 +210,19 @@ const desktopItems = [
   ['dribbble',2,0], ['behance',3,0], ['music',3,2], ['channel',0,4],
   ['hh',3,1], ['linkedin',2,1], ['goodies',3,'middle'],
   ['pet-game',4,'bottom'], ['design-games',0,'bottom'], ['paper-toss',1,'bottom'],
-  ['tools',2,'middle']
+  ['tools',2,'middle'], ['avora',1,0]
 ];
 const mobileGroups = [
   ['cases','profile','archive-browser'],
   ['cv','channel','music'],
   ['dribbble','behance','linkedin'],
   ['hh','showreel-2025','showreel-2023'],
-  ['goodies','tools'],
+  ['goodies','tools','avora'],
   ['design-games','paper-toss','pet-game']
 ].flat();
 const mobileOrder = new Map(mobileGroups.map((key,index) => [key,index]));
 const freePositions=[[12,12],[12,30],[12,48],[12,66],[28,47],[37,20],
-  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84],[58,18]];
+  [73,12],[89,25],[68,35],[87,49],[70,63],[89,75],[55,47],[73,49],[12,84],[46,84],[58,18],[25,14]];
 const defaultShortcuts = new Set(desktopItems.map(([key])=>key));
 const shortcutKey = node => node.dataset.file || node.dataset.folder;
 const shortcutStorage = 'desktop-shortcuts';
@@ -1056,6 +1058,36 @@ function openArchive(origin,selected){
   const pages=library.get('archive-browser').tabs.map(key=>library.get(key));
   browse(pages,origin,selected);
 }
+// The desktop shortcut offers both destinations. Folder entries are ordinary Behance links.
+const avoraChooser=document.querySelector('.avora-chooser');
+let avoraReturn;
+function chooseAvora(item,push,origin){
+  if(avoraChooser.open)return;
+  if(push && location.hash!==uri(item.id)){
+    history.pushState({avoraReturn:location.href},'',uri(item.id));
+  }
+  avoraReturn=history.state?.avoraReturn;
+  avoraChooser.querySelector('.avora-behance').href=item.href;
+  origin?.focus({preventScroll:true});
+  avoraChooser.showModal();
+  present(avoraChooser,origin);
+  avoraChooser.querySelector('h2').focus({preventScroll:true});
+}
+avoraChooser.addEventListener('cancel',event=>{
+  event.preventDefault();
+  closeWindow(avoraChooser);
+});
+avoraChooser.addEventListener('click',event=>{
+  if(event.target===avoraChooser)closeWindow(avoraChooser);
+});
+avoraChooser.addEventListener('keydown',event=>event.stopPropagation());
+avoraChooser.addEventListener('contextmenu',event=>event.stopPropagation());
+avoraChooser.addEventListener('close',()=>{
+  if(avoraChooser.open || location.hash!==uri('avora'))return;
+  if(avoraReturn)history.back();
+  else history.replaceState(null,'',location.pathname+location.search);
+});
+
 async function openFile(id, series, push=true,origin,preview=false){
   const item=library.get(id);
   if(!item) {notify('Документ не найден');return;}
@@ -1070,6 +1102,7 @@ async function openFile(id, series, push=true,origin,preview=false){
     destroyArcade ??= mountPetGame(gameWindow.querySelector('.pet-arcade'),{arcade:true});
     return;
   }
+  if(id==='avora' && !preview)return chooseAvora(item,push,origin);
   if(id==='channel'){openChannel(origin);return;}
   if(id==='email'){composeMail(item,origin);return;}
   if (item.kind==='link') {window.open(item.href,'_blank','noopener');return;}
@@ -1192,6 +1225,7 @@ async function openFile(id, series, push=true,origin,preview=false){
   if(!item.project)toc.addEventListener('click',()=>{if(matchMedia('(max-width:680px)').matches)setOutline(false);},{signal});
 }
 function closeWindow(panel,{restoreArchiveAddress=true}={}){
+  if(panel===avoraChooser)panel.close();
   if (panel.matches('.image-preview')) { panel.querySelector('.preview-close').click(); return; }
   if(panel.classList.contains('web-window')){
     closeBrowser(panel);
@@ -1280,6 +1314,13 @@ async function copyText(value){
 }
 function copyFile(id){copyText(location.origin+location.pathname+uri(id));}
 function followAddress(){
+  if(avoraChooser.open)closeWindow(avoraChooser);
+  // Back from the chooser must leave the window underneath intact.
+  if(avoraReturn){
+    const returning=location.href===avoraReturn;
+    avoraReturn=undefined;
+    if(returning)return;
+  }
   const params=new URLSearchParams(location.hash.slice(1));
   const id=params.get('file');
   const top=foremost();
@@ -1424,14 +1465,14 @@ function contextEntries(node){
     }
   }
   if(file && file.target==='_blank')return [
-    ...(publicationPlatform(library.get(file.dataset.file))?[['Открыть в Preview',()=>openFile(file.dataset.file,seriesFor(file),true,file),null,null,toolbarIcon('picture')]]:[]),
+    ...(publicationPlatform(library.get(file.dataset.file))?[['Открыть в Preview',()=>openFile(file.dataset.file,seriesFor(file),true,file,true),null,null,toolbarIcon('picture')]]:[]),
     ['Открыть ресурс',()=>file.click(),null,null,toolbarIcon('external')],
     ['Скопировать адрес',()=>copyText(file.href),null,null,toolbarIcon('copy')],...shortcutCommands
   ];
   if(file) {
     const item=library.get(file.dataset.file);
     return [
-      ['Открыть предпросмотр',()=>openFile(item.id,seriesFor(file),true,file),null,null,toolbarIcon('picture')],
+      [item.id==='avora'?'Открыть AVORA':'Открыть предпросмотр',()=>openFile(item.id,seriesFor(file),true,file),null,null,toolbarIcon('picture')],
       ['Скопировать ссылку',()=>copyText(file.href),null,null,toolbarIcon('copy')],
       ...(groups.has(item?.group)?[['Показать в папке',()=>openFolder(item.group,file),null,null,toolbarIcon('windows')]]:[]),
       ...shortcutCommands
@@ -1543,6 +1584,7 @@ document.addEventListener('click',e=>{
   if(b.hasAttribute('data-search'))return openBarSearch();
   if(b.dataset.folder)return openFolder(b.dataset.folder,origin);
   if(b.dataset.restore){
+    if(b.dataset.restore===avoraChooser.id)return openFile('avora',null,true,b);
     if(b.dataset.restore==='web-window')return openArchive(b);
     if (b.dataset.restore === 'reader') { parkedDocuments.delete(current?.id); syncParkedWindows(); }
     return present(document.getElementById(b.dataset.restore));
@@ -1780,11 +1822,13 @@ function syncParkedWindows() {
   windowList.toggleAttribute('data-parked', [...parkedDocuments.keys()].some(id => id !== current?.id));
 }
 function minimizeWindow(panel) {
+  if(panel===avoraChooser)panel.close();
   if (panel === reader && compact.matches) parkDocument();
   dismiss(panel,true);
   if (compact.matches) windowList.focus({preventScroll:true});
 }
 function activateWindow(panel) {
+  if(panel===avoraChooser)return openFile('avora',null,true,windowList);
   if (panel.matches('.image-preview')) panel.dispatchEvent(new Event('activatepreview'));
   else if (panel.id==='web-window' && panel.dataset.minimized) openArchive();
   else present(panel);

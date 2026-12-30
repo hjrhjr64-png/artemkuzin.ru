@@ -3,6 +3,12 @@ import {inGroup, isProjectListed} from './library.js';
 // Keep release IDs stable so returning visitors retain their read receipts.
 const recent = [
   {
+    id: 'avora-2026-12-30', file: 'avora',
+    title: 'Добавил кейс AVORA',
+    description: 'Спроектировал сайт каркасных домов с выбором планировки и фасада.',
+    cover: '/assets/avora/mockup-480.webp',
+  },
+  {
     id: 'snapa-2026-12-30', file: 'snapa',
     title: 'Обновил кейс Snapa',
     description: 'Показал, как работают анимации на сайте моментальной камеры.',
@@ -16,22 +22,22 @@ const recent = [
   },
 ];
 
-// Release order and short captions for the menu. Names, links and artwork come from the catalog.
+// Captions are in release order. The catalog supplies links and artwork.
 const releases = new Map([
-  ['drevo', 'Собрал семейный архив. На странице можно запросить доступ.'],
-  ['converter', 'Теперь можно менять формат сразу у нескольких файлов.'],
-  ['fx-kinetic', 'Оживите надпись и сохраните анимацию в GIF.'],
-  ['fx-inflate', 'Сделайте объёмные буквы и скачайте PNG или 3D-модель.'],
-  ['fx-fabric', 'Превратите фото в вышивку, вязку или мозаику.'],
-  ['fx-glass', 'Посмотрите на фото сквозь рифлёное стекло, капли или лёд.'],
-  ['fx-dither', 'Разложите снимок на точки и подберите цвета растра.'],
-  ['hartens-tv', 'Показал, как убрать лишнее с главного экрана Android TV.'],
-  ['tekstom', 'Сделал приложение для Mac с голосовым вводом и типографом.'],
-  ['svyaz-call', 'Открыл быстрый доступ к сервису видеозвонков.'],
-  ['compressor', 'Уменьшите вес фотографий и сравните результат с оригиналом.'],
-  ['fonts', 'Примерьте шрифтовые пары на своём тексте и сравните кириллицу.'],
-  ['typograph', 'Расставьте кавычки, тире и неразрывные пробелы в тексте.'],
-  ['palette', 'Соберите палитру по фотографии и проверьте контраст цветов.'],
+  ['drevo', ['Добавил «Древо»', 'Собрал семейный архив. На странице можно запросить доступ.']],
+  ['converter', ['Обновил конвертер', 'Теперь можно менять формат сразу у нескольких файлов.']],
+  ['fx-kinetic', ['Добавил «Кинетику»', 'Теперь можно оживить надпись и сохранить анимацию в GIF.']],
+  ['fx-inflate', ['Добавил надувной текст', 'Объёмные буквы можно скачать в PNG или в виде 3D-модели.']],
+  ['fx-fabric', ['Добавил «Фактуру»', 'Снимок можно превратить в вышивку, вязку или мозаику.']],
+  ['fx-glass', ['Добавил «Стекло»', 'Сделал девять эффектов для фото, от рифлёного стекла до льда.']],
+  ['fx-dither', ['Добавил дизеринг', 'Теперь можно разложить фото на точки и подобрать цвета растра.']],
+  ['hartens-tv', ['Обновил экран ТВ', 'Показал, как убрать лишнее с главного экрана Android TV.']],
+  ['tekstom', ['Сделал «Текстом»', 'В моём приложении для Mac можно диктовать и оформлять текст.']],
+  ['svyaz-call', ['Добавил «Связь»', 'Открыл быстрый доступ к сервису видеозвонков.']],
+  ['compressor', ['Добавил «Сжиматель»', 'Можно уменьшить вес фото и сравнить результат с оригиналом.']],
+  ['fonts', ['Добавил «Шрифты»', 'Теперь можно примерить шрифтовые пары на своём тексте.']],
+  ['typograph', ['Добавил типограф', 'Он расставит кавычки, тире и неразрывные пробелы.']],
+  ['palette', ['Добавил палитру', 'Можно подобрать цвета по фотографии и проверить контраст.']],
 ]);
 
 const cases = [
@@ -58,12 +64,12 @@ const cases = [
 export function updatesFor(library) {
   const additions = new Map();
   for (const item of library.values()) {
-    const section = inGroup(item, 'tools') ? 'Инструменты' : inGroup(item, 'goodies') ? 'Ништяки' : null;
-    if (!section) continue;
+    if (!inGroup(item, 'tools') && !inGroup(item, 'goodies')) continue;
     const icon = item.shortcutIcon || item.icon;
+    const [title, description] = releases.get(item.id) || ['Добавил «' + item.title + '»', item.description];
     additions.set(item.id, {
-      id: 'catalog-' + item.id, file: item.id, section,
-      title: item.title, description: releases.get(item.id) || item.description,
+      id: 'catalog-' + item.id, file: item.id,
+      title, description,
       cover: icon || item.image, icon: Boolean(icon),
       href: item.kind === 'link' ? item.href : undefined,
     });

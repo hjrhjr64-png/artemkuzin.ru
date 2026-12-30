@@ -24,8 +24,11 @@ export function projectSection(item) {
 }
 
 function featuredFirst(items, getId) {
-  const index = items.findIndex(item => getId(item) === 'gpb');
-  if (index > 0) items.unshift(...items.splice(index, 1));
+  // Keep the two featured works ahead of the selected folder sort.
+  for (const id of ['gpb', 'avora']) {
+    const index = items.findIndex(item => getId(item) === id);
+    if (index > 0) items.unshift(...items.splice(index, 1));
+  }
   return items;
 }
 

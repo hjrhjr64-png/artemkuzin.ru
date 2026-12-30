@@ -52,17 +52,11 @@ function updateCard(entry, listId) {
 
   const copy = card.appendChild(document.createElement('div'));
   copy.className = 'update-copy';
-  if (entry.section) {
-    const section = copy.appendChild(document.createElement('span'));
-    section.id = listId + '-' + entry.id + '-section';
-    section.className = 'update-section';
-    section.textContent = entry.section;
-  }
   const title = copy.appendChild(document.createElement('h3'));
   title.id = listId + '-' + entry.id;
   title.textContent = entry.title;
   if (href) {
-    card.setAttribute('aria-labelledby', entry.section ? title.id + '-section ' + title.id : title.id);
+    card.setAttribute('aria-labelledby', title.id);
   }
 
   if (entry.description) {

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/assets/desktop/startup.css">
   <link rel="stylesheet" href="/assets/desktop/lock-screen.css">
   <link rel="stylesheet" href="/assets/desktop/updates.css">
+  <link rel="stylesheet" href="/assets/avora/case.css">
   <link rel="stylesheet" href="/assets/desktop/updates-calendar.css">
   <link rel="preload" as="style" href="/assets/desktop/materials.css">
   <link rel="stylesheet" href="/assets/desktop/case-document.css">
@@ -186,6 +187,7 @@
       <button class="restore" data-restore="game-window" aria-label="Восстановить игру" hidden><span class="window-thumb game-thumb" aria-hidden="true"></span><span class="hint">Лови мяч!</span></button>
       <button class="restore" data-restore="mail-window" aria-label="Восстановить письмо" hidden><span class="window-thumb mail-thumb" aria-hidden="true"></span><span class="hint">Новое сообщение</span></button>
       <button class="restore" data-restore="channel-window" aria-label="Восстановить канал" hidden><span class="window-thumb channel-thumb" aria-hidden="true"></span><span class="hint">Хабар дизайнера</span></button>
+      <button class="restore" data-restore="avora-window" aria-label="Восстановить AVORA" hidden><span class="window-thumb" aria-hidden="true"></span><span class="hint">AVORA</span></button>
       <button class="restore" data-restore="reader" aria-label="Восстановить документ" hidden><span class="window-thumb reader-thumb" aria-hidden="true"></span><span class="hint">Восстановить документ</span></button>
       <button id="restore-preview" aria-label="Восстановить Preview" hidden><span class="app app-preview"><span></span></span><span class="hint">Preview</span></button>
       <button class="trash-button" data-folder="trash" aria-label="Корзина"><span class="app dock-art" aria-hidden="true"><span class="bin-art"></span></span><span class="hint">Корзина</span></button>
@@ -350,6 +352,30 @@
       </section>
     </div>
   </template>
+  <dialog id="avora-window" class="os-window avora-chooser" aria-labelledby="avora-title" hidden>
+    <header class="window-bar"><div class="lights">
+        <button data-action="close" class="red" aria-label="Закрыть" title="Закрыть"></button>
+        <button data-action="minimize" class="yellow" aria-label="Свернуть в Dock" title="Свернуть в Dock"></button>
+        <button data-action="zoom" class="green" aria-label="Развернуть или восстановить" aria-pressed="false" title="Развернуть или восстановить"></button>
+      </div>
+      <h2 id="avora-title" tabindex="-1" autofocus>
+        <span class="case-mark"><img src="/assets/desktop/icons/glass-avora.svg" alt="" width="28" height="28" draggable="false" loading="lazy"></span>
+        AVORA
+      </h2>
+    </header>
+    <div class="avora-panel">
+      <div class="avora-options">
+        <a class="avora-behance" target="_blank" rel="noopener">
+          <img src="/assets/avora/behance.webp" width="808" height="632" alt="" loading="lazy">
+          <span>Кейс на Behance</span>
+        </a>
+        <a href="https://hjrhjr64-png.github.io/avora/" target="_blank" rel="noopener">
+          <img src="/assets/avora/website.webp" width="808" height="632" alt="" loading="lazy">
+          <span>Посетить сайт</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
   <dialog class="mobile-sheet" id="mobile-sheet" aria-labelledby="sheet-title">
     <header><h2 id="sheet-title"></h2><button type="button" class="sheet-close" aria-label="Закрыть меню"><i data-icon="close"></i></button></header>
     <div class="sheet-body"></div>

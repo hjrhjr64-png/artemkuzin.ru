@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="glass" x2=".24" y2="1">
+      <stop stop-color="#fffcef"/><stop offset=".23" stop-color="#ffebce"/>
+      <stop offset=".58" stop-color="#edbf90"/><stop offset=".88" stop-color="#d28b54"/>
+      <stop offset="1" stop-color="#ffe2b7"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".55" y2=".94">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#fff4e2" stop-opacity=".24"/>
+      <stop offset=".8" stop-color="#fff6e2" stop-opacity=".42"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="graphite" x2=".12" y2="1">
+      <stop stop-color="#586163"/><stop offset=".5" stop-color="#353b3c"/><stop offset="1" stop-color="#192022"/>
+    </linearGradient>
+    <filter id="soft" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="2.1"/></filter>
+    <!-- AVORA compact wordmark, letter-O-3 -->
+    <path id="mark" fill-rule="evenodd" transform="translate(-79.2 26) scale(1.82)" d="M60.6582 0.00345394H79.1081C82.8967 0.00345394 85.9678 3.07455 85.9678 6.86306V15.8515C85.9678 19.64 82.8967 22.7111 79.1081 22.7111H60.6582C56.8697 22.7111 53.7986 19.64 53.7986 15.8515V6.86306C53.7986 3.07455 56.8697 0.00345394 60.6582 0.00345394ZM61.2495 3.90633H78.5168C80.4764 3.90633 82.0649 5.49481 82.0649 7.45441V15.2602C82.0649 17.2198 80.4764 18.8082 78.5168 18.8082H61.2495C59.2899 18.8082 57.7014 17.2198 57.7014 15.2602V7.45441C57.7014 5.49481 59.2899 3.90633 61.2495 3.90633Z"/>
+  </defs>
+  <rect x="11" y="13" width="74" height="77" rx="20" fill="#723619" opacity=".34" filter="url(#soft)"/>
+  <rect x="6" y="6" width="84" height="82" rx="21" fill="url(#glass)" stroke="#d29662"/>
+  <rect x="9" y="9" width="78" height="76" rx="18" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <path d="M11 53V28Q11 11 30 11h37q13 0 17 13Q44 27 11 58Z" fill="#fff" opacity=".28"/>
+  <use href="#mark" y="3" fill="#723619" opacity=".55" filter="url(#soft)"/>
+  <use href="#mark" y="1.7" fill="#fff0d3"/>
+  <use href="#mark" fill="url(#graphite)" stroke="#141e21" stroke-width=".34"/>
+  <path d="M14 30q0-16 17-16h7M59 83h7q15 0 17-15" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>
