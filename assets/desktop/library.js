@@ -3,7 +3,12 @@ const webCategory = 'Веб и интерфейсы';
 const catalogTitles = new Map([
   ['medicine-spb','Медицина Петербурга'],
   ['bank','Редизайн банка'],
-  ['operator','Мониторинг стройки']
+  ['operator','Мониторинг стройки'],
+  ['certificate-uprock-ultra-ui','Ultra UI'],
+  ['certificate-uprock-neuroboost','3D-графика с ИИ'],
+  ['certificate-taptop-pro','Вёрстка на Taptop'],
+  ['certificate-logomachine-web-intensive','Интенсив по веб-дизайну'],
+  ['certificate-logomachine-web-marathon','Марафон по веб-дизайну']
 ]);
 export const groups = new Map([
   ['design-games','Дизайн-игры'],
@@ -16,7 +21,7 @@ export const children = {
   profile: ['certificates','letters','thanks','team']
 };
 // Hidden projects still resolve from saved links. Remove an ID here to relist it.
-const unlistedProjects = new Set(['snapa']);
+const unlistedProjects = new Set();
 export function isProjectListed(id) {
   return !unlistedProjects.has(id);
 }
@@ -123,7 +128,8 @@ export async function loadLibrary() {
     const img = card.querySelector('img');
     if (!img?.alt) continue;
     const href = img.getAttribute('data-origin-src') || img.getAttribute('src');
-    add({id:'certificate-'+href.split('/').pop().split('.')[0],title:img.alt,group:'certificates',kind:'image',href,
+    const id='certificate-'+href.split('/').pop().split('.')[0];
+    add({id,title:img.alt,catalogTitle:catalogTitles.get(id),group:'certificates',kind:'image',href,
       image:img.getAttribute('srcset')?.split(' ')[0] || href,description:textOf(card.querySelector('.text')).replace(/^[^\p{L}]+/u,'')});
   }
   for (const [id,sel] of [['eiva','.cats__about-wrapper-eiva'],['zhora','.cats__about-wrapper-gora']]) {
