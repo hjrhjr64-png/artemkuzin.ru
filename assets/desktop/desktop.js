@@ -1925,6 +1925,7 @@ function firstFolderPreviews(){
 window.addEventListener('hashchange',()=>{if(library.size)followAddress();});
 loadLibrary().then(items=>{
   library=items;
+  updates.setLibrary(items);
   caseProjects=orderedProjects([...library.values()].filter(item=>inGroup(item,'all')));
   arrangeDesktop();refreshBins();followAddress();
 })

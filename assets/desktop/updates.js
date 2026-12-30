@@ -2,8 +2,7 @@ import {compact,openSheet} from './mobile-shell.js';
 import {showSurface} from './panel-motion.js';
 import {toolbarIcon} from './toolbar-icons.js';
 import {connectCalendar} from './updates-calendar.js';
-import {updates} from './updates-data.js';
-import {isProjectListed} from './library.js';
+import {updatesFor} from './updates-data.js';
 
 // The old key was also populated on first load, before the feed had been opened.
 const seenKey = 'desktop-updates-viewed';
@@ -27,19 +26,20 @@ function saveUpdates(seen) {
 function updateCard(entry, listId) {
   const item = document.createElement('li');
   item.dataset.update = entry.id;
-  const href = entry.file ? '#file=' + encodeURIComponent(entry.file) : entry.href;
+  const href = entry.href || (entry.file && '#file=' + encodeURIComponent(entry.file));
   const card = item.appendChild(document.createElement(href ? 'a' : 'div'));
-  const external = /^https?:\/\//i.test(href ?? '');
+  const external = Boolean(entry.href && entry.file) || /^https?:\/\//i.test(href ?? '');
   card.className = 'update-card';
   if (href) card.href = href;
   if (entry.file) card.dataset.file = entry.file;
-  if (external) {
+  if (external && !entry.file) {
     card.target = '_blank';
     card.rel = 'noopener';
   }
 
   if (entry.cover) {
     const media = card.appendChild(document.createElement('img'));
+    if (entry.icon) media.className = 'update-app-icon';
     media.alt = '';
     media.loading = 'lazy';
     media.decoding = 'async';
@@ -52,11 +52,17 @@ function updateCard(entry, listId) {
 
   const copy = card.appendChild(document.createElement('div'));
   copy.className = 'update-copy';
+  if (entry.section) {
+    const section = copy.appendChild(document.createElement('span'));
+    section.id = listId + '-' + entry.id + '-section';
+    section.className = 'update-section';
+    section.textContent = entry.section;
+  }
   const title = copy.appendChild(document.createElement('h3'));
   title.id = listId + '-' + entry.id;
   title.textContent = entry.title;
   if (href) {
-    card.setAttribute('aria-labelledby', title.id);
+    card.setAttribute('aria-labelledby', entry.section ? title.id + '-section ' + title.id : title.id);
   }
 
   if (entry.description) {
@@ -80,7 +86,12 @@ export function connectUpdates(root, onOpen) {
   const showMonth = connectCalendar(calendar);
   const dot = root.querySelector('.updates-dot');
   const recent = panel.querySelector('#recent-updates');
-  const entries = updates.filter(entry => isProjectListed(entry.file));
+  let entries = [];
+  function setLibrary(library) {
+    entries = updatesFor(library);
+    if (!panel.hidden || !panel.contains(recent)) renderEntries(recent, entries);
+    refreshDot();
+  }
 
   const seen = savedUpdates() ?? new Set();
   function mergeSeen() {
@@ -125,7 +136,7 @@ export function connectUpdates(root, onOpen) {
     showSurface(panel, true);
     mergeSeen();
     renderEntries(recent, entries);
-    panel.scrollTop = 0;
+    recent.scrollTop = 0;
     heading.focus({preventScroll: true});
   });
   clockButton.addEventListener('click', () => {
@@ -169,6 +180,7 @@ export function connectUpdates(root, onOpen) {
     else {
       mergeSeen();
       renderEntries(recent, entries);
+      body.scrollTop = 0;
       const close = body.previousElementSibling.querySelector('.sheet-close');
       tools = document.createElement('div');
       tools.className = 'sheet-tools';
@@ -181,5 +193,5 @@ export function connectUpdates(root, onOpen) {
     }
     return () => { tools?.remove(); source.append(...nodes); };
   }
-  return {root, panel, close, mobilePanel};
+  return {root, panel, close, mobilePanel, setLibrary};
 }
