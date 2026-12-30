@@ -67,7 +67,9 @@ export function enableWindowGestures(panel, bar) {
     const id = event.pointerId;
     const x = event.clientX, y = event.clientY;
     const topLimit = workTop();
-    let bounds, frame=0, pending;
+    // Move the modal as one layer. Commit its layout only on release.
+    const slide = !edge && panel.matches('.avora-chooser');
+    let bounds, destination, frame=0, pending;
     function draw(pointer) {
       const dx = pointer.clientX - x, dy = pointer.clientY - y;
       if (!bounds) {
@@ -79,6 +81,7 @@ export function enableWindowGestures(panel, bar) {
           const fy=(y-interrupted.rect.top)/interrupted.rect.height;
           bounds=new DOMRect(x-fx*bounds.width,y-fy*bounds.height,bounds.width,bounds.height);
         }
+        if (slide) place(panel, bounds.left, bounds.top, bounds.width, bounds.height);
         panel.classList.add('window-gesture');
       }
       let {left, top, right, bottom, width, height} = bounds;
@@ -95,10 +98,14 @@ export function enableWindowGestures(panel, bar) {
         left = clamp(left + dx, 0, innerWidth - width);
         top = clamp(top + dy, topLimit, innerHeight - height);
       }
-      place(panel, left, top, width, height);
+      if (slide) {
+        destination = {left, top};
+        panel.style.transform = `translate3d(${left - bounds.left}px, ${top - bounds.top}px, 0)`;
+      } else place(panel, left, top, width, height);
     }
     function move(pointer) {
       if (pointer.pointerId !== id) return;
+      if (slide) return draw(pointer);
       pending=pointer;
       if (!frame) frame=requestAnimationFrame(()=>{
         frame=0;
@@ -108,6 +115,10 @@ export function enableWindowGestures(panel, bar) {
     function end(pointer) {
       if (pointer.pointerId !== id) return;
       if (frame) { cancelAnimationFrame(frame); draw(pending); }
+      if (destination) {
+        place(panel, destination.left, destination.top, bounds.width, bounds.height);
+        panel.style.removeProperty('transform');
+      }
       handle.removeEventListener('pointermove', move);
       handle.removeEventListener('lostpointercapture', end);
       panel.classList.remove('window-gesture');

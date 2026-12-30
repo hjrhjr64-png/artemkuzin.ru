@@ -1,7 +1,9 @@
 // WebKit snapshots can omit native backdrop blur. Diffuse the actual lower layer
 // only inside the part of the glass that covers it. Text in the front stays sharp.
 export function connectDiffusion(defs, svg, solid, {sceneGlass}) {
-  const windows = '.os-window,.image-preview[open]';
+  // AVORA already has a full-screen native backdrop. Moving it should
+  // not regenerate the WebKit diffusion masks for the desktop underneath.
+  const windows = '.os-window:not(.avora-chooser),.image-preview[open]';
   const floats = '.menubar .popover,#commands';
   const scene = sceneGlass ? [...document.querySelectorAll('.wallpaper,.workspace')] : [];
   const workspace = document.querySelector('.workspace');
@@ -133,7 +135,7 @@ export function connectDiffusion(defs, svg, solid, {sceneGlass}) {
   const changes = new MutationObserver(schedule);
   if (sceneGlass && workspace) changes.observe(workspace,{attributes:true,attributeFilter:['inert']});
   function watch(node) {
-    if (observed.has(node)) return;
+    if (observed.has(node) || node.matches('.avora-chooser')) return;
     observed.add(node);
     sizes.observe(node);
     changes.observe(node, {attributes:true, attributeFilter:['class','style','hidden','open']});

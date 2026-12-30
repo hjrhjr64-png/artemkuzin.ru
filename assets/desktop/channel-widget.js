@@ -8,7 +8,9 @@ const older = panel.querySelector('.channel-older');
 const channel = panel.querySelector('.channel-link').href;
 const postBase = channel.replace('/s/', '/') + '/';
 const dates = new Intl.DateTimeFormat('ru', {day:'numeric', month:'long', year:'numeric'});
-let checked = 0, busy = false, signature = '';
+const scroller = panel.querySelector('.channel-scroll');
+const interval = 60_000;
+let timer, busy = false, signature = '';
 
 function postCard(post, index) {
   const article = document.createElement('article');
@@ -84,23 +86,40 @@ function postCard(post, index) {
 }
 
 async function refresh() {
-  if (busy || Date.now() - checked < 300_000) return;
+  if (busy || document.hidden || panel.hidden || panel.inert) return;
   busy = true;
   try {
-    const response = await fetch('/assets/desktop/channel-posts.json', {signal:AbortSignal.timeout(9000)});
+    // A minute key also refreshes the static Pages CDN after a new feed deploy.
+    const url = '/assets/desktop/channel-posts.json?v=' + Math.floor(Date.now() / interval);
+    const response = await fetch(url, {cache:'no-cache', signal:AbortSignal.timeout(9000)});
     if (!response.ok) throw new Error();
     const posts = (await response.json()).filter(post => /^\d+$/.test(post.id));
     if (!posts.length) throw new Error();
     const key = JSON.stringify(posts);
     if (key !== signature) {
-      list.replaceChildren(...posts.map(postCard));
+      // A new post should not pull someone away from the one they are reading.
+      const top = scroller.getBoundingClientRect().top;
+      const reading = scroller.scrollTop > 0 && [...list.children].find(el => el.getBoundingClientRect().bottom > top);
+      const offset = reading && reading.getBoundingClientRect().top;
+      const active = list.contains(document.activeElement) && document.activeElement;
+      const previous = new Map((signature ? JSON.parse(signature) : []).map((p,i) => [p.id, [p, list.children[i]]]));
+      const cards = posts.map((post,i) => {
+        const [old,card] = previous.get(post.id) || [];
+        return card && JSON.stringify(post) === JSON.stringify(old) ? card : postCard(post,i);
+      });
+      list.replaceChildren(...cards);
+      if (reading) {
+        const current = cards.find(card => card.dataset.post === reading.dataset.post);
+        if (current) scroller.scrollTop += current.getBoundingClientRect().top - offset;
+      }
+      if (active?.isConnected) active.focus({preventScroll:true});
       older.href = channel + '?before=' + posts.at(-1).id;
       older.hidden = false;
       signature = key;
     }
     status.hidden = true;
-    checked = Date.now();
   } catch {
+    if (signature) return;
     status.replaceChildren('Не удалось обновить ленту. ');
     const retry = document.createElement('button');
     retry.textContent = 'Повторить';
@@ -112,7 +131,18 @@ async function refresh() {
   }
 }
 
-export function openChannel(origin) {
-  present(panel,origin);
+function followChannel() {
+  clearInterval(timer);
+  if (panel.hidden || panel.inert || document.hidden || !panel.classList.contains('front')) return;
   refresh();
+  timer = setInterval(refresh, interval);
+}
+
+// Includes restoration from the Dock and returning to a background tab.
+panel.addEventListener('windowfrontchange', followChannel);
+document.addEventListener('visibilitychange', followChannel);
+export function openChannel(origin) {
+  const alreadyFront = panel.classList.contains('front');
+  present(panel,origin);
+  if (alreadyFront) followChannel();
 }
