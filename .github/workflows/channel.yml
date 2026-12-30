@@ -1,0 +1,46 @@
+name: Refresh Habar designer
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: telegram-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/channel/
+            /assets/desktop/channel-posts.json
+            /assets/desktop/channel-media/
+      - name: Read public posts
+        run: node .github/channel/channel-sync.mjs
+      - name: Publish changed posts and pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- assets/desktop/channel-posts.json assets/desktop/channel-media/
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh public Telegram feed'
+            git push origin HEAD:main
+          elif [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          # Pushes from GITHUB_TOKEN do not start a legacy Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
